@@ -181,8 +181,8 @@ var T={
   }},
  gold:{name:"حباب طلا و سکه",hint:"محاسبه ارزش ذاتی طلا و میزان حباب مثبت یا منفی انواع مسکوکات بانکی",
   f:[
-    ["coin_price","قیمت روز سکه در بازار","تومان",52000000,"m"],
-    ["gram_gold","قیمت یک گرم طلای ۱۸ عیار","تومان",4500000,"m"],
+    ["coin_price","قیمت روز سکه در بازار","تومان",263000000,"m"],
+    ["gram_gold","قیمت یک گرم طلای ۱۸ عیار","تومان",26000000,"m"],
     ["weight","وزن سکه به گرم (تمام: ۸.۱۳۳، نیم: ۴.۰۶۶، ربع: ۲.۰۳۳)","گرم",8.133,"d",0.1,50]
   ],
   run:function(v){
@@ -231,10 +231,10 @@ function form(){
   $("ttl").textContent="ماشین‌حساب "+t.name;$("hint").textContent=t.hint;
   if(cur==="gold"){
     h+='<div style="margin-bottom:12px;"><label style="display:block;margin-bottom:6px;font-size:.85rem;font-weight:700;">انتخاب سریع نوع سکه:</label><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">'
-      +'<button type="button" class="preset-btn" data-w="8.133" data-p="52000000" style="border:1px solid var(--pri);background:#E0F2FE;color:var(--pri);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">سکه تمام امامی</button>'
-      +'<button type="button" class="preset-btn" data-w="4.066" data-p="27500000" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">نیم سکه</button>'
-      +'<button type="button" class="preset-btn" data-w="2.033" data-p="17500000" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">ربع سکه</button>'
-      +'<button type="button" class="preset-btn" data-w="1.01" data-p="8500000" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">سکه گرمی</button>'
+      +'<button type="button" class="preset-btn" data-w="8.133" data-p="263000000" style="border:1px solid var(--pri);background:#E0F2FE;color:var(--pri);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">سکه تمام امامی</button>'
+      +'<button type="button" class="preset-btn" data-w="4.066" data-p="135000000" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">نیم سکه</button>'
+      +'<button type="button" class="preset-btn" data-w="2.033" data-p="75000000" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">ربع سکه</button>'
+      +'<button type="button" class="preset-btn" data-w="1.01" data-p="38000000" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;">سکه گرمی</button>'
       +'</div></div>';
   }
   t.f.forEach(function(f){
