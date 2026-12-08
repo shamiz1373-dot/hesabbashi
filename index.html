@@ -67,6 +67,16 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:14px 0 28px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:.88rem;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.share-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);text-align:center}
+.share-box .share-title{font-size:.82rem;color:var(--mut);margin-bottom:8px;font-weight:600}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:.82rem;font-weight:700;transition:.2s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.share-btn.native{grid-column:1 / -1;background:var(--pri);color:#fff;border:0}
+.share-btn.eitaa{background:#FFF7ED;color:#C2410C;border-color:#FDBA74}
+.share-btn.bale{background:#F0FDF4;color:#15803D;border-color:#86EFAC}
+.share-btn.tg{background:#F0F9FF;color:#0369A1;border-color:#BAE6FD}
+.share-btn.wa{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
 </style>
 <script>
 !function(e,t,n){
@@ -113,7 +123,17 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:14px 0 28px}
   <section class="card res" id="res" aria-live="polite">
     <div class="main"><small id="mainL"></small><b id="mainV"></b></div>
     <div id="rows"></div>
-    <button class="copy" id="copy" type="button">کپی نتیجه</button>
+    <button class="copy" id="copy" type="button">📋 کپی متن کامل نتیجه</button>
+    <div class="share-box">
+      <div class="share-title">ارسال سریع فیش محاسبه برای همکار یا دوستان:</div>
+      <div class="share-grid">
+        <button class="share-btn native" id="btnShareNative" type="button">📲 ارسال به پیام‌رسان‌ها (ایتا، تلگرام و...)</button>
+        <a class="share-btn eitaa" id="shareEitaa" target="_blank" rel="noopener">🔸 ارسال به ایتا</a>
+        <a class="share-btn bale" id="shareBale" target="_blank" rel="noopener">🟢 ارسال به بله</a>
+        <a class="share-btn tg" id="shareTg" target="_blank" rel="noopener">🔹 ارسال به تلگرام</a>
+        <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener">💬 ارسال به واتساپ</a>
+      </div>
+    </div>
   </section>
 
   <!-- جایگاه تبلیغ ثابت زیر نتیجه -->
@@ -298,7 +318,14 @@ function calc(){
     txt+=w[0]+": "+valStr+"\n";
   });
   $("mainL").textContent=r.mL;$("mainV").textContent=money(r.mV)+" تومان";
-  $("rows").innerHTML=h;last=txt.trim();
+  $("rows").innerHTML=h;
+  txt += "\n🔗 محاسبه شده در حساب‌باشی آنلاین: https://hesabbashi.ir";
+  last=txt.trim();
+  var sUrl = "https://hesabbashi.ir";
+  if($("shareEitaa")) $("shareEitaa").href = "https://eitaa.com/share/url?url=" + encodeURIComponent(sUrl) + "&text=" + encodeURIComponent(last);
+  if($("shareBale")) $("shareBale").href = "https://ble.ir/share/url?url=" + encodeURIComponent(sUrl) + "&text=" + encodeURIComponent(last);
+  if($("shareTg")) $("shareTg").href = "https://t.me/share/url?url=" + encodeURIComponent(sUrl) + "&text=" + encodeURIComponent(last);
+  if($("shareWa")) $("shareWa").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(last);
   $("res").classList.add("on");$("res").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function copy(){
@@ -323,6 +350,20 @@ $("fields").addEventListener("input",function(e){
 $("fields").addEventListener("keydown",function(e){if(e.key==="Enter")calc()});
 $("go").addEventListener("click",calc);
 $("copy").addEventListener("click",copy);
+if($("btnShareNative")){
+  $("btnShareNative").addEventListener("click",function(){
+    if(!last) return;
+    if(navigator.share){
+      navigator.share({
+        title: "نتیجه محاسبه در حساب‌باشی آنلاین",
+        text: last,
+        url: "https://hesabbashi.ir"
+      }).catch(function(){});
+    } else {
+      copy();
+    }
+  });
+}
 tabs();form();
 })();
 </script>
