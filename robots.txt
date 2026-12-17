@@ -1,1 +1,4 @@
-VXNlci1hZ2VudDogKgpBbGxvdzogLwoKU2l0ZW1hcDogaHR0cHM6Ly9oZXNhYmJhc2hpLmlyL3NpdGVtYXAueG1sCg==
+User-agent: *
+Allow: /
+
+Sitemap: https://hesabbashi.ir/sitemap.xml

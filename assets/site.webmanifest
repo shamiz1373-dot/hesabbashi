@@ -1,1 +1,27 @@
-ewogIm5hbWUiOiAi2K3Ys9in2KjigIzYqNin2LTbjCDYotmG2YTYp9uM2YYiLAogInNob3J0X25hbWUiOiAi2K3Ys9in2KjigIzYqNin2LTbjCIsCiAiZGVzY3JpcHRpb24iOiAi2YXYp9i024zZhuKAjNit2LPYp9ioINii2YbZhNin24zZhiDYrdmC2YjZgtiMINi524zYr9uM2Iwg2LPZhtmI2KfYqtiMINin2YLYs9in2Lcg2YjYp9mFINmIINit2KjYp9ioINi32YTYpyDZhdi32KfYqNmCINmC2KfZhtmI2YYg2qnYp9ixINin24zYsdin2YYiLAogInN0YXJ0X3VybCI6ICIvIiwKICJzY29wZSI6ICIvIiwKICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNGOEZBRkMiLAogInRoZW1lX2NvbG9yIjogIiMwMjg0QzciLAogImxhbmciOiAiZmEiLAogImRpciI6ICJydGwiLAogImljb25zIjogWwogIHsKICAgInNyYyI6ICIvYXNzZXRzL2ltZy9pY29uLTE5Mi5wbmciLAogICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICJwdXJwb3NlIjogImFueSIKICB9LAogIHsKICAgInNyYyI6ICIvYXNzZXRzL2ltZy9pY29uLTUxMi5wbmciLAogICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICB9CiBdCn0=
+{
+ "name": "حساب‌باشی آنلاین",
+ "short_name": "حساب‌باشی",
+ "description": "ماشین‌حساب آنلاین حقوق، عیدی، سنوات، اقساط وام و حباب طلا مطابق قانون کار ایران",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F8FAFC",
+ "theme_color": "#0284C7",
+ "lang": "fa",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "/assets/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

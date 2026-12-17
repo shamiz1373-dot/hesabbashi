@@ -1,1 +1,100 @@
-IyBoZXNhYmJhc2hpCgrYrdiz2KfYqOKAjNio2KfYtNuMINii2YbZhNin24zZhiDigJQg2YXYsdis2Lkg2YXYrdin2LPYqNmHINmC2YjYp9mG24zZhiDaqdin2LHYjCDYr9iz2KrZhdiy2K/YjCDYuduM2K/bjCDZiCDYqNin2LLYp9ixINi32YTYpyDYp9uM2LHYp9mGLgoKIyMg2LPYp9iu2KrYp9ixCgpgYGAKaW5kZXguaHRtbCAgICAgICAgICAgINi12YHYrdmHINin2LXZhNuMICsg27Ug2YXYp9i024zZhuKAjNit2LPYp9ioICjZgduM2LQg2K3ZgtmI2YLbjNiMINi524zYr9uM2Iwg2LPZhtmI2KfYqtiMINmI2KfZhdiMINit2KjYp9ioINi32YTYpykKZXlkaS8gICAgICAgICAgICAgICAgINix2KfZh9mG2YXYp9uMINmB2LHZhdmI2YQg2Ygg2KzYr9mI2YQg2LnbjNiv24wg27HbtNuw27UKaG9iYWIvICAgICAgICAgICAgICAgINix2KfZh9mG2YXYp9uMINit2KjYp9ioINiz2qnZhyDZiCDYp9ix2LLYtCDYsNin2KrbjCDYt9mE2KcKb3ZlcnRpbWUvICAgICAgICAgICAgINix2KfZh9mG2YXYp9uMINin2LbYp9mB2YfigIzaqdin2LHbjNiMINis2YXYudmH4oCM2qnYp9ix24wg2Ygg2LTYqOKAjNqp2KfYsduMCnRhYWhvbC8gICAgICAgICAgICAgICDYsdin2YfZhtmF2KfbjCDYqNiu2LTZhtin2YXZhyDYrdmCINiq2KPZh9mECmFyei8gICAgICAgICAgICAgICAgICDYsdin2YfZhtmF2KfbjCDYp9ix2LIg2YXYs9in2YHYsdiq24wg27XbsNuwINiv2YTYp9ix24wKNDA0Lmh0bWwgICAgICAgICAgICAgINi12YHYrdmHINiu2LfYp9uMINmB2KfYsdiz24wKYXNzZXRzL2ZvbnRzLyAgICAgICAgINmB2YjZhtiqINmI2LLbjNix2YXYqtmGICjYrtmI2K8g2YXbjNiy2KjYp9mG2Iwg2KjYr9mI2YYgQ0ROKQphc3NldHMvaW1nLyAgICAgICAgICAg2YHYp9mI2KLbjNqp2YjZhtiMINii24zaqdmI2YYgUFdBINmIINiq2LXYp9mI24zYsSDYp9i02KrYsdin2qnigIzar9iw2KfYsduMIChvZykKYXNzZXRzL3NpdGUud2VibWFuaWZlc3QKcm9ib3RzLnR4dCAgICAgICAgICAgIHNpdGVtYXAueG1sICAgICAgICAgICAgQ05BTUUKYGBgCgojIyDYp9ix2YLYp9mFINmC2KfZhtmI2YbbjCDbsdu027DbtQoK2YXYp9i024zZhuKAjNit2LPYp9ioINmB24zYtCDYrdmC2YjZgtuMINin2LIg2KvYp9io2KrigIzZh9in24wgYENGR2Ag2K/YsSBgaW5kZXguaHRtbGAg2KfYs9iq2YHYp9iv2Ycg2YXbjOKAjNqp2YbYrzoKCi0g2K3Yr9in2YLZhCDZhdiy2K8g2LHZiNiy2KfZhtmHINu127XbtCzbsdu427Ug2KrZiNmF2KfZhiAvINmF2KfZh9in2YbZhyDbsdu2LNu227LbtSzbtdu127Ag2KrZiNmF2KfZhgotINit2YIg2YXYs9qp2YYg27Ms27DbsNuwLNuw27DbsCDigJQg2KjZhiDYrtmI2KfYsdio2KfYsSDbsizbstuw27As27DbsNuwIOKAlCDYrdmCINiq2KPZh9mEINu127DbsCzbsNuw27Ag4oCUINm+2KfbjNmHINiz2YbZiNin2Kog27XbsNuwLNuw27DbsAotINit2YIg2KfZiNmE2KfYrzog2LPZhyDYsdmI2LIg2K3Yr9in2YLZhCDZhdiy2K8g2KjYsdin24wg2YfYsSDZgdix2LLZhtivICjZhdi02LHZiNi3INio2Ycg27fbstuwINix2YjYsiDYs9in2KjZgtmHINio24zZhdmHKdiMINmF2LnYp9mBINin2LIg2K3ZgiDYqNuM2YXZhwotINm+2YTaqdin2YYg2YXYp9mE24zYp9iqINit2YLZiNmCOiDZhdi52KfZgSDYqtinINu027Ag2YXbjNmE24zZiNmG2Iwg2LPZvtizINux27DZqi/bsdu12aov27LbsNmqL9uy27XZqi/bs9uw2aoKLSDYuduM2K/bjDog27bbsCDYsdmI2LIg2KLYrtix24zZhiDZhdiy2K/YjCDYs9mC2YEg2YLYp9mG2YjZhtuMINu527Ag2LHZiNiyINit2K/Yp9mC2YQg2YXYstiv2Iwg2YXYudin2YHbjNiqINmF2KfZhNuM2KfYqtuMINu027Ag2YXbjNmE24zZiNmGINiq2YjZhdin2YYKCtmH2LEg2LPYp9mEINio2Kcg2KjYrti02YbYp9mF2Ycg2LTZiNix2KfbjCDYudin2YTbjCDaqdin2LEg2Ygg2YLYp9mG2YjZhiDYqNmI2K/YrNmH2Iwg2YfZhduM2YYg2KfYsdmC2KfZhSDYsdinINiv2LEgYENGR2Ag2KjZh+KAjNix2YjYsiDaqdmG24zYry4KCiMjINin2YbYqti02KfYsQoK2YfYp9iz2Ko6IEdpdEh1YiBQYWdlcyAo2KjYsdmG2oYgYG1haW5gKS4gRE5TINiv2LEg2KfYqNixINii2LHZiNin2YYg2KjZhyDYrdin2YTYqiBETlMtT25seSAo2KjYr9mI2YYg2b7YsdmI2qnYs9uMIENETikK2KrYpyDar9uM2KrigIzZh9in2Kgg2q/ZiNin2YfbjCBTU0wg2LHYpyDYrtmI2K/YtCDYtdin2K/YsSDZiCDYqNmH4oCM2LHZiNiyINqp2YbYry4KCtin2YbYqti02KfYsSDYqNinINqv24zYqiDZhdi52YXZiNmE24w6CgpgYGBiYXNoCmdpdCBhZGQgLUEgJiYgZ2l0IGNvbW1pdCAtbSAiLi4uIiAmJiBnaXQgcHVzaCBvcmlnaW4gbWFpbgpgYGAKCtin2LPYqtmB2KfYr9mHINin2LIgUkVTVCBBUEkgKNio2K/ZiNmGINmG24zYp9iyINio2YcgZ2l0KSDigJQgKirYqtmI2qnZhiDYsdinINiv2KfYrtmEINmB2KfbjNmEINiw2K7bjNix2Ycg2YbaqdmG24zYryoq2JsK2KLZhiDYsdinINiv2LEg2YXYqti624zYsSDZhdit24zYt9uMIGBHSF9UT0tFTmAg2Kjar9iw2KfYsduM2K86CgpgYGBweXRob24KaW1wb3J0IGJhc2U2NCwganNvbiwgb3MsIHVybGxpYi5yZXF1ZXN0CgpUT0tFTiA9IG9zLmVudmlyb25bIkdIX1RPS0VOIl0KUkVQTyA9ICJzaGFtaXoxMzczLWRvdC9oZXNhYmJhc2hpIgpBUEkgPSBmImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20vcmVwb3Mve1JFUE99L2NvbnRlbnRzIgoKCmRlZiBwdXNoX2ZpbGUocGF0aCwgY29udGVudF9zdHIsIG1lc3NhZ2UpOgogICAgdXJsID0gZiJ7QVBJfS97cGF0aH0iCiAgICByZXEgPSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KHVybCwgaGVhZGVycz17IkF1dGhvcml6YXRpb24iOiBmInRva2VuIHtUT0tFTn0iLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJVc2VyLUFnZW50IjogIkhlc2FiYmFzaGktUHVibGlzaGVyIn0pCiAgICBzaGEgPSBOb25lCiAgICB0cnk6CiAgICAgICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSkgYXMgcjoKICAgICAgICAgICAgc2hhID0ganNvbi5sb2FkcyhyLnJlYWQoKS5kZWNvZGUoKSkuZ2V0KCJzaGEiKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwYXNzCiAgICBwYXlsb2FkID0geyJtZXNzYWdlIjogbWVzc2FnZSwKICAgICAgICAgICAgICAgImNvbnRlbnQiOiBiYXNlNjQuYjY0ZW5jb2RlKGNvbnRlbnRfc3RyLmVuY29kZSgidXRmLTgiKSkuZGVjb2RlKCJ1dGYtOCIpfQogICAgaWYgc2hhOgogICAgICAgIHBheWxvYWRbInNoYSJdID0gc2hhICAgICAgICAgICAgICAgICAgICAgICMg2KfYsiDYqNin2LLZhtmI24zYs9uMINmH2YXYstmF2KfZhiDYrNmE2Yjar9uM2LHbjCDZhduM4oCM2qnZhtivCiAgICByZXEgPSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KHVybCwgZGF0YT1qc29uLmR1bXBzKHBheWxvYWQpLmVuY29kZSgpLCBtZXRob2Q9IlBVVCIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGhlYWRlcnM9eyJBdXRob3JpemF0aW9uIjogZiJ0b2tlbiB7VE9LRU59IiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIlVzZXItQWdlbnQiOiAiSGVzYWJiYXNoaS1QdWJsaXNoZXIiLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24ifSkKICAgIHdpdGggdXJsbGliLnJlcXVlc3QudXJsb3BlbihyZXEpIGFzIHI6CiAgICAgICAgcmV0dXJuIGpzb24ubG9hZHMoci5yZWFkKCkuZGVjb2RlKCkpCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIGltcG9ydCBhcmdwYXJzZQogICAgYXAgPSBhcmdwYXJzZS5Bcmd1bWVudFBhcnNlcigpCiAgICBhcC5hZGRfYXJndW1lbnQoInBhdGgiKQogICAgYXAuYWRkX2FyZ3VtZW50KCJsb2NhbCIpCiAgICBhcC5hZGRfYXJndW1lbnQoIi1tIiwgIi0tbWVzc2FnZSIsIGRlZmF1bHQ9IlVwZGF0ZSBzaXRlIGNvbnRlbnQiKQogICAgYSA9IGFwLnBhcnNlX2FyZ3MoKQogICAgcmVzID0gcHVzaF9maWxlKGEucGF0aCwgb3BlbihhLmxvY2FsLCBlbmNvZGluZz0idXRmLTgiKS5yZWFkKCksIGEubWVzc2FnZSkKICAgIHByaW50KHJlc1siY29tbWl0Il1bInNoYSJdWzo3XSwgcmVzWyJjb250ZW50Il1bInBhdGgiXSkKYGBgCgrZvtizINin2LIg2YfYsSDYtdmB2K3ZhyDYrNiv24zYrzogYHNpdGVtYXAueG1sYCDYsdinINio2YfigIzYsdmI2LIg2qnZhtuM2K8g2YggVVJMINix2Kcg2K/YsSDYs9ix2oYg2qnZhtiz2YjZhCDYr9ix2K7ZiNin2LPYqiDYp9uM2YbYr9qp2LMg2KjYr9mH24zYry4KCiMjINiq2KjZhNuM2LrYp9iqINuM2qnYqtin2YbYqgoK2qnYryBsb2FkZXIg2K/YsSDZh9mF2Ycg2LXZgdit2KfYqiDZgdi52KfZhCDYp9iz2KouINio2LHYp9uMINmG2YXYp9uM2LQg2KjZhtixINio2KfbjNivIGBjb250YWluZXJgINmH2LEg2KjZhtixINin2LIg2b7ZhtmEINmG2KfYtNix2KfZhgrbjNqp2KrYp9mG2Kog2K/Yp9iu2YQgYGRpdi5hZHNsb3RgINqp2b7bjCDYtNmI2K8gKNmF2KvZhNin2YsgYDxkaXYgY2xhc3M9InludC1lbGVtZW50IiBkYXRhLWlkZW50aWZpZXI9Ii4uLiI+YCkuCtiq2Kcg2YjZgtiq24wg2KfbjNmGINqp2KfYsSDZhti02K/ZhyDYqNin2LTYryDYrNin24zar9in2YfigIzZh9inINiu2KfZhNuMINmF24zigIzZhdin2YbZhtivINmIINqG24zYstuMINio2Ycg2qnYp9ix2KjYsSDZhti02KfZhiDYr9in2K/ZhyDZhtmF24zigIzYtNmI2K8uCioq2YfYsdqv2LIg2LHZiNuMINiq2KjZhNuM2LrYp9iqINqp2YTbjNqpINmG2LTZiNivKiog4oCUINiz24zYs9iq2YUg2LbYr9iq2YLZhNioINuM2qnYqtin2YbYqiDYrdiz2KfYqCDZhtin2LTYsSDYsdinINmF2LPYr9mI2K8g2YXbjOKAjNqp2YbYry4KCiMjINmG2qnYp9iqCgotINmG2KrYp9uM2Kwg2KfYqNiy2KfYsdmH2Kcg2LHYp9mH2YbZhdin2LPYqiDZiCDYrNin24zar9iy24zZhiDZhti42LEg2K3Ys9in2KjYr9in2LEg2LHYs9mF24wg24zYpyDYp9iv2KfYsdmHINqp2KfYsSDZhtuM2LPYqi4KLSDZgdmI2YbYquKAjNmH2Kcg2K7ZiNiv2YXbjNiy2KjYp9mG4oCM2KfZhtiv2Jsg2KfYsiBDRE7igIzZh9in24wg2K7Yp9ix2KzbjCAo2q/ZiNqv2YQg2YHZiNmG2KrigIzZh9inINmI4oCmKSDYp9iz2KrZgdin2K/ZhyDZhtqp2YbbjNivLg==
+# hesabbashi
+
+حساب‌باشی آنلاین — مرجع محاسبه قوانین کار، دستمزد، عیدی و بازار طلا ایران.
+
+## ساختار
+
+```
+index.html            صفحه اصلی + ۵ ماشین‌حساب (فیش حقوقی، عیدی، سنوات، وام، حباب طلا)
+eydi/                 راهنمای فرمول و جدول عیدی ۱۴۰۵
+hobab/                راهنمای حباب سکه و ارزش ذاتی طلا
+overtime/             راهنمای اضافه‌کاری، جمعه‌کاری و شب‌کاری
+taahol/               راهنمای بخشنامه حق تأهل
+arz/                  راهنمای ارز مسافرتی ۵۰۰ دلاری
+404.html              صفحه خطای فارسی
+assets/fonts/         فونت وزیرمتن (خود میزبان، بدون CDN)
+assets/img/           فاوآیکون، آیکون PWA و تصاویر اشتراک‌گذاری (og)
+assets/site.webmanifest
+robots.txt            sitemap.xml            CNAME
+```
+
+## ارقام قانونی ۱۴۰۵
+
+ماشین‌حساب فیش حقوقی از ثابت‌های `CFG` در `index.html` استفاده می‌کند:
+
+- حداقل مزد روزانه ۵۵۴,۱۸۵ تومان / ماهانه ۱۶,۶۲۵,۵۵۰ تومان
+- حق مسکن ۳,۰۰۰,۰۰۰ — بن خواربار ۲,۲۰۰,۰۰۰ — حق تأهل ۵۰۰,۰۰۰ — پایه سنوات ۵۰۰,۰۰۰
+- حق اولاد: سه روز حداقل مزد برای هر فرزند (مشروط به ۷۲۰ روز سابقه بیمه)، معاف از حق بیمه
+- پلکان مالیات حقوق: معاف تا ۴۰ میلیون، سپس ۱۰٪/۱۵٪/۲۰٪/۲۵٪/۳۰٪
+- عیدی: ۶۰ روز آخرین مزد، سقف قانونی ۹۰ روز حداقل مزد، معافیت مالیاتی ۴۰ میلیون تومان
+
+هر سال با بخشنامه شورای عالی کار و قانون بودجه، همین ارقام را در `CFG` به‌روز کنید.
+
+## انتشار
+
+هاست: GitHub Pages (برنچ `main`). DNS در ابر آروان به حالت DNS-Only (بدون پروکسی CDN)
+تا گیت‌هاب گواهی SSL را خودش صادر و به‌روز کند.
+
+انتشار با گیت معمولی:
+
+```bash
+git add -A && git commit -m "..." && git push origin main
+```
+
+استفاده از REST API (بدون نیاز به git) — **توکن را داخل فایل ذخیره نکنید**؛
+آن را در متغیر محیطی `GH_TOKEN` بگذارید:
+
+```python
+import base64, json, os, urllib.request
+
+TOKEN = os.environ["GH_TOKEN"]
+REPO = "shamiz1373-dot/hesabbashi"
+API = f"https://api.github.com/repos/{REPO}/contents"
+
+
+def push_file(path, content_str, message):
+    url = f"{API}/{path}"
+    req = urllib.request.Request(url, headers={"Authorization": f"token {TOKEN}",
+                                               "User-Agent": "Hesabbashi-Publisher"})
+    sha = None
+    try:
+        with urllib.request.urlopen(req) as r:
+            sha = json.loads(r.read().decode()).get("sha")
+    except Exception:
+        pass
+    payload = {"message": message,
+               "content": base64.b64encode(content_str.encode("utf-8")).decode("utf-8")}
+    if sha:
+        payload["sha"] = sha                      # از بازنویسی همزمان جلوگیری می‌کند
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="PUT",
+                                 headers={"Authorization": f"token {TOKEN}",
+                                          "User-Agent": "Hesabbashi-Publisher",
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req) as r:
+        return json.loads(r.read().decode())
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("path")
+    ap.add_argument("local")
+    ap.add_argument("-m", "--message", default="Update site content")
+    a = ap.parse_args()
+    res = push_file(a.path, open(a.local, encoding="utf-8").read(), a.message)
+    print(res["commit"]["sha"][:7], res["content"]["path"])
+```
+
+پس از هر صفحه جدید: `sitemap.xml` را به‌روز کنید و URL را در سرچ کنسول درخواست ایندکس بدهید.
+
+## تبلیغات یکتانت
+
+کد loader در همه صفحات فعال است. برای نمایش بنر باید `container` هر بنر از پنل ناشران
+یکتانت داخل `div.adslot` کپی شود (مثلاً `<div class="ynt-element" data-identifier="...">`).
+تا وقتی این کار نشده باشد جایگاه‌ها خالی می‌مانند و چیزی به کاربر نشان داده نمی‌شود.
+**هرگز روی تبلیغات کلیک نشود** — سیستم ضدتقلب یکتانت حساب ناشر را مسدود می‌کند.
+
+## نکات
+
+- نتایج ابزارها راهنماست و جایگزین نظر حسابدار رسمی یا اداره کار نیست.
+- فونت‌ها خودمیزبان‌اند؛ از CDN‌های خارجی (گوگل فونت‌ها و…) استفاده نکنید.
