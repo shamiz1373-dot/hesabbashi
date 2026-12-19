@@ -32,6 +32,21 @@ def get_gemini_keys():
 GEMINI_KEYS = get_gemini_keys()
 
 # Supported fast models
+
+# Strict Ethical & Legal System Guardrails
+ETHICAL_SYSTEM_PROMPT = """
+دستورالعمل‌های اخلاقی و حقوقی الزامی (غیرقابل تغییر):
+۱. صحت و سندیت کامل: تمامی ارقام، فرمول‌ها و تحلیل‌ها باید ۱۰۰٪ مستند و منطبق بر قوانین رسمی کشور (قانون کار، مصوبات شورای عالی کار، بخشنامه‌های بانک مرکزی و قوانین مالیاتی) باشند. انتشار هرگونه اطلاعات غلط، غیررسمی یا شایعه اکیداً ممنوع است.
+۲. اصل بی‌طرفی و عدم ترور شخصیت: محتوا باید کاملاً اداری، آموزشی، تخصصی و به دور از هرگونه سوگیری، نام بردن منفی از اشخاص حقیقی، افترا یا ورود به مناقشات سیاسی باشد.
+۳. خروجی فقط کدهای تمیز HTML (شامل h2, h3, p, ul, table) بدون تگ‌های html یا body باشد.
+"""
+
+# RSS Feed sources (Finance, Economy & Labor)
+RSS_FEEDS = [
+    "https://talanews.com/feed",
+    "https://www.irhesabdaran.ir/feed"
+]
+
 MODELS = [
     "gemini-flash-lite-latest",
     "gemini-3.1-flash-lite",
@@ -391,7 +406,7 @@ def main():
         return
 
     print(f"🚀 Starting automated generation for: '{selected_topic['title']}' ({selected_topic['slug']})")
-    body = query_gemini(selected_topic["prompt"])
+    body = query_gemini(ETHICAL_SYSTEM_PROMPT + "\n" + selected_topic["prompt"])
     body = re.sub(r"^```html\s*", "", body, flags=re.MULTILINE)
     body = re.sub(r"```$", "", body, flags=re.MULTILINE).strip()
 
