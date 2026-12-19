@@ -535,6 +535,105 @@
   padding-top: 6px;
 }
 
+
+/* استایل‌های اختصاصی قطع A5 (ابعاد ۱۴۸ در ۲۱۰ میلی‌متر) */
+.factor-sheet.size-a5 {
+  width: 148mm;
+  min-height: 210mm;
+  padding: 8mm 10mm;
+  font-size: 8.8pt;
+  line-height: 1.4;
+}
+.factor-sheet.size-a5 .inv-head {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.factor-sheet.size-a5 .inv-main-title {
+  font-size: 13.5pt;
+}
+.factor-sheet.size-a5 .inv-sub-title {
+  font-size: 7.2pt;
+  margin-top: 2px;
+}
+.factor-sheet.size-a5 .inv-meta-box {
+  font-size: 7.5pt;
+}
+.factor-sheet.size-a5 .inv-meta-row input {
+  font-size: 7.5pt;
+  width: 70px;
+}
+.factor-sheet.size-a5 .inv-logo-placeholder {
+  width: 95px;
+  height: 48px;
+  font-size: 6.8pt;
+}
+.factor-sheet.size-a5 .inv-head-logo {
+  max-width: 100px;
+  max-height: 48px;
+}
+.factor-sheet.size-a5 .parties-grid {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.factor-sheet.size-a5 .party-card {
+  padding: 6px 8px;
+}
+.factor-sheet.size-a5 .party-title {
+  font-size: 8.2pt;
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+.factor-sheet.size-a5 .party-fields {
+  gap: 3px;
+  font-size: 7.2pt;
+}
+.factor-sheet.size-a5 .party-row input {
+  font-size: 7.2pt;
+}
+.factor-sheet.size-a5 .items-table {
+  font-size: 7.2pt;
+  margin-bottom: 8px;
+}
+.factor-sheet.size-a5 .items-table th {
+  padding: 4px 2px;
+  font-size: 7.5pt;
+}
+.factor-sheet.size-a5 .items-table td {
+  padding: 3px 2px;
+  font-size: 7.2pt;
+}
+.factor-sheet.size-a5 .items-table td input {
+  font-size: 7.2pt;
+}
+.factor-sheet.size-a5 .summary-wrap {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.factor-sheet.size-a5 .words-and-notes {
+  padding: 6px 8px;
+  font-size: 7.2pt;
+}
+.factor-sheet.size-a5 .totals-table {
+  font-size: 7.5pt;
+}
+.factor-sheet.size-a5 .totals-table td {
+  padding: 3px 5px;
+}
+.factor-sheet.size-a5 .signatures-grid {
+  margin-top: 8px;
+  padding-top: 6px;
+  font-size: 7.5pt;
+}
+.factor-sheet.size-a5 .sig-box {
+  min-height: 48px;
+  padding: 4px 6px;
+}
+.factor-sheet.size-a5 .sheet-footer {
+  font-size: 6.5pt;
+  margin-top: 6px;
+  padding-top: 4px;
+}
+
 /* استایل‌های اختصاصی چاپ A4 (@media print) */
 @media print {
   @page {
@@ -577,6 +676,7 @@
   }
 }
 </style>
+<style id="printPageRule">@media print { @page { size: A4 portrait; margin: 8mm 10mm; } }</style>
 </head>
 <body>
 
@@ -620,6 +720,15 @@
         </select>
       </div>
 
+            <!-- قطع و سایز برگه چاپ -->
+      <div class="inv-opt-group">
+        <label for="optPaperSize">قطع برگه چاپی:</label>
+        <select id="optPaperSize" class="inv-select" onchange="updatePaperSize()">
+          <option value="a4" selected>📄 برگه A4 استاندارد (۲۱۰ × ۲۹۷ میلی‌متر)</option>
+          <option value="a5">📑 برگه A5 جمع‌وجور (۱۴۸ × ۲۱۰ میلی‌متر)</option>
+        </select>
+      </div>
+
       <!-- رنگ قالب سازمانی -->
       <div class="inv-opt-group">
         <label>رنگ سازمانی فاکتور:</label>
@@ -651,7 +760,7 @@
     <!-- دکمه‌های عملیات -->
     <div class="inv-actions">
       <button type="button" class="btn-action btn-primary" onclick="printInvoice()">
-        🖨️ چاپ فاکتور / ذخیره PDF (A4)
+        🖨️ چاپ فاکتور / ذخیره PDF (<span id="btnPaperLabel">A4</span>)
       </button>
       <button type="button" class="btn-action btn-secondary" onclick="copyWhatsAppSummary()">
         📲 کپی خلاصه فاکتور برای واتساپ و ایتا
@@ -664,7 +773,7 @@
 
   <!-- برگه فاکتور استاندارد A4 -->
   <div class="factor-paper-wrap">
-    <article class="factor-sheet" id="factorSheet">
+    <article class="factor-sheet size-a4" id="factorSheet">
       
       <!-- سربرگ -->
       <div>
@@ -958,6 +1067,26 @@ function calcTotals() {
 
 function toggleVat() {
   calcTotals();
+}
+
+
+function updatePaperSize() {
+  var sz = document.getElementById('optPaperSize').value;
+  var sheet = document.getElementById('factorSheet');
+  var ruleEl = document.getElementById('printPageRule');
+  var btnLbl = document.getElementById('btnPaperLabel');
+  
+  if (sz === 'a5') {
+    sheet.classList.add('size-a5');
+    sheet.classList.remove('size-a4');
+    if (btnLbl) btnLbl.textContent = 'A5';
+    if (ruleEl) ruleEl.textContent = '@media print { @page { size: A5 portrait; margin: 5mm 6mm; } }';
+  } else {
+    sheet.classList.add('size-a4');
+    sheet.classList.remove('size-a5');
+    if (btnLbl) btnLbl.textContent = 'A4';
+    if (ruleEl) ruleEl.textContent = '@media print { @page { size: A4 portrait; margin: 8mm 10mm; } }';
+  }
 }
 
 function updateDocType() {
