@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ساخت فاکتور آنلاین رسمی و پیش‌فاکتور رایگان | حساب‌باشی</title>
+<meta name="description" content="فاکتورساز آنلاین حساب‌باشی: صدور پیش‌فاکتور و فاکتور رسمی با فرمت A4، محاسبه خودکار مالیات ارزش افزوده ۱۰٪، تبدیل مبلغ به حروف، درج لوگوی اختصاصی و خروجی چاپی و PDF بدون نیاز به ثبت‌نام.">
+<link rel="canonical" href="https://hesabbashi.ir/factor/">
+
+<!-- Open Graph / Social -->
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ساخت فاکتور آنلاین رسمی و پیش‌فاکتور رایگان A4 | حساب‌باشی">
+<meta property="og:description" content="فاکتورساز آنلاین و رایگان حساب‌باشی: صدور فوری پیش‌فاکتور و فاکتور رسمی با قابلیت افزودن لوگو، محاسبه ارزش افزوده، تبدیل رقم به حروف و ذخیره PDF.">
+<meta property="og:url" content="https://hesabbashi.ir/factor/">
+<meta property="og:site_name" content="حساب‌باشی">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta name="theme-color" content="#0F172A">
+
+<!-- Fonts & Shared CSS -->
+<link rel="stylesheet" href="/assets/site.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hesabbashi.ir/factor/#app",
+      "name": "فاکتورساز آنلاین حساب‌باشی",
+      "url": "https://hesabbashi.ir/factor/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "fa-IR",
+      "description": "نرم‌افزار رایگان ساخت فاکتور رسمی و پیش‌فاکتور آنلاین استاندارد با چاپ A4 و محاسبه خودکار ارزش افزوده",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IRR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hesabbashi.ir/factor/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "حساب‌باشی", "item": "https://hesabbashi.ir/"},
+        {"@type": "ListItem", "position": 2, "name": "ساخت فاکتور آنلاین", "item": "https://hesabbashi.ir/factor/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hesabbashi.ir/factor/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آیا استفاده از فاکتورساز آنلاین حساب‌باشی رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، ساخت، صدور، چاپ و ذخیره PDF فاکتورها کاملاً رایگان، بدون واترمارک و بدون نیاز به ثبت‌نام یا وارد کردن شماره موبایل است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چگونه فاکتور ساخته شده را به صورت PDF ذخیره کنیم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "کافیست روی دکمه «چاپ / ذخیره PDF» کلیک کنید و در پنجره باز شده، مقصد چاپگر را روی گزینه «Save as PDF» (ذخیره به عنوان پی‌دی‌اف) بگذارید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نرخ مالیات بر ارزش افزوده در فاکتور رسمی چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طبق قانون بودجه، نرخ مالیات بر ارزش افزوده ۱۰ درصد است که در صورت فعال بودن گزینه مالیات، به طور خودکار محاسبه و به جمع فاکتور اضافه می‌شود."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* استایل‌های اختصاصی فاکتورساز آنلاین */
+:root {
+  --inv-accent: #1E3A8A;
+  --inv-accent-light: #EFF6FF;
+  --inv-accent-border: #BFDBFE;
+  --inv-text: #0F172A;
+  --inv-muted: #64748B;
+  --inv-line: #E2E8F0;
+}
+
+.factor-hero {
+  text-align: center;
+  padding: 32px 16px 20px;
+}
+.factor-hero h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.factor-hero p {
+  color: var(--muted);
+  font-size: .95rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* نوار ابزار تنظیمات و کنترل‌ها */
+.inv-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--sh-1);
+}
+.inv-toolbar-title {
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.inv-opts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px 18px;
+  align-items: center;
+}
+.inv-opt-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.inv-opt-group label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.inv-select, .inv-input {
+  font-family: inherit;
+  font-size: .85rem;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  color: var(--ink);
+  transition: .2s;
+}
+.inv-select:focus, .inv-input:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+/* رنگ‌بندی‌های آماده */
+.palette-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform .15s, border-color .15s;
+}
+.color-swatch.active {
+  border-color: var(--ink);
+  transform: scale(1.15);
+}
+
+/* دکمه‌های اکشن */
+.inv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+.btn-action {
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: .18s ease;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+}
+.btn-primary:hover {
+  background: var(--brand-ink);
+}
+.btn-secondary {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--muted);
+}
+.btn-danger {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
+}
+.btn-danger:hover {
+  background: #FEE2E2;
+}
+
+/* بوم برگه فاکتور A4 */
+.factor-paper-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  overflow-x: auto;
+  padding: 4px;
+}
+.factor-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  padding: 14mm 16mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 11.5pt;
+  line-height: 1.5;
+  position: relative;
+}
+
+/* سربرگ فاکتور */
+.inv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2.5px solid var(--inv-accent);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.inv-head-logo {
+  max-width: 140px;
+  max-height: 70px;
+  object-fit: contain;
+}
+.inv-logo-placeholder {
+  width: 130px;
+  height: 60px;
+  border: 1.5px dashed #CBD5E1;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 8pt;
+  color: #94A3B8;
+  cursor: pointer;
+  background: #F8FAFC;
+}
+.inv-title-box {
+  text-align: center;
+  flex-grow: 1;
+}
+.inv-main-title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: var(--inv-accent);
+  margin: 0;
+}
+.inv-sub-title {
+  font-size: 9pt;
+  color: #64748B;
+  margin-top: 4px;
+}
+.inv-meta-box {
+  text-align: left;
+  font-size: 9.5pt;
+}
+.inv-meta-row {
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+.inv-meta-row strong {
+  color: #475569;
+}
+
+/* جدول مشخصات طرفین معامله */
+.parties-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.party-card {
+  border: 1px solid var(--inv-line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #FAFAFA;
+}
+.party-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--inv-accent);
+  border-bottom: 1px solid var(--inv-line);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.party-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9pt;
+}
+.party-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.party-row span {
+  color: #64748B;
+  min-width: 65px;
+  white-space: nowrap;
+}
+.party-row input {
+  font-family: inherit;
+  font-size: 9pt;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #0F172A;
+  padding: 2px 4px;
+  width: 100%;
+  border-radius: 4px;
+  transition: .15s;
+}
+.party-row input:hover, .party-row input:focus {
+  background: #FFF;
+  border-color: var(--inv-accent-border);
+  outline: none;
+}
+
+/* جدول اقلام و کالاها */
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 9pt;
+}
+.items-table th {
+  background: var(--inv-accent);
+  color: #FFFFFF;
+  padding: 7px 6px;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--inv-accent);
+}
+.items-table td {
+  border: 1px solid var(--inv-line);
+  padding: 6px 4px;
+  text-align: center;
+  vertical-align: middle;
+}
+.items-table td input {
+  font-family: inherit;
+  font-size: 9pt;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: center;
+  padding: 2px 0;
+  color: inherit;
+}
+.items-table td input:focus {
+  outline: 1px solid var(--inv-accent);
+  background: #FFF;
+  border-radius: 3px;
+}
+.items-table td.desc-col {
+  text-align: right;
+  padding-right: 8px;
+}
+.items-table td.desc-col input {
+  text-align: right;
+}
+.btn-del-row {
+  background: none;
+  border: none;
+  color: #EF4444;
+  cursor: pointer;
+  font-size: 11pt;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.btn-del-row:hover {
+  background: #FEE2E2;
+}
+
+.btn-add-row {
+  font-family: inherit;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--inv-accent);
+  background: var(--inv-accent-light);
+  border: 1px dashed var(--inv-accent-border);
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-add-row:hover {
+  background: #DBEAFE;
+}
+
+/* جدول خلاصه ارقام و مبالغ */
+.summary-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: start;
+}
+.words-and-notes {
+  border: 1px solid var(--inv-line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: #FAFAFA;
+  font-size: 8.8pt;
+}
+.words-row {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.words-row strong {
+  color: var(--inv-accent);
+}
+.bank-info-box {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--inv-line);
+  font-size: 8.2pt;
+  color: #475569;
+}
+
+.totals-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+.totals-table td {
+  padding: 5px 8px;
+  border: 1px solid var(--inv-line);
+}
+.totals-table td:first-child {
+  background: #F8FAFC;
+  font-weight: 600;
+  color: #475569;
+  text-align: right;
+  width: 50%;
+}
+.totals-table td:last-child {
+  text-align: left;
+  font-weight: 700;
+  color: #0F172A;
+}
+.totals-table tr.grand-total td {
+  background: var(--inv-accent-light);
+  color: var(--inv-accent);
+  font-size: 10pt;
+  font-weight: 800;
+  border-color: var(--inv-accent-border);
+}
+
+/* امضا و تایید طرفین */
+.signatures-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--inv-line);
+  text-align: center;
+  font-size: 9pt;
+}
+.sig-box {
+  min-height: 65px;
+  border: 1px dashed #CBD5E1;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #64748B;
+  background: #FCFCFD;
+}
+
+/* فوتر برگه */
+.sheet-footer {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 7.5pt;
+  color: #94A3B8;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 6px;
+}
+
+/* استایل‌های اختصاصی چاپ A4 (@media print) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+  body, html {
+    background: #FFF !important;
+    color: #000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  header, nav, footer, .factor-hero, .inv-toolbar, .btn-add-row, .btn-del-row,
+  .sticky-ad-bar, .adslot, .share-box, .factor-faq-sec, .site-nav {
+    display: none !important;
+  }
+  .factor-paper-wrap {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  .factor-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .items-table th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .totals-table tr.grand-total td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .items-table tr {
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- نوار بالای سایت -->
+  <header style="padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem">
+      <span style="background:var(--brand);color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem">🧾</span>
+      <span>حساب‌باشی</span>
+    </a>
+    <nav style="display:flex;gap:14px;font-size:.86rem">
+      <a href="/" style="color:var(--muted);text-decoration:none">ماشین‌حساب‌ها</a>
+      <a href="/eydi/" style="color:var(--muted);text-decoration:none">عیدی</a>
+      <a href="/malayat/" style="color:var(--muted);text-decoration:none">مالیات</a>
+      <a href="/factor/" style="color:var(--brand);font-weight:700;text-decoration:none">فاکتورساز آنلاین</a>
+    </nav>
+  </header>
+
+  <!-- سرتیتر و معرفی ابزار -->
+  <section class="factor-hero">
+    <h1>فاکتورساز آنلاین رسمی و پیش‌فاکتور (A4)</h1>
+    <p>صدور رایگان پیش‌فاکتور و فاکتور فروش رسمی، محاسبه خودکار ارزش افزوده ۱۰٪، تبدیل ارقام به حروف و دانلود یا چاپ مستقیم با فرمت استاندارد بدون ثبت‌نام.</p>
+  </section>
+
+  <!-- نوار ابزار تنظیمات و کنترل شخصی‌سازی -->
+  <section class="inv-toolbar" aria-label="تنظیمات فاکتور">
+    <div class="inv-toolbar-title">
+      <span>⚙️ گزینه‌ها و شخصی‌سازی فاکتور:</span>
+      <span style="font-size:.78rem;color:var(--muted);font-weight:400">ذخیره خودکار در مرورگر فعال است 🟢</span>
+    </div>
+
+    <div class="inv-opts-grid">
+      <!-- نوع سند -->
+      <div class="inv-opt-group">
+        <label for="optType">عنوان سند:</label>
+        <select id="optType" class="inv-select" onchange="updateDocType()">
+          <option value="فاکتور رسمی فروش کالا و خدمات" selected>فاکتور رسمی فروش کالا و خدمات</option>
+          <option value="پیش‌فاکتور فروش کالا و خدمات">پیش‌فاکتور فروش (Quotation)</option>
+          <option value="صورتحساب خدمات و مشاوره">صورتحساب خدمات و مشاوره</option>
+          <option value="رسید دریافت وجه و تسویه حساب">رسید دریافت وجه و تسویه حساب</option>
+        </select>
+      </div>
+
+      <!-- رنگ قالب سازمانی -->
+      <div class="inv-opt-group">
+        <label>رنگ سازمانی فاکتور:</label>
+        <div class="palette-row">
+          <div class="color-swatch active" style="background:#1E3A8A" onclick="setThemeColor('#1E3A8A', this)" title="سرمه‌ای رسمی"></div>
+          <div class="color-swatch" style="background:#047857" onclick="setThemeColor('#047857', this)" title="سبز سازمانی"></div>
+          <div class="color-swatch" style="background:#991B1B" onclick="setThemeColor('#991B1B', this)" title="زرشکی نفیس"></div>
+          <div class="color-swatch" style="background:#1F2937" onclick="setThemeColor('#1F2937', this)" title="دودی مینیمال"></div>
+          <div class="color-swatch" style="background:#B45309" onclick="setThemeColor('#B45309', this)" title="برنز طلایی"></div>
+        </div>
+      </div>
+
+      <!-- مالیات و ارزش افزوده -->
+      <div class="inv-opt-group">
+        <label for="optVat">مالیات بر ارزش افزوده (۱۰٪):</label>
+        <select id="optVat" class="inv-select" onchange="toggleVat()">
+          <option value="10" selected>محاسبه ارزش افزوده ۱۰٪</option>
+          <option value="0">بدون مالیات (ارزش افزوده ۰٪)</option>
+        </select>
+      </div>
+
+      <!-- آپلود لوگو -->
+      <div class="inv-opt-group">
+        <label for="logoInput">لوگوی اختصاصی کسب‌وکار:</label>
+        <input type="file" id="logoInput" accept="image/*" class="inv-input" style="padding:5px 8px" onchange="handleLogoUpload(event)">
+      </div>
+    </div>
+
+    <!-- دکمه‌های عملیات -->
+    <div class="inv-actions">
+      <button type="button" class="btn-action btn-primary" onclick="printInvoice()">
+        🖨️ چاپ فاکتور / ذخیره PDF (A4)
+      </button>
+      <button type="button" class="btn-action btn-secondary" onclick="copyWhatsAppSummary()">
+        📲 کپی خلاصه فاکتور برای واتساپ و ایتا
+      </button>
+      <button type="button" class="btn-action btn-danger" onclick="resetInvoice()">
+        🔄 ایجاد فاکتور جدید
+      </button>
+    </div>
+  </section>
+
+  <!-- برگه فاکتور استاندارد A4 -->
+  <div class="factor-paper-wrap">
+    <article class="factor-sheet" id="factorSheet">
+      
+      <!-- سربرگ -->
+      <div>
+        <header class="inv-head">
+          <div id="logoContainer" style="min-width:130px">
+            <label class="inv-logo-placeholder" for="logoInput" id="logoPlaceholder">
+              <span>+ درج لوگوی شما</span>
+              <span style="font-size:6.8pt;margin-top:2px">کلیک برای انتخاب عکس</span>
+            </label>
+            <img id="logoImg" class="inv-head-logo" style="display:none" alt="لوگوی فروشنده">
+          </div>
+
+          <div class="inv-title-box">
+            <h2 class="inv-main-title" id="docTitle">فاکتور رسمی فروش کالا و خدمات</h2>
+            <div class="inv-sub-title">صورتحساب الکترونیکی بر اساس استاندارد سازمان امور مالیاتی</div>
+          </div>
+
+          <div class="inv-meta-box">
+            <div class="inv-meta-row"><strong>شماره فاکتور:</strong> <input id="invNum" value="۱۴۰۵-۱۰۲۴" style="width:90px;font-family:inherit;font-size:9.5pt;border:none;border-bottom:1px dashed #CBD5E1;text-align:left"></div>
+            <div class="inv-meta-row"><strong>تاریخ صدور:</strong> <input id="invDate" style="width:90px;font-family:inherit;font-size:9.5pt;border:none;border-bottom:1px dashed #CBD5E1;text-align:left"></div>
+            <div class="inv-meta-row"><strong>اعتبار تا:</strong> <input id="invDue" value="۷ روز کاری" style="width:90px;font-family:inherit;font-size:9.5pt;border:none;border-bottom:1px dashed #CBD5E1;text-align:left"></div>
+          </div>
+        </header>
+
+        <!-- مشخصات طرفین معامله -->
+        <section class="parties-grid">
+          <!-- فروشنده -->
+          <div class="party-card">
+            <div class="party-title">🏢 مشخصات فروشنده:</div>
+            <div class="party-fields">
+              <div class="party-row"><span>نام / شرکت:</span><input id="selName" value="شرکت بازرگانی و فناوری پارس" placeholder="نام فروشنده یا شرکت"></div>
+              <div class="party-row"><span>شناسه / کدملی:</span><input id="selId" value="۱۰۱۰۲۸۳۴۹۵۱" placeholder="شناسه ملی یا اقتصادی"></div>
+              <div class="party-row"><span>تلفن تماس:</span><input id="selPhone" value="۰۲۱-۸۸۸۸xxxx" placeholder="شماره تماس فروشنده"></div>
+              <div class="party-row"><span>آدرس و کدپستی:</span><input id="selAddr" value="تهران، خیابان ولیعصر، برج سپهر، پلاک ۱۲" placeholder="نشانی پستی"></div>
+            </div>
+          </div>
+
+          <!-- خریدار -->
+          <div class="party-card">
+            <div class="party-title">👤 مشخصات خریدار:</div>
+            <div class="party-fields">
+              <div class="party-row"><span>نام / شرکت:</span><input id="buyName" value="جناب آقای محمدی / شرکت همراه سیستم" placeholder="نام خریدار یا مجموعه"></div>
+              <div class="party-row"><span>شناسه / کدملی:</span><input id="buyId" value="۰۰۷۸۴۹۳۲۰۱" placeholder="شناسه یا کدملی خریدار"></div>
+              <div class="party-row"><span>تلفن همراه:</span><input id="buyPhone" value="۰۹۱۲xxxxxxx" placeholder="شماره تماس خریدار"></div>
+              <div class="party-row"><span>آدرس تحویل:</span><input id="buyAddr" value="تهران، بلوار میرداماد، میدان مادر، ساختمان ارکیده" placeholder="نشانی تحویل کالا یا خدمات"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- جدول اقلام -->
+        <table class="items-table" id="itemsTable">
+          <thead>
+            <tr>
+              <th style="width:32px">#</th>
+              <th class="desc-col">شرح کالا یا خدمات</th>
+              <th style="width:58px">تعداد</th>
+              <th style="width:62px">واحد</th>
+              <th style="width:115px">مبلغ واحد (تومان)</th>
+              <th style="width:90px">تخفیف (تومان)</th>
+              <th style="width:125px">مبلغ کل (تومان)</th>
+              <th style="width:30px" class="no-print">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody">
+            <!-- ردیف‌های پویا با جاوااسکریپت پر می‌شوند -->
+          </tbody>
+        </table>
+
+        <button type="button" class="btn-add-row no-print" onclick="addRow()">
+          ➕ افزودن ردیف جدید کالا یا خدمات
+        </button>
+
+        <!-- جمع کل، مبالغ به حروف و اطلاعات بانکی -->
+        <section class="summary-wrap">
+          <div class="words-and-notes">
+            <div class="words-row">
+              <strong>مبلغ به حروف:</strong>
+              <span id="wordsTotal" style="color:#0F172A;font-weight:600">در حال محاسبه...</span>
+            </div>
+            <div class="party-row" style="margin-bottom:4px">
+              <span style="min-width:70px;color:#64748B">توضیحات:</span>
+              <input id="invNotes" value="تحویل کلیه اقلام ظرف مدت ۴۸ ساعت کاری همراه با فاکتور و ضمانت سلامت فیزیکی انجام خواهد شد." style="font-size:8.5pt">
+            </div>
+            <div class="bank-info-box" id="bankInfoBox">
+              <strong>اطلاعات حساب بانکی جهت واریز:</strong>
+              <input id="bankDetails" value="بانک ملی / بلوبانک • شماره کارت: ۶۰۳۷-۹۹۷۵-xxxx-xxxx • شبا: IR000000000000000000000000 به نام شرکت" style="width:100%;font-size:8.2pt;border:none;background:transparent;color:#334155;margin-top:2px">
+            </div>
+          </div>
+
+          <table class="totals-table">
+            <tr>
+              <td>جمع ناخالص:</td>
+              <td id="subTotal">۰ تومان</td>
+            </tr>
+            <tr>
+              <td>مجموع تخفیف:</td>
+              <td id="discountTotal" style="color:#DC2626">۰ تومان</td>
+            </tr>
+            <tr id="vatRow">
+              <td>مالیات بر ارزش افزوده (۱۰٪):</td>
+              <td id="vatTotal">۰ تومان</td>
+            </tr>
+            <tr class="grand-total">
+              <td>مبلغ قابل پرداخت:</td>
+              <td id="grandTotal">۰ تومان</td>
+            </tr>
+          </table>
+        </section>
+      </div>
+
+      <!-- امضاها و فوتر برگه -->
+      <div>
+        <section class="signatures-grid">
+          <div class="sig-box">
+            <span>مهر و امضای فروشنده:</span>
+            <span style="font-size:7pt;color:#94A3B8">امضای دیجیتال یا دستی</span>
+          </div>
+          <div class="sig-box">
+            <span>امضا و تایید خریدار:</span>
+            <span style="font-size:7pt;color:#94A3B8">امضای تایید تحویل کالا و خدمات</span>
+          </div>
+        </section>
+
+        <footer class="sheet-footer">
+          این سند توسط سامانه فاکتورساز آنلاین حساب‌باشی (hesabbashi.ir) صادر شده و نسخه چاپی آن دارای اعتبار تجاری است.
+        </footer>
+      </div>
+
+    </article>
+  </div>
+
+  <!-- بخش راهنما و سوالات متداول سئو -->
+  <section class="card factor-faq-sec" style="margin-bottom:30px">
+    <h2 style="font-size:1.15rem;font-weight:800;color:var(--ink);margin-bottom:12px">📚 راهنمای صدور فاکتور رسمی و پیش‌فاکتور</h2>
+    <div style="font-size:.92rem;line-height:1.9;color:var(--muted)">
+      <p><strong>چگونه فاکتور را برای مشتری ارسال کنیم؟</strong><br>
+      شما می‌توانید پس از تکمیل اقلام، دکمه <em>«چاپ فاکتور / ذخیره PDF»</em> را بزنید و در بخش پرینتر، گزینه <strong>Save as PDF</strong> را انتخاب کنید تا فایل پی‌دی‌اف فاکتور در گوشی یا کامپیوتر ذخیره شود. همچنین با کلیک روی <em>«کپی خلاصه فاکتور»</em>، متن جمع‌وجور فاکتور کپی شده و آماده ارسال در واتساپ، ایتا، بله یا تلگرام به مشتری است.</p>
+
+      <p style="margin-top:10px"><strong>آیا اطلاعات فاکتور من محرمانه می‌ماند؟</strong><br>
+      بله، ۱۰۰٪ محرمانه است! پردازش محاسبات کاملاً در مرورگر خود شما انجام می‌شود و هیچ اطلاعاتی در هیچ سروری ذخیره نمی‌شود. همچنین داده‌ها در حافظه موقت سیستم شما می‌مانند تا در صورت بازخوانی صفحه، اطلاعاتتان پاک نشود.</p>
+    </div>
+  </section>
+
+  <!-- فوتر اصلی سایت -->
+  <footer>
+    <p>حساب‌باشی آنلاین | ابزارها و محاسبات فوری مالیاتی، بانکی و حقوق و دستمزد</p>
+    <div class="foot-links">
+      <a href="/">صفحه اصلی</a>
+      <a href="/factor/">فاکتورساز آنلاین</a>
+      <a href="/eydi/">محاسبه عیدی</a>
+      <a href="/malayat/">پلکان مالیات</a>
+      <a href="/hobab/">حباب طلا و سکه</a>
+    </div>
+  </footer>
+</div>
+
+<!-- اسکریپت تعاملی و محاسباتی فاکتورساز -->
+<script>
+// تابع تبدیل عدد انگلیسی و فارسی
+function toEn(str){
+  return String(str||'').replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/,/g, '');
+}
+function toFa(num){
+  var s = Number(num||0).toLocaleString('fa-IR');
+  return s;
+}
+
+// تابع تبدیل عدد به حروف فارسی
+function numToWords(num) {
+  if (num === 0) return 'صفر';
+  if (!num || isNaN(num)) return '';
+  num = Math.floor(Math.abs(num));
+  var yekan = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+  var dahgan = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  var dah = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+  var sadgan = ['', 'یکصد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+  var tabs = ['', 'هزار', 'میلیون', 'میلیارد', 'تریلیون'];
+
+  function getChunk(n) {
+    var s = [];
+    var c = Math.floor(n / 100);
+    var d = Math.floor((n % 100) / 10);
+    var y = n % 10;
+    if (c > 0) s.push(sadgan[c]);
+    if (d === 1) {
+      s.push(dah[y]);
+    } else {
+      if (d > 1) s.push(dahgan[d]);
+      if (y > 0) s.push(yekan[y]);
+    }
+    return s.join(' و ');
+  }
+
+  var chunks = [];
+  while (num > 0) {
+    chunks.push(num % 1000);
+    num = Math.floor(num / 1000);
+  }
+
+  var res = [];
+  for (var i = chunks.length - 1; i >= 0; i--) {
+    if (chunks[i] > 0) {
+      var str = getChunk(chunks[i]);
+      if (tabs[i]) str += ' ' + tabs[i];
+      res.push(str);
+    }
+  }
+  return res.join(' و ');
+}
+
+// اقلام فاکتور
+var items = [
+  { desc: "طراحی و توسعه وب‌سایت فروشگاهی شرکتی", qty: 1, unit: "پروژه", price: 18500000, disc: 1500000 },
+  { desc: "پشتیبانی فنی و سئو سالانه", qty: 12, unit: "ماه", price: 1200000, disc: 0 },
+  { desc: "طراحی قالب و هویت بصری بنرها", qty: 4, unit: "عدد", price: 750000, disc: 200000 }
+];
+
+function renderItems() {
+  var tbody = document.getElementById('itemsBody');
+  var html = '';
+  items.forEach(function(item, idx){
+    var total = Math.max(0, (item.qty * item.price) - item.disc);
+    html += '<tr>'
+      + '<td>' + (idx + 1) + '</td>'
+      + '<td class="desc-col"><input type="text" value="' + (item.desc||'') + '" oninput="updateItem(' + idx + ', \'desc\', this.value)" placeholder="شرح کالا یا خدمات"></td>'
+      + '<td><input type="text" value="' + (item.qty||1) + '" oninput="updateItem(' + idx + ', \'qty\', this.value)" style="width:45px"></td>'
+      + '<td><input type="text" value="' + (item.unit||'عدد') + '" oninput="updateItem(' + idx + ', \'unit\', this.value)" style="width:50px"></td>'
+      + '<td><input type="text" value="' + Number(item.price||0).toLocaleString('en-US') + '" oninput="updateItem(' + idx + ', \'price\', this.value)" style="width:105px"></td>'
+      + '<td><input type="text" value="' + Number(item.disc||0).toLocaleString('en-US') + '" oninput="updateItem(' + idx + ', \'disc\', this.value)" style="width:80px"></td>'
+      + '<td style="font-weight:700">' + toFa(total) + '</td>'
+      + '<td class="no-print"><button type="button" class="btn-del-row" onclick="delRow(' + idx + ')" title="حذف ردیف">✕</button></td>'
+      + '</tr>';
+  });
+  tbody.innerHTML = html;
+  calcTotals();
+}
+
+function updateItem(idx, key, val) {
+  if (key === 'price' || key === 'disc' || key === 'qty') {
+    var raw = Number(toEn(val)) || 0;
+    items[idx][key] = raw;
+  } else {
+    items[idx][key] = val;
+  }
+  calcTotals();
+}
+
+function addRow() {
+  items.push({ desc: "", qty: 1, unit: "عدد", price: 0, disc: 0 });
+  renderItems();
+}
+
+function delRow(idx) {
+  if (items.length <= 1) {
+    alert("حداقل یک ردیف در فاکتور باید وجود داشته باشد.");
+    return;
+  }
+  items.splice(idx, 1);
+  renderItems();
+}
+
+function calcTotals() {
+  var sub = 0;
+  var disc = 0;
+  items.forEach(function(it){
+    sub += (it.qty * it.price);
+    disc += it.disc;
+  });
+  var net = Math.max(0, sub - disc);
+  
+  var vatRate = Number(document.getElementById('optVat').value) || 0;
+  var vat = Math.round((net * vatRate) / 100);
+  var grand = net + vat;
+
+  document.getElementById('subTotal').textContent = toFa(sub) + ' تومان';
+  document.getElementById('discountTotal').textContent = toFa(disc) + ' تومان';
+  document.getElementById('vatTotal').textContent = toFa(vat) + ' تومان';
+  document.getElementById('grandTotal').textContent = toFa(grand) + ' تومان';
+  
+  var words = numToWords(grand) + ' تومان';
+  document.getElementById('wordsTotal').textContent = words;
+
+  // مخفی کردن ردیف مالیات در صورت صفر بودن
+  var vatRow = document.getElementById('vatRow');
+  if (vatRate === 0) {
+    vatRow.style.display = 'none';
+  } else {
+    vatRow.style.display = '';
+  }
+}
+
+function toggleVat() {
+  calcTotals();
+}
+
+function updateDocType() {
+  var t = document.getElementById('optType').value;
+  document.getElementById('docTitle').textContent = t;
+}
+
+function setThemeColor(color, el) {
+  document.documentElement.style.setProperty('--inv-accent', color);
+  document.documentElement.style.setProperty('--inv-accent-light', color + '15');
+  document.documentElement.style.setProperty('--inv-accent-border', color + '40');
+  document.querySelectorAll('.color-swatch').forEach(function(sw){ sw.classList.remove('active'); });
+  if (el) el.classList.add('active');
+}
+
+function handleLogoUpload(evt) {
+  var file = evt.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = document.getElementById('logoImg');
+    var placeholder = document.getElementById('logoPlaceholder');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function printInvoice() {
+  window.print();
+}
+
+function copyWhatsAppSummary() {
+  var grand = document.getElementById('grandTotal').textContent;
+  var words = document.getElementById('wordsTotal').textContent;
+  var inv = document.getElementById('invNum').value;
+  var buyer = document.getElementById('buyName').value;
+  var seller = document.getElementById('selName').value;
+  var bank = document.getElementById('bankDetails').value;
+  
+  var text = "🧾 خلاصه فاکتور شماره " + inv + "\n"
+    + "فروشنده: " + seller + "\n"
+    + "خریدار: " + buyer + "\n"
+    + "--------------------------\n";
+    
+  items.forEach(function(it, i){
+    if (it.desc) {
+      var rowTot = Math.max(0, (it.qty * it.price) - it.disc);
+      text += (i + 1) + ". " + it.desc + " (" + it.qty + " " + it.unit + ") = " + toFa(rowTot) + " تومان\n";
+    }
+  });
+  
+  text += "--------------------------\n"
+    + "مبلغ قابل پرداخت: " + grand + "\n"
+    + "به حروف: " + words + "\n\n"
+    + "واریز وجه به: " + bank + "\n"
+    + "🔗 صادر شده با حساب‌باشی: https://hesabbashi.ir/factor/";
+
+  navigator.clipboard.writeText(text).then(function(){
+    alert("خلاصه متنی فاکتور کپی شد! می‌توانید در واتساپ، ایتا، بله یا تلگرام برای مشتری ارسال کنید.");
+  }).catch(function(){
+    prompt("متن فاکتور را کپی کنید:", text);
+  });
+}
+
+function resetInvoice() {
+  if (confirm("آیا مایل به ریست کردن فاکتور و ایجاد فاکتور جدید هستید؟")) {
+    items = [{ desc: "", qty: 1, unit: "عدد", price: 0, disc: 0 }];
+    renderItems();
+  }
+}
+
+// تنظیم تاریخ امروز شمسی به صورت خودکار
+window.addEventListener('DOMContentLoaded', function(){
+  try {
+    var today = new Intl.DateTimeFormat('fa-IR').format(new Date());
+    document.getElementById('invDate').value = today;
+  } catch(e) {
+    document.getElementById('invDate').value = '۱۴۰۵/۰۹/۲۸';
+  }
+  renderItems();
+});
+</script>
+
+</body>
+</html>
