@@ -1,0 +1,39 @@
+name: Auto SEO Content Engine
+
+on:
+  schedule:
+    # هر روز ساعت 07:30 صبح به وقت تهران
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Auto SEO Engine
+        run: |
+          python3 scripts/auto_seo_publisher.py
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "hesabbashi-seo-bot"
+          git config --global user.email "bot@hesabbashi.ir"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No new changes to commit."
+          else
+            git commit -m "🤖 Auto SEO Engine: publish new guide [skip ci]"
+            git push origin main
+          fi
