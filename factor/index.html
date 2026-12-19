@@ -677,6 +677,17 @@
 }
 </style>
 <style id="printPageRule">@media print { @page { size: A4 portrait; margin: 8mm 10mm; } }</style>
+<!-- Najva Web Push -->
+<script>
+window.NAJVA = window.NAJVA || {};
+var _najvaScript = document.createElement("script");
+_najvaScript.src = "https://van.najva.com/static/js/main-script.js";
+_najvaScript.defer = true;
+_najvaScript.id = "najva-mini-script";
+_najvaScript.setAttribute("data-najva-id", "a3dc9784-d1a6-4376-b69b-83ffdcb3381a");
+document.head.appendChild(_najvaScript);
+</script>
+
 </head>
 <body>
 
@@ -1172,6 +1183,5 @@ window.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 
-<script src="/assets/popup-ad.js?v=1" defer></script>
 </body>
 </html>
