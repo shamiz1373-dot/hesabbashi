@@ -343,6 +343,7 @@ def build_article_page(topic, body_html, faqs):
   <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
 </aside>
 
+<script src="/assets/popup-ad.js?v=1" defer></script>
 </body>
 </html>'''
 
