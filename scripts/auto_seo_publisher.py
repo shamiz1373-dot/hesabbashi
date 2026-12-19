@@ -32,21 +32,6 @@ def get_gemini_keys():
 GEMINI_KEYS = get_gemini_keys()
 
 # Supported fast models
-
-# Strict Ethical & Legal System Guardrails
-ETHICAL_SYSTEM_PROMPT = """
-دستورالعمل‌های اخلاقی و حقوقی الزامی (غیرقابل تغییر):
-۱. صحت و سندیت کامل: تمامی ارقام، فرمول‌ها و تحلیل‌ها باید ۱۰۰٪ مستند و منطبق بر قوانین رسمی کشور (قانون کار، مصوبات شورای عالی کار، بخشنامه‌های بانک مرکزی و قوانین مالیاتی) باشند. انتشار هرگونه اطلاعات غلط، غیررسمی یا شایعه اکیداً ممنوع است.
-۲. اصل بی‌طرفی و عدم ترور شخصیت: محتوا باید کاملاً اداری، آموزشی، تخصصی و به دور از هرگونه سوگیری، نام بردن منفی از اشخاص حقیقی، افترا یا ورود به مناقشات سیاسی باشد.
-۳. خروجی فقط کدهای تمیز HTML (شامل h2, h3, p, ul, table) بدون تگ‌های html یا body باشد.
-"""
-
-# RSS Feed sources (Finance, Economy & Labor)
-RSS_FEEDS = [
-    "https://talanews.com/feed",
-    "https://www.irhesabdaran.ir/feed"
-]
-
 MODELS = [
     "gemini-flash-lite-latest",
     "gemini-3.1-flash-lite",
@@ -267,7 +252,17 @@ def build_article_page(topic, body_html, faqs):
     a.appendChild(l);
 }}(window,document,"yektanet");
 </script>
-</head>
+<!-- Najva Web Push -->
+<script>
+window.NAJVA = window.NAJVA || {};
+var _najvaScript = document.createElement("script");
+_najvaScript.src = "https://van.najva.com/static/js/main-script.js";
+_najvaScript.defer = true;
+_najvaScript.id = "najva-mini-script";
+_najvaScript.setAttribute("data-najva-id", "a3dc9784-d1a6-4376-b69b-83ffdcb3381a");
+document.head.appendChild(_najvaScript);
+</script>
+\n</head>
 <body>
 
 <div class="wrap">
@@ -343,7 +338,6 @@ def build_article_page(topic, body_html, faqs):
   <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
 </aside>
 
-<script src="/assets/popup-ad.js?v=1" defer></script>
 </body>
 </html>'''
 
@@ -407,7 +401,7 @@ def main():
         return
 
     print(f"🚀 Starting automated generation for: '{selected_topic['title']}' ({selected_topic['slug']})")
-    body = query_gemini(ETHICAL_SYSTEM_PROMPT + "\n" + selected_topic["prompt"])
+    body = query_gemini(selected_topic["prompt"])
     body = re.sub(r"^```html\s*", "", body, flags=re.MULTILINE)
     body = re.sub(r"```$", "", body, flags=re.MULTILINE).strip()
 
