@@ -341,6 +341,26 @@ function dayWage(minw){return minw/30}
 function hourly(base){return base/(30*7.33)}
  var M=CFG.MIN_WAGE;
  var T={
+  bank:{name:"سود بانکی و صندوق",hint:"فرمول رسمی: سود ماهانه = (سپرده × روزهای ماه × نرخ سود سالانه) ÷ ۳۶۵۰۰ • بر مبنای فرمول روزشمار بانک مرکزی",
+   f:[["deposit","مبلغ سپرده‌گذاری","تومان",100000000,"m"],["rate","نرخ سود سالانه (درصد)","درصد",25,"d",0.1,100],["days","تعداد روزهای ماه","روز",30,"n",28,31]],
+   run:function(v){
+     var p=v.deposit,r=v.rate,d=v.days;
+     var monthly=Math.round((p*d*r)/36500);
+     var daily=Math.round((p*r)/36500);
+     var quarterly=monthly*3;
+     var yearly=Math.round((p*r)/100);
+     return {
+       mL:"سود ماهانه دریافتی",
+       mV:monthly,
+       rows:[
+         ["سود ماهانه سپرده ("+fa(d)+" روزه)",monthly,"pos"],
+         ["سود روزانه دریافتی",daily],
+         ["سود ۳ ماهه (فصلی)",quarterly],
+         ["کل سود دریافتی در یک سال",yearly,"pos"],
+         ["مجموع اصل سرمایه + سود یک سال",p+yearly]
+       ]
+     };
+   }},
   eidi:{name:"عیدی و پاداش",hint:"عیدی = (حقوق پایه × ۲) ÷ ۱۲ × ماه‌های کارکرد • سقف قانونی: ۹۰ روز حداقل مزد",
    f:[["base","حقوق پایه ماهانه (آخرین مزد)","تومان",M,"m"],["months","ماه‌های کارکرد در سال","ماه",12,"n",1,12],["minw","حداقل دستمزد ماهانه ۱۴۰۵","تومان",M,"m"]],
    run:function(v){
@@ -438,12 +458,13 @@ function hourly(base){return base/(30*7.33)}
    }}
 };
 var ZERO_OK=["house","bon","married","sanavat","mint","exempt"];
-var order=["pay","tax","eidi","sev","loan","gold"],cur="pay",last="";
-var SUB={pay:"فیش کامل + بیمه و مالیات",tax:"پلکان ۱۴۰۵ و نرخ مؤثر",eidi:"۶۰ روز مزد + معافیت",
+var order=["pay","tax","bank","eidi","sev","loan","gold"],cur="pay",last="";
+var SUB={pay:"فیش کامل + بیمه و مالیات",tax:"پلکان ۱۴۰۵ و نرخ مؤثر",bank:"سود روزشمار، ماهانه و سالانه",eidi:"۶۰ روز مزد + معافیت",
   sev:"یک ماه به ازای هر سال",loan:"قسط مساوی و کل سود",gold:"ارزش ذاتی و درصد حباب"};
 var ICON={
   pay:'<rect x="5" y="3.2" width="14" height="17.6" rx="2.6"/><path d="M8.4 8h7.2M8.4 11.6h7.2M8.4 15.2h4.2"/>',
   tax:'<circle cx="12" cy="12" r="8.6"/><path d="M9 15l6-6"/><circle cx="9.6" cy="9.6" r="1.1"/><circle cx="14.4" cy="14.4" r="1.1"/>',
+  bank:'<path d="M3.4 9.6L12 4.4l8.6 5.2H3.4zM3.4 18.6h17.2M6.6 11.2v6M10.2 11.2v6M13.8 11.2v6M17.4 11.2v6"/>',
   eidi:'<path d="M4.4 10.4h15.2v8.2a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M3.4 7h17.2v3.4H3.4z"/><path d="M12 7v13.2"/><path d="M12 7S10.6 3.6 8.6 4.2 8 7 12 7zM12 7s1.4-3.4 3.4-2.8S16 7 12 7z"/>',
   sev:'<circle cx="12" cy="12.6" r="8"/><path d="M12 8.4v4.4l3 1.8"/><path d="M8.6 3.4h6.8"/>',
   loan:'<path d="M4 9.6h16l-1.4 9.2a1.6 1.6 0 0 1-1.6 1.4H7a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M8.4 9.6V7a3.6 3.6 0 0 1 7.2 0v2.6"/><path d="M12 13.4v3.4"/>',
@@ -495,6 +516,20 @@ function tabs(){
 function form(){
   var t=T[cur],h="";
   $("ttl").textContent="ماشین‌حساب "+t.name;$("hint").textContent=t.hint;
+  if(cur==="bank"){
+    h+='<p class="preset-lbl">انتخاب سریع مبلغ سپرده:</p><div class="preset-row preset-bank-amt">'
+      +'<button type="button" class="preset-btn" data-amt="50000000">۵۰ میلیون</button>'
+      +'<button type="button" class="preset-btn" aria-pressed="true" data-amt="100000000">۱۰۰ میلیون</button>'
+      +'<button type="button" class="preset-btn" data-amt="500000000">۵۰۰ میلیون</button>'
+      +'<button type="button" class="preset-btn" data-amt="1000000000">۱ میلیارد</button>'
+      +'</div>';
+    h+='<p class="preset-lbl">نرخ‌های سود رایج بانکی و صندوق‌ها:</p><div class="preset-row preset-bank-rate">'
+      +'<button type="button" class="preset-btn" data-r="22.5">سپرده بانکی (۲۲.۵٪)</button>'
+      +'<button type="button" class="preset-btn" aria-pressed="true" data-r="25">صندوق درآمد ثابت (۲۵٪)</button>'
+      +'<button type="button" class="preset-btn" data-r="28">صندوق پربازده (۲۸٪)</button>'
+      +'<button type="button" class="preset-btn" data-r="30">گواهی خاص (۳۰٪)</button>'
+      +'</div>';
+  }
   if(cur==="gold"){
     h+='<p class="preset-lbl">انتخاب سریع نوع سکه:</p><div class="preset-row">'
       +'<button type="button" class="preset-btn" aria-pressed="true" data-w="8.133" data-p="256440000">تمام امامی</button>'
@@ -510,6 +545,26 @@ function form(){
   var st=store()[cur];
   if(st)t.f.forEach(function(f){if(st[f[0]]!==undefined&&$("f_"+f[0]))$("f_"+f[0]).value=st[f[0]]});
   $("res").classList.remove("on");var em=$("empty");if(em)em.style.display="";
+  if(cur==="bank"){
+    var pAmt=$("fields").querySelectorAll(".preset-bank-amt .preset-btn");
+    pAmt.forEach(function(btn){
+      btn.onclick=function(){
+        pAmt.forEach(function(b){b.setAttribute("aria-pressed","false")});
+        btn.setAttribute("aria-pressed","true");
+        $("f_deposit").value=money(Number(btn.getAttribute("data-amt")));
+        calc();
+      };
+    });
+    var pRate=$("fields").querySelectorAll(".preset-bank-rate .preset-btn");
+    pRate.forEach(function(btn){
+      btn.onclick=function(){
+        pRate.forEach(function(b){b.setAttribute("aria-pressed","false")});
+        btn.setAttribute("aria-pressed","true");
+        $("f_rate").value=fa(btn.getAttribute("data-r"));
+        calc();
+      };
+    });
+  }
   if(cur==="gold"){
     var pb=$("fields").querySelectorAll(".preset-btn");
     pb.forEach(function(btn){
