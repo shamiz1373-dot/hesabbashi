@@ -169,7 +169,7 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
 <div class="wrap">
 
 <!-- جایگاه تبلیغ بالا — کد بنر همسان یکتانت (container) را داخل این div بگذارید -->
-<div class="adslot" id="adTop"></div>
+<div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
 
 <nav class="tools" role="tablist" aria-label="انتخاب ماشین‌حساب" id="tabs"></nav>
 
@@ -218,7 +218,7 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
   </section>
 
   <!-- جایگاه تبلیغ ثابت زیر نتیجه — کد بنر همسان یکتانت را داخل این div بگذارید -->
-  <div class="adslot" id="adBottom"></div>
+  <div class="adslot" id="adBottom"><div id="pos-analysis-49631-bottom"></div></div>
 
   <aside class="card aff">
     <h2>قبل از گرفتن وام، قسطش را حساب کنید</h2>
@@ -693,5 +693,14 @@ window.addEventListener("hashchange",function(){
 });
 })();
 </script>
+
+<!-- بنر چسبان شناور پایین صفحه (استاندارد IAB با بالاترین بازدهی کلیک) -->
+<aside class="sticky-ad-bar" id="stickyAdBar" aria-label="تبلیغات">
+  <button type="button" class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('closed')" aria-label="بستن تبلیغ">
+    تبلیغات ✕
+  </button>
+  <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
+</aside>
+
 </body>
 </html>
