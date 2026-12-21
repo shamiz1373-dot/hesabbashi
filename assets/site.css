@@ -583,3 +583,63 @@ body { padding-bottom: 75px; }
 
 .sticky-ad-bar { display: none; }
 .sticky-ad-bar.active { display: flex; }
+
+/* ---------- ۱۲. استایل بنرهای تبلیغات مستقیم و رزرو اسپانسرشیپ ---------- */
+.direct-ad-banner {
+  background: var(--surface);
+  border: 1px dashed var(--brand-line, #B6D8EC);
+  border-radius: var(--r-md);
+  padding: 12px 18px;
+  margin: 14px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.direct-ad-banner:hover {
+  border-color: var(--brand);
+  box-shadow: var(--sh-1);
+}
+.direct-ad-banner .ad-tag {
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--brand);
+  background: var(--brand-soft, #E3F0F8);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.direct-ad-banner .ad-body {
+  flex: 1;
+  min-width: 200px;
+}
+.direct-ad-banner .ad-title {
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.direct-ad-banner .ad-desc {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.direct-ad-banner .ad-btn {
+  font-size: .8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand);
+  padding: 7px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s;
+}
+.direct-ad-banner .ad-btn:hover {
+  background: var(--brand-deep);
+}
+[data-theme="dark"] .direct-ad-banner {
+  background: #141C26;
+  border-color: rgba(255,255,255,0.12);
+}
