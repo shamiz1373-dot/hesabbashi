@@ -370,7 +370,7 @@ def update_index_html(slug, title):
         content = f.read()
     if f"/{slug}/" in content:
         return
-    pattern = r'(<ul class="guides">)(.*?)</ul>'
+    pattern = r'(<ul class="guides[^"]*">)(.*?)</ul>'
     match = re.search(pattern, content, re.DOTALL)
     if match:
         guides_inner = match.group(2)
