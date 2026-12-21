@@ -362,6 +362,33 @@ def update_sitemap(slug):
         f.write(content)
     print(f"Added /{slug}/ to sitemap.xml")
 
+def update_mag_html(slug, title, desc, cat="مالی"):
+    mag_path = "mag/index.html"
+    if not os.path.exists(mag_path):
+        return
+    with open(mag_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    if f"/{slug}/" in content:
+        return
+    
+    card_html = f'''
+    <a href="/{slug}/" class="mag-card" data-cat="labor">
+      <div>
+        <span class="mag-badge">📌 {cat}</span>
+        <h2>{title}</h2>
+        <p>{desc}</p>
+      </div>
+      <div class="mag-card-foot">
+        <span>مطالعه راهنما ←</span>
+        <small style="color:var(--muted);font-weight:400">جدید</small>
+      </div>
+    </a>'''
+    
+    content = content.replace('<div class="mag-grid" id="magGrid">', '<div class="mag-grid" id="magGrid">' + card_html)
+    with open(mag_path, "w", encoding="utf-8") as f:
+        f.write(content)
+    print(f"Added /{slug}/ to mag/index.html")
+
 def update_index_html(slug, title):
     index_path = "index.html"
     if not os.path.exists(index_path):
@@ -417,6 +444,7 @@ def main():
 
     update_sitemap(selected_topic["slug"])
     update_index_html(selected_topic["slug"], selected_topic["title"])
+    update_mag_html(selected_topic["slug"], selected_topic["title"], selected_topic["desc"])
     print("🎉 Publishing pipeline complete!")
 
 if __name__ == "__main__":
