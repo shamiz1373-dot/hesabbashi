@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تعرفه و سفارش تبلیغات در حساب‌باشی | اسپانسرشیپ و رپورتاژ</title>
+<meta name="description" content="تعرفه تبلیغات بنری، اسپانسرشیپ ابزارها و انتشار رپورتاژ آگهی در حساب‌باشی آنلاین. دسترسی مستقیم به هزاران حسابدار، مدیر شرکت، کارفرما و فعال اقتصادی.">
+<link rel="canonical" href="https://hesabbashi.ir/ads/">
+
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تعرفه و سفارش تبلیغات در حساب‌باشی آنلاین">
+<meta property="og:description" content="جایگاه‌های ویژه تبلیغاتی و رپورتاژ آگهی برای نرم‌افزارهای حسابداری، صرافی‌ها، بانک‌ها و خدمات مالی.">
+<meta property="og:url" content="https://hesabbashi.ir/ads/">
+<meta property="og:site_name" content="حساب‌باشی">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+
+<style>
+.ads-hero {
+  background: linear-gradient(135deg, var(--brand-deep, #073C5C), var(--brand, #0A6396));
+  color: #fff;
+  border-radius: var(--r-lg);
+  padding: 36px 24px;
+  text-align: center;
+  margin: 18px 0 28px;
+  box-shadow: var(--sh-2);
+}
+.ads-hero h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 12px; color: #fff; }
+.ads-hero p { font-size: .98rem; opacity: .92; max-width: 680px; margin: 0 auto; line-height: 1.9; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--r-md);
+  padding: 18px;
+  text-align: center;
+}
+.stat-card .num { font-size: 1.6rem; font-weight: 800; color: var(--brand); font-family: var(--display); }
+.stat-card .lbl { font-size: .84rem; color: var(--muted); margin-top: 4px; }
+
+.ad-slots-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 28px 0;
+}
+@media (min-width: 768px) {
+  .ad-slots-list { grid-template-columns: 1fr 1fr; }
+}
+
+.slot-box {
+  background: var(--surface);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--r-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--sh-1);
+  position: relative;
+  overflow: hidden;
+}
+.slot-badge {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #0369A1;
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+.slot-badge.gold { background: #FEF3C7; color: #92400E; }
+.slot-badge.green { background: #DCFCE7; color: #166534; }
+
+.slot-box h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+.slot-box p { font-size: .88rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+.slot-specs {
+  background: var(--surface-2, #FAF9F5);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: .82rem;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.slot-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+  font-size: .92rem;
+}
+.slot-price strong { font-size: 1.25rem; font-weight: 800; color: var(--money, #0A7A5C); font-family: var(--display); }
+
+.contact-cta-box {
+  background: var(--surface);
+  border: 2px solid var(--brand);
+  border-radius: var(--r-lg);
+  padding: 28px 22px;
+  text-align: center;
+  margin: 34px 0;
+  box-shadow: var(--sh-2);
+}
+.contact-cta-box h2 { font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.contact-cta-box p { font-size: .9rem; color: var(--muted); margin-bottom: 20px; }
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.btn-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--r-md);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-contact:hover { transform: translateY(-2px); box-shadow: var(--sh-1); }
+.btn-tg { background: #229ED9; color: #fff; }
+.btn-eitaa { background: #E05626; color: #fff; }
+.btn-bale { background: #2E8B57; color: #fff; }
+.btn-mail { background: var(--brand-deep); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header style="padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem">
+      <span style="background:var(--brand);color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem">🧮</span>
+      <span>حساب‌باشی</span>
+    </a>
+    <nav style="display:flex;gap:14px;font-size:.86rem">
+      <a href="/" style="color:var(--muted);text-decoration:none">صفحه اصلی</a>
+      <a href="/factor/" style="color:var(--muted);text-decoration:none">فاکتورساز آنلاین</a>
+      <a href="/ads/" style="color:var(--brand);font-weight:700;text-decoration:none">تعرفه تبلیغات</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" style="font-size:.82rem;color:var(--muted);margin:16px 0">
+    <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / <span>تبلیغات و اسپانسرشیپ</span>
+  </nav>
+
+  <section class="ads-hero">
+    <h1>تبلیغات و اسپانسرشیپ در حساب‌باشی آنلاین</h1>
+    <p>
+      دسترسی مستقیم و بدون واسطه به جامعه هدف حسابداران، مدیران عامل، کارفرمایان و صاحبان کسب‌وکارهای ایرانی در لحظه تصمیم‌گیری و محاسبات مالی.
+    </p>
+  </section>
+
+  <!-- ویژگی‌های آماری مخاطبان -->
+  <h2 style="font-size:1.25rem;font-weight:800;color:var(--ink);margin-bottom:14px">🎯 مشخصات جامعه هدف حساب‌باشی</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="num">۱۰۰٪ مالی و کاری</div>
+      <div class="lbl">مخاطبان کاملاً هدفمند و مرتبط</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">بیش از ۸۰٪</div>
+      <div class="lbl">دسترسی از طریق موبایل و تبلت</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">مدیران و حسابداران</div>
+      <div class="lbl">قدرت تصمیم‌گیری و خرید مستقیم</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">رتبه برتر گوگل</div>
+      <div class="lbl">ورودی کاملاً ارگانیک و طبیعی</div>
+    </div>
+  </div>
+
+  <!-- لیست جایگاه‌های تبلیغاتی -->
+  <h2 style="font-size:1.25rem;font-weight:800;color:var(--ink);margin:32px 0 16px">📌 جایگاه‌های تبلیغاتی قابل رزرو</h2>
+  
+  <div class="ad-slots-list">
+    <!-- جایگاه ۱ -->
+    <div class="slot-box">
+      <div>
+        <span class="slot-badge gold">پرطرفدارترین جایگاه</span>
+        <h3>بنر سراسری هدر (بالای ماشین‌حساب‌ها)</h3>
+        <p>دیده‌شده‌ترین بخش سایت درست بالای پنل ابزارهای اصلی. این بنر در اولین ثانیه ورود هر کاربر دیده می‌شود.</p>
+        <div class="slot-specs">
+          <div>📐 <strong>ابعاد:</strong> ۷۲۸×۹۰ یا ۹۷۰×۲۵۰ (دسکتاپ) / ۳۰۰×۲۵۰ (موبایل)</div>
+          <div>📌 <strong>محل نمایش:</strong> صفحه اصلی بالای تمام ابزارها</div>
+          <div>🎯 <strong>مناسب:</strong> نرم‌افزارهای حسابداری، بانک‌ها، خدمات ارزی</div>
+        </div>
+      </div>
+      <div class="slot-price">
+        <span>تعرفه اجاره ماهانه:</span>
+        <strong>تماس بگیرید</strong>
+      </div>
+    </div>
+
+    <!-- جایگاه ۲ -->
+    <div class="slot-box">
+      <div>
+        <span class="slot-badge">تخصصی B2B</span>
+        <h3>اسپانسر طلایی فاکتورساز رسمی (/factor/)</h3>
+        <p>مخاطبان این صفحه منحصراً مدیران خرید، صاحبان فروشگاه، اصناف و صادرکنندگان فاکتور هستند.</p>
+        <div class="slot-specs">
+          <div>📐 <strong>ابعاد:</strong> بنر افقی تمام‌عرض یا باکس معرفی نرم‌افزار</div>
+          <div>📌 <strong>محل نمایش:</strong> بالای کنترل‌های ابزار فاکتور آنلاین</div>
+          <div>🎯 <strong>مناسب:</strong> نرم‌افزارهای فروشگاهی، کارتخوان، تجهیزات اداری</div>
+        </div>
+      </div>
+      <div class="slot-price">
+        <span>تعرفه اجاره ماهانه:</span>
+        <strong>تماس بگیرید</strong>
+      </div>
+    </div>
+
+    <!-- جایگاه ۳ -->
+    <div class="slot-box">
+      <div>
+        <span class="slot-badge green">ماندگار و سئومحور</span>
+        <h3>رپورتاژ آگهی دائمی با لینک فالو (DoFollow)</h3>
+        <p>انتشار مقاله اختصاصی برند شما با رعایت استانداردهای سئو، آرشیو در نقشه سایت و ۲ بک‌لینک دائمی DoFollow.</p>
+        <div class="slot-specs">
+          <div>📄 <strong>تعداد کلمات:</strong> تا ۱۵۰۰ کلمه به همراه تصاویر</div>
+          <div>🔗 <strong>بک‌لینک:</strong> ۲ لینک فالو دائمی بدون حذف</div>
+          <div>🎯 <strong>مناسب:</strong> ارتقای رتبه سئو، معرفی محصول و برندسازی</div>
+        </div>
+      </div>
+      <div class="slot-price">
+        <span>تعرفه انتشار دائمی:</span>
+        <strong>توافقی / رقابتی</strong>
+      </div>
+    </div>
+
+    <!-- جایگاه ۴ -->
+    <div class="slot-box">
+      <div>
+        <span class="slot-badge">دیده‌شدن تضمینی</span>
+        <h3>بنر چسبان پایین صفحه (Sticky Bar)</h3>
+        <p>بنر شناور با دکمه بستن که هنگام اسکرول کاربر در پایین صفحه باقی می‌ماند و بالاترین نرخ کلیک را ثبت می‌کند.</p>
+        <div class="slot-specs">
+          <div>📐 <strong>ابعاد:</strong> استانداردهای عرض آزاد ۳۲۰×۵۰ و ۷۲۸×۹۰</div>
+          <div>📌 <strong>محل نمایش:</strong> چسبان در انتهای تمام صفحات</div>
+          <div>🎯 <strong>مناسب:</strong> کمپین‌های جذب لید، ثبت‌نام و نصب اپلیکیشن</div>
+        </div>
+      </div>
+      <div class="slot-price">
+        <span>تعرفه اجاره ماهانه:</span>
+        <strong>تماس بگیرید</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- شرایط و قوانین -->
+  <div class="card" style="padding:22px;margin-bottom:28px">
+    <h3 style="font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:10px">⚖️ خط‌مشی و قوانین پذیرش تبلیغات</h3>
+    <ul style="font-size:.88rem;color:var(--muted);line-height:2;padding-inline-start:20px">
+      <li>حساب‌باشی از پذیرش هرگونه تبلیغات شرط‌بندی، بازی‌های آنلاین غیرمجاز، پاپ‌آپ‌های اجباری یا نامتعارف معذور است.</li>
+      <li>طراحی و ابعاد بنر باید از فرمت‌های استاندارد تصویر (PNG، JPG یا WebP) با حجم کم پیروی کند.</li>
+      <li>برای سفارش‌های ۳ ماهه و سالانه، تخفیف همکاری اعمال خواهد شد.</li>
+    </ul>
+  </div>
+
+  <!-- باکس ارتباط و سفارش مستقیم -->
+  <section class="contact-cta-box">
+    <h2>رزرو جایگاه و دریافت مشاوره تبلیغات</h2>
+    <p>برای استعلام ظرفیت خالی جایگاه‌ها و رزرو تبلیغات بنری یا رپورتاژ آگهی، با ما در ارتباط باشید:</p>
+    <div class="contact-buttons">
+      <a href="https://t.me/hesabbashi_admin" target="_blank" rel="noopener" class="btn-contact btn-tg">
+        <span>💬 پیام در تلگرام</span>
+      </a>
+      <a href="https://eitaa.com/hesabbashi_admin" target="_blank" rel="noopener" class="btn-contact btn-eitaa">
+        <span>🔸 پیام در ایتا</span>
+      </a>
+      <a href="https://ble.ir/hesabbashi_admin" target="_blank" rel="noopener" class="btn-contact btn-bale">
+        <span>🟢 پیام در بله</span>
+      </a>
+      <a href="mailto:ads@hesabbashi.ir" class="btn-contact btn-mail">
+        <span>✉️ ایمیل: ads@hesabbashi.ir</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>حساب‌باشی آنلاین | دفتر محاسبات قانون کار، مالیات و سیستم‌های مالی</p>
+    <div class="foot-links">
+      <a href="/">صفحه اصلی</a>
+      <a href="/factor/">فاکتورساز آنلاین</a>
+      <a href="/ads/" style="color:var(--brand);font-weight:700">تعرفه تبلیغات</a>
+      <a href="/sood-bank/">سود بانکی</a>
+      <a href="/sanavat/">سنوات کارگران</a>
+      <a href="/sitemap.xml">نقشه سایت</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
