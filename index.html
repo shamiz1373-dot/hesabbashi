@@ -250,8 +250,7 @@ document.head.appendChild(_najvaScript);
       <li><a href="/arz/"><span class="num">۶</span><span>راهنمای دریافت ارز مسافرتی ۵۰۰ دلاری در بله و فرودگاه امام</span><em>راهنما</em></a></li>
       <li><a href="/sood-bank/"><span class="num">۷</span><span>سود سپرده بانکی چقدر است؟ مقایسه سود بانک‌ها و صندوق درآمد ثابت</span><em>راهنما</em></a></li>
     
-      <li><a href="/sanavat/"><span class="num">۸</span><span>فرمول محاسبه سنوات پایان کار کارگران + جدول سنوات و نحوه تسویه سالانه</span><em>راهنما</em></a></li>
-      <li><a href="/vam-ezdevaj/"><span class="num">۹</span><span>شرایط و مدارک ثبت نام وام ازدواج + مبلغ، اقساط ماهانه و ضامنین بانکی</span><em>راهنما</em></a></li></ul>
+      <li><a href="/sanavat/"><span class="num">۸</span><span>فرمول محاسبه سنوات پایان کار کارگران + جدول سنوات و نحوه تسویه سالانه</span><em>راهنما</em></a></li></ul>
   </article>
 
 <article class="card seo seo-wide">
@@ -771,6 +770,22 @@ window.addEventListener("hashchange",function(){
   </button>
   <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
 </aside>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var b = document.getElementById("stickyAdBar");
+  var c = document.getElementById("pos-analysis-49631-sticky");
+  if (b && c) {
+    var obs = new MutationObserver(function(){
+      if (c.children.length > 0 && c.offsetHeight > 15) { b.classList.add("active"); }
+    });
+    obs.observe(c, {childList: true, subtree: true});
+    setTimeout(function(){
+      if (c.children.length > 0 && c.offsetHeight > 15) { b.classList.add("active"); }
+    }, 3500);
+  }
+});
+</script>
 
 </body>
 </html>
