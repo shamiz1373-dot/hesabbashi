@@ -250,7 +250,7 @@ document.head.appendChild(_najvaScript);
 
   <article class="card guides-card">
     <div class="card-h"><h2>راهنماهای تخصصی</h2><p class="hint">هر مقاله با فرمول رسمی، مثال عددی و لینک مستقیم به همان ماشین‌حساب.</p></div>
-    <ul class="guides collapsed" id="guidesList">
+    <ul class="guides">
       <li><a href="/eydi/"><span class="num">۱</span><span>فرمول محاسبه عیدی کارگران در سال جدید + جدول و مالیات</span><em>راهنما</em></a></li>
       <li><a href="/hobab/"><span class="num">۲</span><span>حباب سکه چیست و چگونه محاسبه می‌شود؟ فرمول ارزش ذاتی طلا</span><em>راهنما</em></a></li>
       <li><a href="/overtime/"><span class="num">۳</span><span>فرمول محاسبه اضافه‌کاری، جمعه‌کاری و شب‌کاری در قانون کار</span><em>راهنما</em></a></li>
@@ -260,10 +260,7 @@ document.head.appendChild(_najvaScript);
       <li><a href="/sood-bank/"><span class="num">۷</span><span>سود سپرده بانکی چقدر است؟ مقایسه سود بانک‌ها و صندوق درآمد ثابت</span><em>راهنما</em></a></li>
     
       <li><a href="/sanavat/"><span class="num">۸</span><span>فرمول محاسبه سنوات پایان کار کارگران + جدول سنوات و نحوه تسویه سالانه</span><em>راهنما</em></a></li></ul>
-    <button type="button" class="guides-toggle-btn" id="guidesToggleBtn" onclick="toggleGuides()">
-      <span id="guidesToggleText">مشاهده همه راهنماها</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-    </button>
+
   </article>
 
 <article class="card seo seo-wide">
@@ -796,46 +793,6 @@ document.addEventListener("DOMContentLoaded", function(){
     setTimeout(function(){
       if (c.children.length > 0 && c.offsetHeight > 15) { b.classList.add("active"); }
     }, 3500);
-  }
-});
-</script>
-
-<script>
-function toggleGuides() {
-  var list = document.getElementById('guidesList');
-  var btn = document.getElementById('guidesToggleBtn');
-  var txt = document.getElementById('guidesToggleText');
-  if (!list || !btn || !txt) return;
-
-  var total = list.querySelectorAll('li').length;
-  var hiddenCount = total - 4;
-
-  if (list.classList.contains('collapsed')) {
-    list.classList.remove('collapsed');
-    btn.classList.add('expanded');
-    txt.textContent = 'بستن آرشیو راهنماها ⌃';
-  } else {
-    list.classList.add('collapsed');
-    btn.classList.remove('expanded');
-    txt.textContent = 'مشاهده همه راهنماها (' + (hiddenCount > 0 ? hiddenCount + ' راهنمای دیگر ⌵' : '⌵') + ')';
-    var card = document.querySelector('.guides-card');
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  var list = document.getElementById('guidesList');
-  var txt = document.getElementById('guidesToggleText');
-  var btn = document.getElementById('guidesToggleBtn');
-  if (list && txt && btn) {
-    var total = list.querySelectorAll('li').length;
-    var hiddenCount = total - 4;
-    if (hiddenCount > 0) {
-      txt.textContent = 'مشاهده همه راهنماها (' + hiddenCount + ' راهنمای دیگر ⌵)';
-      btn.style.display = 'flex';
-    } else {
-      btn.style.display = 'none';
-    }
   }
 });
 </script>
