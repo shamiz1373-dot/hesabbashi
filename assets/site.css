@@ -643,3 +643,47 @@ body { padding-bottom: 75px; }
   background: #141C26;
   border-color: rgba(255,255,255,0.12);
 }
+
+/* ---------- ۱۳. استایل فشرده‌سازی هوشمند لیست مقالات و راهنماها ---------- */
+.guides.collapsed li:nth-child(n+5) {
+  display: none !important;
+}
+.guides-toggle-btn {
+  width: 100%;
+  padding: 12px 18px;
+  margin-top: 14px;
+  background: var(--surface-2, #FAF9F5);
+  border: 1px solid var(--line, #E1DFD4);
+  border-radius: var(--r-md);
+  color: var(--brand);
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.guides-toggle-btn:hover {
+  background: var(--brand-soft, #E3F0F8);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+.guides-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .25s ease;
+}
+.guides-toggle-btn.expanded svg {
+  transform: rotate(180deg);
+}
+[data-theme="dark"] .guides-toggle-btn {
+  background: #141C26;
+  border-color: rgba(255,255,255,0.08);
+}
+[data-theme="dark"] .guides-toggle-btn:hover {
+  background: #1A2634;
+  border-color: var(--brand);
+}
