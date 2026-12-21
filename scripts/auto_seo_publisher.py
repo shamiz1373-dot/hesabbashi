@@ -254,7 +254,7 @@ def build_article_page(topic, body_html, faqs):
 </script>
 <!-- Najva Web Push -->
 <script>
-window.NAJVA = window.NAJVA || {};
+window.NAJVA = window.NAJVA || {{}};
 var _najvaScript = document.createElement("script");
 _najvaScript.src = "https://van.najva.com/static/js/main-script.js";
 _najvaScript.defer = true;
