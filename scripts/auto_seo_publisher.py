@@ -347,10 +347,23 @@ document.head.appendChild(_najvaScript);
 
   <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
 
-  <main class="card" style="padding:24px 22px;line-height:2">
-    <h1 style="font-size:1.65rem;font-weight:800;color:var(--ink);margin-bottom:14px">{title}</h1>
+  <main class="card" style="padding:28px 24px">
     
-    <div class="article-content" style="font-size:.96rem;color:var(--ink)">
+    <div class="article-hero-wrap">
+      <div class="article-meta-bar">
+        <span class="article-cat-tag">📌 راهنمای تخصصی</span>
+        <span>⏱️ زمان مطالعه: ۵ دقیقه</span>
+        <span>📅 به‌روزرسانی: سال جدید</span>
+        <span>✍️ تحریریه حساب‌باشی</span>
+      </div>
+      <h1 class="article-title-h1">{title}</h1>
+    </div>
+
+    <div class="article-lead">
+      <strong>چکیده راهنما:</strong> {desc}
+    </div>
+
+    <div class="article-content">
       {body_html}
     </div>
 
