@@ -222,6 +222,8 @@ def build_article_page(topic, body_html, faqs):
     desc = topic["desc"]
     tool_link = topic.get("tool_link", "/")
     tool_cta = topic.get("tool_cta", "محاسبه آنلاین در حساب‌باشی")
+    cover_img = topic.get("cover_img", "/assets/img/og.jpg")
+    cat_name = topic.get("cat_name", "📌 راهنمای تخصصی")
     now_date = datetime.now().strftime("%Y-%m-%d")
 
     faq_json = []
@@ -238,14 +240,15 @@ def build_article_page(topic, body_html, faqs):
     </details>''')
 
     faq_schema_str = json.dumps(faq_json, ensure_ascii=False)
-    faq_html_str = "\n".join(faq_html)
+    faq_html_str = "
+".join(faq_html)
 
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title} | حساب‌باشی</title>
+<title>{title} | مجله حساب‌باشی</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://hesabbashi.ir/{slug}/">
 
@@ -255,11 +258,11 @@ def build_article_page(topic, body_html, faqs):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://hesabbashi.ir/{slug}/">
 <meta property="og:site_name" content="حساب‌باشی">
-<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+<meta property="og:image" content="https://hesabbashi.ir{cover_img}">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 
 <script type="application/ld+json">
 {{
@@ -270,10 +273,15 @@ def build_article_page(topic, body_html, faqs):
       "@id": "https://hesabbashi.ir/{slug}/#article",
       "headline": "{title}",
       "description": "{desc}",
+      "image": "https://hesabbashi.ir{cover_img}",
       "inLanguage": "fa-IR",
       "mainEntityOfPage": "https://hesabbashi.ir/{slug}/",
       "datePublished": "{now_date}",
       "dateModified": "{now_date}",
+      "author": {{
+        "@type": "Organization",
+        "name": "تحریریه اقتصادی حساب‌باشی"
+      }},
       "publisher": {{
         "@type": "Organization",
         "name": "حساب‌باشی",
@@ -284,7 +292,8 @@ def build_article_page(topic, body_html, faqs):
       "@type": "BreadcrumbList",
       "itemListElement": [
         {{"@type": "ListItem", "position": 1, "name": "حساب‌باشی", "item": "https://hesabbashi.ir/"}},
-        {{"@type": "ListItem", "position": 2, "name": "{title}", "item": "https://hesabbashi.ir/{slug}/"}}
+        {{"@type": "ListItem", "position": 2, "name": "مجله مالی", "item": "https://hesabbashi.ir/mag/"}},
+        {{"@type": "ListItem", "position": 3, "name": "{title}", "item": "https://hesabbashi.ir/{slug}/"}}
       ]
     }},
     {{
@@ -325,7 +334,7 @@ _najvaScript.id = "najva-mini-script";
 _najvaScript.setAttribute("data-najva-id", "a3dc9784-d1a6-4376-b69b-83ffdcb3381a");
 document.head.appendChild(_najvaScript);
 </script>
-\n</head>
+</head>
 <body>
 
 <div class="wrap">
@@ -335,62 +344,100 @@ document.head.appendChild(_najvaScript);
       <span>حساب‌باشی</span>
     </a>
     <nav style="display:flex;gap:14px;font-size:.86rem">
-      <a href="/factor/" style="color:var(--brand);font-weight:700;text-decoration:none">فاکتورساز آنلاین</a>
-      <a href="/?tool=bank" style="color:var(--muted);text-decoration:none">سود بانکی</a>
-      <a href="/eydi/" style="color:var(--muted);text-decoration:none">عیدی کارگران</a>
+      <a href="/hobab/" style="color:var(--brand);font-weight:700;text-decoration:none">حباب‌سنج سکه</a>
+      <a href="/factor/" style="color:var(--muted);text-decoration:none">فاکتورساز</a>
+      <a href="/mag/" style="color:var(--muted);text-decoration:none">مجله تخصصی</a>
     </nav>
   </header>
 
   <nav class="breadcrumb" style="font-size:.82rem;color:var(--muted);margin:16px 0">
-    <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / <span>{title}</span>
+    <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / 
+    <a href="/mag/" style="color:var(--muted);text-decoration:none">مجله مالی</a> / 
+    <span>{title}</span>
   </nav>
 
   <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
 
-  <main class="card" style="padding:28px 24px">
+  <!-- کانتینر اصلی مقاله به سبک ژورنالی زومیت -->
+  <main class="mag-article-container">
     
-    <div class="article-hero-wrap">
-      <div class="article-meta-bar">
-        <span class="article-cat-tag">📌 راهنمای تخصصی</span>
-        <span>⏱️ زمان مطالعه: ۵ دقیقه</span>
-        <span>📅 به‌روزرسانی: سال جدید</span>
-        <span>✍️ تحریریه حساب‌باشی</span>
+    <header class="mag-header">
+      <div class="mag-cat-badge">{cat_name}</div>
+      <h1 class="mag-h1">{title}</h1>
+      
+      <div class="mag-meta-row">
+        <div class="mag-author-box">
+          <div class="mag-author-avatar">🧮</div>
+          <div>
+            <div class="mag-author-name">تحریریه اقتصادی حساب‌باشی</div>
+            <div style="font-size:.76rem;color:var(--muted)">بررسی مستند قوانین مالی و بخشنامه‌های رسمی کشور</div>
+          </div>
+        </div>
+        <div class="mag-meta-stats">
+          <span>📅 به‌روزرسانی: سال جدید</span>
+          <span>⏱️ ۵ دقیقه مطالعه</span>
+        </div>
       </div>
-      <h1 class="article-title-h1">{title}</h1>
+    </header>
+
+    <!-- تصویر شاخص بزرگ و مدرن -->
+    <figure class="mag-featured-figure">
+      <img src="{cover_img}" alt="{title}" class="mag-featured-img" width="1200" height="675" loading="eager">
+      <figcaption class="mag-featured-caption">
+        تصویر شاخص: راهنمای تحلیلی {title} - حساب‌باشی آنلاین
+      </figcaption>
+    </figure>
+
+    <!-- کادر نکات کلیدی -->
+    <div class="mag-takeaways-box">
+      <div class="mag-takeaways-title">
+        <span>⚡ چکیده و نکات کلیدی این راهنما:</span>
+      </div>
+      <p style="margin:0;font-size:.9rem;line-height:1.9;color:var(--ink-2)">{desc}</p>
     </div>
 
-    <div class="article-lead">
-      <strong>چکیده راهنما:</strong> {desc}
-    </div>
-
-    <div class="article-content">
+    <!-- بدنه اصلی مقاله -->
+    <article class="mag-body">
       {body_html}
-    </div>
 
-    <div style="background:var(--brand-tint,#E0F2FE);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;margin:28px 0">
-      <h3 style="margin:0 0 8px;font-size:1.1rem;color:var(--brand)">محاسبه آنی و دقیق در حساب‌باشی</h3>
-      <p style="margin:0 0 14px;font-size:.88rem;color:var(--muted)">برای محاسبه فوری بر اساس ارقام واقعی خود، روی دکمه زیر بزنید:</p>
-      <a href="{tool_link}" style="display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:10px 24px;border-radius:999px;font-size:.9rem">
-        {tool_cta} ←
-      </a>
-    </div>
-
-    <div class="adslot" id="adIn"><div id="pos-analysis-49631"></div></div>
-
-    <h2 style="font-size:1.2rem;font-weight:800;color:var(--ink);margin:24px 0 14px">❓ سوالات متداول</h2>
-    <div class="faq-list">
-{faq_html_str}
-    </div>
-
-    <div style="margin-top:28px;padding-top:18px;border-top:1px dashed var(--border)">
-      <p style="font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:10px">ارسال این راهنما برای دیگران:</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <a href="https://eitaa.com/share/url?url=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:6px 14px;border-radius:8px;background:#FFF7ED;color:#C2410C;text-decoration:none;font-size:.82rem;font-weight:700">🔸 ایتا</a>
-        <a href="https://ble.ir/share/url?url=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:6px 14px;border-radius:8px;background:#F0FDF4;color:#15803D;text-decoration:none;font-size:.82rem;font-weight:700">🟢 بله</a>
-        <a href="https://t.me/share/url?url=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:6px 14px;border-radius:8px;background:#F0F9FF;color:#0369A1;text-decoration:none;font-size:.82rem;font-weight:700">🔹 تلگرام</a>
-        <a href="https://api.whatsapp.com/send?text=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:6px 14px;border-radius:8px;background:#ECFDF5;color:#047857;text-decoration:none;font-size:.82rem;font-weight:700">💬 واتساپ</a>
+      <!-- ویجت دعوت به ماشین‌حساب آنلاین -->
+      <div class="article-calc-card">
+        <h3>محاسبه آنی و دقیق در سامانه‌های هوشمند حساب‌باشی</h3>
+        <p>بدون نیاز به فرمول‌های پیچیده دستی! ارقام خود را وارد کنید و نتیجه دقیق را بلافاصله دریافت نمایید:</p>
+        <a href="{tool_link}" class="article-calc-btn">
+          <span>{tool_cta}</span>
+          <span>←</span>
+        </a>
       </div>
-    </div>
+
+      <div class="adslot" id="adIn"><div id="pos-analysis-49631"></div></div>
+
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--ink);margin:32px 0 16px">❓ سوالات متداول کاربران</h2>
+      <div class="faq-list">
+{faq_html_str}
+      </div>
+
+      <!-- کارت مشخصات نویسنده -->
+      <div class="mag-author-card">
+        <div class="avatar">🧮</div>
+        <div class="info">
+          <h4>تحریریه اقتصادی حساب‌باشی آنلاین</h4>
+          <p>تیم پژوهش و محاسبات مالی حساب‌باشی روزانه جدیدترین بخشنامه‌های قانون کار، آیین‌نامه‌های مالیاتی و فرمول‌های کاربردی اقتصاد ایران را بررسی و تحلیل می‌کند.</p>
+        </div>
+      </div>
+
+      <!-- دکمه‌های اشتراک‌گذاری -->
+      <div style="margin-top:24px;padding-top:16px;border-top:1px dashed var(--border)">
+        <p style="font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:10px">ارسال این راهنما برای دیگران:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a href="https://eitaa.com/share/url?url=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:8px 18px;border-radius:8px;background:#FFF7ED;color:#C2410C;text-decoration:none;font-size:.82rem;font-weight:700">🔸 ایتا</a>
+          <a href="https://ble.ir/share/url?url=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:8px 18px;border-radius:8px;background:#F0FDF4;color:#15803D;text-decoration:none;font-size:.82rem;font-weight:700">🟢 بله</a>
+          <a href="https://t.me/share/url?url=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:8px 18px;border-radius:8px;background:#F0F9FF;color:#0369A1;text-decoration:none;font-size:.82rem;font-weight:700">🔹 تلگرام</a>
+          <a href="https://api.whatsapp.com/send?text=https://hesabbashi.ir/{slug}/" target="_blank" rel="noopener" style="padding:8px 18px;border-radius:8px;background:#ECFDF5;color:#047857;text-decoration:none;font-size:.82rem;font-weight:700">💬 واتساپ</a>
+        </div>
+      </div>
+
+    </article>
   </main>
 
   <footer>
@@ -398,10 +445,9 @@ document.head.appendChild(_najvaScript);
     <div class="foot-links">
       <a href="/">صفحه اصلی</a>
       <a href="/factor/">فاکتورساز آنلاین</a>
-      <a href="/sood-bank/">سود بانکی</a>
-      <a href="/sanavat/">سنوات کارگران</a>
-      <a href="/eydi/">عیدی کارگران</a>
-      <a href="/malayat/">مالیات حقوق</a>
+      <a href="/hobab/">حباب‌سنج سکه</a>
+      <a href="/mag/">مجله تخصصی</a>
+      <a href="/ads/">تعرفه تبلیغات</a>
       <a href="/sitemap.xml">نقشه سایت</a>
     </div>
   </footer>
