@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>جعبه‌ابزار آنلاین حساب‌باشی | کمیسیون املاک، سود مرکب و کارت بانکی</title>
-<meta name="description" content="مجموعه کامل ابزارهای محاسباتی رایگان: محاسبه کمیسیون املاک، شبیه‌ساز سود مرکب سرمایه‌گذاری، استعلام و تشخیص کارت بانکی، تبدیل عدد به حروف برای چک و فاکتور.">
+<title>جعبه‌ابزار و آموزش‌های کاربردی مالی | حساب‌باشی</title>
+<meta name="description" content="مجموعه ماشین‌حساب‌های هوشمند و کاربردی مالی: محاسبه مهریه به نرخ روز، مظنه‌سنج طلا، کمیسیون املاک، سود مرکب، تشخیص کارت شتاب، عدد به حروف و ترفندهای آموزشی ضدکلاهبرداری.">
 <link rel="canonical" href="https://hesabbashi.ir/tools/">
 
 <meta property="og:locale" content="fa_IR">
 <meta property="og:type" content="website">
-<meta property="og:title" content="جعبه‌ابزار آنلاین حساب‌باشی | کمیسیون املاک، سود مرکب و کارت بانکی">
-<meta property="og:description" content="مجموعه ماشین‌حساب‌های هوشمند مالی: کمیسیون رهن و اجاره، سود مرکب، چک صیادی و کارت شتاب.">
+<meta property="og:title" content="جعبه‌ابزار و آموزش‌های کاربردی مالی | حساب‌باشی">
+<meta property="og:description" content="ماشین‌حساب‌های روزمره مالی: محاسبه مهریه به نرخ روز، مظنه طلا، کمیسیون املاک و آموزش‌های کاربردی اقتصاد.">
 <meta property="og:url" content="https://hesabbashi.ir/tools/">
 <meta property="og:site_name" content="حساب‌باشی">
 <meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
@@ -116,7 +116,7 @@
   font-weight: 700;
   color: var(--ink-2);
 }
-.form-input-tool {
+.form-input-tool, .form-select-tool {
   background: var(--surface-2, #FAF9F5);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -129,7 +129,7 @@
   text-align: right;
   transition: all .2s;
 }
-.form-input-tool:focus {
+.form-input-tool:focus, .form-select-tool:focus {
   outline: none;
   border-color: var(--brand);
   background: #FFFFFF;
@@ -160,6 +160,58 @@
   color: var(--brand-deep, #075985);
   font-size: 1.15rem;
   font-family: var(--mono);
+}
+
+/* کارت‌های آموزشی در تب آموزش */
+.edu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+.edu-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  position: relative;
+  transition: transform .2s, border-color .2s;
+}
+.edu-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+}
+.edu-card-tag {
+  display: inline-block;
+  background: var(--brand-soft, #E0F2FE);
+  color: var(--brand, #0A6396);
+  font-size: .74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.edu-card-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.edu-card-text {
+  font-size: .86rem;
+  line-height: 1.85;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+.edu-card-tip {
+  background: #FEF3C7;
+  border-right: 4px solid #F59E0B;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: .82rem;
+  color: #92400E;
+  line-height: 1.7;
 }
 
 /* کارت‌های ابزارهای کل سایت */
@@ -265,21 +317,104 @@
 
   <nav class="breadcrumb" style="font-size:.82rem;color:var(--muted);margin:16px 0">
     <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / 
-    <span>جعبه‌ابزار آنلاین محاسبات</span>
+    <span>جعبه‌ابزار و آموزش‌های کاربردی</span>
   </nav>
 
   <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
 
   <!-- نوار تب‌های انتخاب ابزار -->
   <div class="tools-nav-bar">
-    <button type="button" class="tool-nav-btn active" onclick="switchToolTab('amlak', this)">🏠 کمیسیون املاک</button>
-    <button type="button" class="tool-nav-btn" onclick="switchToolTab('compound', this)">📈 سود مرکب ثروت</button>
+    <button type="button" class="tool-nav-btn active" onclick="switchToolTab('mehriyeh', this)">👰 مهریه به نرخ روز</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('mazaneh', this)">🪙 مظنه‌سنج طلا</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('amlak', this)">🏠 کمیسیون املاک</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('compound', this)">📈 سود مرکب</button>
     <button type="button" class="tool-nav-btn" onclick="switchToolTab('card', this)">💳 کارت‌سنج شتاب</button>
-    <button type="button" class="tool-nav-btn" onclick="switchToolTab('words', this)">✍️ تبدیل عدد به حروف</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('words', this)">✍️ عدد به حروف</button>
+    <button type="button" class="tool-nav-btn" style="background:#FEF3C7;color:#92400E;border-color:#F59E0B" onclick="switchToolTab('edu', this)">🎓 آموزش و ترفندها</button>
   </div>
 
-  <!-- ================= ۱. ابزار محاسبه کمیسیون املاک ================= -->
-  <section class="tool-panel active" id="panel-amlak">
+  <!-- ================= ۱. ابزار محاسبه مهریه و ارزش پول به نرخ روز ================= -->
+  <section class="tool-panel active" id="panel-mehriyeh">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>👰</span><span>محاسبه مهریه و ارزش پول به نرخ روز (شاخص بانک مرکزی)</span></h2>
+      <p class="tool-header-desc">
+        محاسبه رسمی ارزش روز مهریه، دیون و بدهی‌های قدیمی بر اساس آیین‌نامه اجرایی ماده ۱۰۸۲ قانون مدنی و جدول شاخص بهای کالا و خدمات مصرفی بانک مرکزی ایران.
+      </p>
+    </div>
+
+    <div class="input-grid-2">
+      <div class="form-group-tool">
+        <label>مبلغ اولیه مهریه یا بدهی (تومان):</label>
+        <input type="text" id="mehriyehAmount" class="form-input-tool" placeholder="مثال: ۵۰۰,۰۰۰" value="۱,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcMehriyeh();">
+      </div>
+      <div class="form-group-tool">
+        <label>سال وقوع عقد یا ایجاد بدهی:</label>
+        <select id="yearStart" class="form-select-tool" onchange="calcMehriyeh()"></select>
+      </div>
+    </div>
+
+    <div class="form-group-tool" style="margin-bottom:16px">
+      <label>سال محاسبه و پرداخت مهریه:</label>
+      <select id="yearEnd" class="form-select-tool" onchange="calcMehriyeh()"></select>
+    </div>
+
+    <div class="res-card-tool">
+      <div class="res-row-tool">
+        <span>مبلغ اولیه قرارداد:</span>
+        <span class="res-val-tool" id="resMehriyehInit">۱,۰۰۰,۰۰۰ تومان</span>
+      </div>
+      <div class="res-row-tool">
+        <span>ضریب تورم دوره (نسبت شاخص بانک مرکزی):</span>
+        <span class="res-val-tool" id="resMehriyehRatio" style="color:var(--brand)">-</span>
+      </div>
+      <div class="res-row-tool" style="font-weight:900">
+        <span>ارزش معادل مهریه به نرخ روز (تومان):</span>
+        <span class="res-val-tool" id="resMehriyehTotal" style="font-size:1.4rem;color:#059669">-</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۲. ابزار مظنه‌سنج طلا و تبدیل سوت به گرم ================= -->
+  <section class="tool-panel" id="panel-mazaneh">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>🪙</span><span>مظنه‌سنج طلا؛ تبدیل مظنه به گرم ۱۸ عیار و سوت</span></h2>
+      <p class="tool-header-desc">
+        تبدیل آنی قیمت مظنه تابلوی بازار (یک مثقال طلای ۱۷ عیار) به قیمت هر گرم طلای ۱۸ عیار با فرمول رسمی اتحادیه، به همراه محاسبه وزن طلا با سوت.
+      </p>
+    </div>
+
+    <div class="input-grid-2">
+      <div class="form-group-tool">
+        <label>قیمت مظنه بازار (هر مثقال طلای ۱۷) به تومان:</label>
+        <input type="text" id="mazanehPrice" class="form-input-tool" placeholder="مثال: ۱۹,۵۰۰,۰۰۰" value="۲۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcMazaneh();">
+      </div>
+      <div class="form-group-tool">
+        <label>وزن طلا (گرم و سوت اختیاری):</label>
+        <div style="display:flex;gap:8px">
+          <input type="number" id="goldGrams" class="form-input-tool" placeholder="گرم" value="1" step="0.01" style="width:60%" oninput="calcMazaneh();">
+          <input type="number" id="goldSoot" class="form-input-tool" placeholder="سوت" value="0" min="0" max="999" style="width:40%" oninput="calcMazaneh();">
+        </div>
+      </div>
+    </div>
+
+    <div class="res-card-tool">
+      <div class="res-row-tool">
+        <span>قیمت قانونی هر گرم طلای ۱۸ عیار خام:</span>
+        <span class="res-val-tool" id="resGram18kPrice" style="color:#D97706">۰ تومان</span>
+      </div>
+      <div class="res-row-tool">
+        <span>وزن کل محاسبه‌شده:</span>
+        <span class="res-val-tool" id="resTotalWeightText">۱ گرم</span>
+      </div>
+      <div class="res-row-tool" style="font-weight:900">
+        <span>ارزش خام طلای شما بر اساس مظنه:</span>
+        <span class="res-val-tool" id="resRawGoldTotal" style="font-size:1.35rem;color:var(--brand)">۰ تومان</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۳. ابزار محاسبه کمیسیون املاک ================= -->
+  <section class="tool-panel" id="panel-amlak">
     <div class="tool-header-block">
       <h2 class="tool-header-title"><span>🏠</span><span>محاسبه حق کمیسیون املاک (خرید، رهن و اجاره)</span></h2>
       <p class="tool-header-desc">
@@ -301,7 +436,6 @@
       </div>
     </div>
 
-    <!-- فیلدهای رهن و اجاره -->
     <div id="rentFields">
       <div class="input-grid-2">
         <div class="form-group-tool">
@@ -315,7 +449,6 @@
       </div>
     </div>
 
-    <!-- فیلدهای خرید و فروش -->
     <div id="saleFields" style="display:none">
       <div class="form-group-tool" style="margin-bottom:16px">
         <label>قیمت کل معامله (ثمن معامله) به تومان:</label>
@@ -336,14 +469,10 @@
         <span>مبلغ نهایی قابل پرداخت هر طرف (با ارزش افزوده):</span>
         <span class="res-val-tool" id="resTotalParty" style="font-size:1.3rem;color:var(--brand)">۰ تومان</span>
       </div>
-      <div class="res-row-tool" style="margin-top:6px;font-size:.82rem;color:var(--muted)">
-        <span>مجموع دریافتی بنگاه از طرفین معامله:</span>
-        <span id="resTotalBoth" style="font-weight:700">۰ تومان</span>
-      </div>
     </div>
   </section>
 
-  <!-- ================= ۲. ابزار ماشین‌حساب سود مرکب ================= -->
+  <!-- ================= ۴. ابزار ماشین‌حساب سود مرکب ================= -->
   <section class="tool-panel" id="panel-compound">
     <div class="tool-header-block">
       <h2 class="tool-header-title"><span>📈</span><span>شبیه‌ساز سود مرکب و رشد ثروت (طلا، بورس و پس‌انداز)</span></h2>
@@ -367,7 +496,6 @@
       <div class="form-group-tool">
         <label>میانگین بازدهی سالانه (درصد):</label>
         <input type="number" id="cpRate" class="form-input-tool" value="35" min="1" max="200" oninput="calcCompound();">
-        <small style="font-size:.76rem;color:var(--muted)">سود بانکی حدود ۲۳٪، صندوق طلا و درآمد ثابت ۲۵٪ تا ۴۵٪</small>
       </div>
       <div class="form-group-tool">
         <label>مدت زمان سرمایه‌گذاری (سال):</label>
@@ -391,7 +519,7 @@
     </div>
   </section>
 
-  <!-- ================= ۳. ابزار اعتبارسنجی و کارت‌سنج شتاب ================= -->
+  <!-- ================= ۵. ابزار کارت‌سنج شتاب ================= -->
   <section class="tool-panel" id="panel-card">
     <div class="tool-header-block">
       <h2 class="tool-header-title"><span>💳</span><span>کارت‌سنج هوشمند شتاب (تشخیص بانک و صحت کارت)</span></h2>
@@ -414,7 +542,7 @@
     </div>
   </section>
 
-  <!-- ================= ۴. ابزار تبدیل عدد به حروف ================= -->
+  <!-- ================= ۶. ابزار تبدیل عدد به حروف ================= -->
   <section class="tool-panel" id="panel-words">
     <div class="tool-header-block">
       <h2 class="tool-header-title"><span>✍️</span><span>تبدیل عدد به حروف (ویژه صدور چک صیادی و فاکتور)</span></h2>
@@ -444,6 +572,90 @@
       </div>
 
       <button type="button" class="btn" style="margin-top:16px;padding:8px 18px;font-size:.84rem" onclick="copyWordsText()">📋 کپی متن حروفی</button>
+    </div>
+  </section>
+
+  <!-- ================= ۷. تب آموزش و ترفندهای کاربردی مالی ================= -->
+  <section class="tool-panel" id="panel-edu">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>🎓</span><span>آموزش‌ها و ترفندهای کاربردی ضدکلاهبرداری مالی</span></h2>
+      <p class="tool-header-desc">
+        نکات کلیدی، فرمول‌های میانبر و ترفندهای طلایی برای اینکه در معاملات بازار، خرید طلا، قراردادهای کاری و بانکی فریب نخورید.
+      </p>
+    </div>
+
+    <div class="edu-cards-grid">
+      <!-- کارت ۱: ترفند فاکتور طلا -->
+      <div class="edu-card">
+        <span class="edu-card-tag">🪙 طلا و جواهر</span>
+        <h3 class="edu-card-title">فرمول میانبر بررسی فاکتور طلا در ۱۰ ثانیه</h3>
+        <p class="edu-card-text">
+          طبق قانون جدید، <strong>اصل طلا از مالیات بر ارزش افزوده ۹٪ معاف است!</strong> طلافروش فقط حق دارد ۹٪ مالیات را روی (اجرت ساخت + ۷٪ سود) اعمال کند. اگر فروشنده‌ای ۹٪ را روی کل فاکتور کشید، مرتکب تخلف گران‌فروشی شده است.
+        </p>
+        <div class="edu-card-tip">
+          💡 <strong>فرمول سریع:</strong> قیمت کل = (وزن × قیمت تابلو) + اجرت + ۷٪ سود + ۹٪ مالیات اجرت و سود.
+        </div>
+      </div>
+
+      <!-- کارت ۲: ترفند مظنه طلا -->
+      <div class="edu-card">
+        <span class="edu-card-tag">🪙 طلا و سکه</span>
+        <h3 class="edu-card-title">عدد جادویی ۴.۳۳۱۸ برای کشف قیمت واقعی طلا</h3>
+        <p class="edu-card-text">
+          در بازار طلا، بنکداران قیمت را به صورت «مظنه» (مثقال طلای ۱۷) می‌گویند. برای اینکه بدانید قیمت یک گرم طلای ۱۸ عیار چقدر است، کافیست قیمت مظنه را تقسیم بر <strong>۴.۳۳۱۸</strong> کنید.
+        </p>
+        <div class="edu-card-tip">
+          💡 <strong>مثال:</strong> اگر مظنه ۲۰ میلیون تومان است: ۲۰,۰۰۰,۰۰۰ ÷ ۴.۳۳۱۸ = ۴,۶۱۷,۰۰۰ تومان برای هر گرم ۱۸ عیار.
+        </div>
+      </div>
+
+      <!-- کارت ۳: ترفند چک صیادی -->
+      <div class="edu-card">
+        <span class="edu-card-tag">💳 قوانین چک و بانک</span>
+        <h3 class="edu-card-title">۳ شرط اساسی برای توقیف فوری حساب‌های چک برگشتی</h3>
+        <p class="edu-card-text">
+          در چک‌های صیادی جدید، برای اینکه دادگاه ظرف ۲۴ ساعت بدون نوبت دادرسی حکم توقیف کل حساب‌های صادرکننده را بدهد، باید حتماً در سامانه صیاد ثبت شده و در متن آن علت صدور (مثلاً: بابت قرارداد خرید...) درج شده باشد.
+        </p>
+        <div class="edu-card-tip">
+          ⚠️ <strong>هشدار:</strong> هرگز چک ثبت‌نشده در سامانه صیاد را به عنوان طلب قبول نکنید؛ این برگه ارزش قانونی چک را ندارد.
+        </div>
+      </div>
+
+      <!-- کارت ۴: ترفند کمیسیون املاک -->
+      <div class="edu-card">
+        <span class="edu-card-tag">🏠 مسکن و املاک</span>
+        <h3 class="edu-card-title">فرمول قانونی تبدیل رهن به اجاره (عرف ۱ به ۳۰)</h3>
+        <p class="edu-card-text">
+          طبق آیین‌نامه رسمی، کمیسیون اجاره معادل ۲۵٪ از یک ماه اجاره است. برای قراردادهای رهن، هر ۱ میلیون تومان ودیعه معادل ۳۰ هزار تومان اجاره فرضی محاسبه می‌شود و املاک فقط حق دریافت ۲۵٪ از این رقم را دارد.
+        </p>
+        <div class="edu-card-tip">
+          💡 <strong>نکته:</strong> پرداخت بیش از رقم مصوب تخلف صنفی است و با فاکتور رسمی املاک قابل استرداد در اتحادیه است.
+        </div>
+      </div>
+
+      <!-- کارت ۵: ترفند سنوات کارگران -->
+      <div class="edu-card">
+        <span class="edu-card-tag">⚖️ قانون کار</span>
+        <h3 class="edu-card-title">حق سنوات حتی در صورت استعفا یا ترک کار الزامی است</h3>
+        <p class="edu-card-text">
+          طبق رأی وحدت رویه دیوان عدالت اداری، کارفرما مکلف است به ازای هر سال سابقه کار، یک ماه آخرین مزد پایه را به عنوان سنوات بپردازد؛ حتی اگر کارگر شخصاً استعفا داده باشد یا سابقه او کمتر از یک سال باشد.
+        </p>
+        <div class="edu-card-tip">
+          💡 <strong>فرمول:</strong> سنوات = (آخرین حقوق پایه ماهانه) × (روزهای کارکرد) ÷ ۳۶۵.
+        </div>
+      </div>
+
+      <!-- کارت ۶: ترفند استعلام انگ طلا -->
+      <div class="edu-card">
+        <span class="edu-card-tag">🪙 طلای آب‌شده</span>
+        <h3 class="edu-card-title">روش استعلام شماره انگ طلای آب‌شده قبل از پرداخت</h3>
+        <p class="edu-card-text">
+          هر قطعه طلای آب‌شده دارای یک کد ۴ تا ۶ رقمی حک‌شده به نام «انگ» است. این کد نشان‌دهنده آزمایشگاه عیارسنجی (ری‌گیری) است. قبل از واریز وجه، با آزمایشگاه مربوطه تماس بگیرید و کد را استعلام فرمایید.
+        </p>
+        <div class="edu-card-tip">
+          ⚠️ <strong>هشدار:</strong> خرید طلای آب‌شده بدون شماره انگ یا بدون فاکتور هولوگرام‌دار اتحادیه خطرناک‌ترین نوع خرید طلاست.
+        </div>
+      </div>
     </div>
   </section>
 
@@ -585,12 +797,85 @@ function formatCurrencyInput(input) {
 
 function parseNum(val) {
   if (!val) return 0;
-  // Convert Persian numbers to English
-  var enVal = val.replace(/[۰-۹]/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+  var enVal = val.toString().replace(/[۰-۹]/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
   return parseFloat(enVal.replace(/[^0-9.]/g, '')) || 0;
 }
 
-// ۲. منطق کمیسیون املاک
+// جدول شاخص‌های رسمی بانک مرکزی ایران (پایه ۱۳۹۵ = ۱۰۰)
+var CBI_CPI_SERIES = {
+  1350: 0.05, 1351: 0.053, 1352: 0.059, 1353: 0.068, 1354: 0.075,
+  1355: 0.087, 1356: 0.109, 1357: 0.120, 1358: 0.134, 1359: 0.165,
+  1360: 0.203, 1361: 0.241, 1362: 0.277, 1363: 0.311, 1364: 0.332,
+  1365: 0.411, 1366: 0.525, 1367: 0.677, 1368: 0.795, 1369: 0.866,
+  1370: 1.045, 1371: 1.300, 1372: 1.600, 1373: 2.164, 1374: 3.232,
+  1375: 4.041, 1376: 4.740, 1377: 5.600, 1378: 6.726, 1379: 7.573,
+  1380: 8.435, 1381: 9.771, 1382: 11.30, 1383: 13.02, 1384: 14.37,
+  1385: 16.08, 1386: 18.98, 1387: 23.80, 1388: 26.37, 1389: 29.64,
+  1390: 35.73, 1391: 46.61, 1392: 62.77, 1393: 72.56, 1394: 81.18,
+  1395: 100.0, 1396: 109.6, 1397: 143.8, 1398: 203.2, 1399: 277.4,
+  1400: 388.5, 1401: 569.2, 1402: 865.0, 1403: 1240.0, 1404: 1720.0, 1405: 2350.0
+};
+
+// مقداردهی دراپ‌داون سال‌ها
+function initYearDropdowns() {
+  var sStart = document.getElementById('yearStart');
+  var sEnd = document.getElementById('yearEnd');
+  if (!sStart || !sEnd) return;
+
+  var years = Object.keys(CBI_CPI_SERIES).map(Number).sort(function(a,b){return a-b;});
+  var startDefault = 1375;
+  var endDefault = 1405;
+
+  years.forEach(function(y){
+    var o1 = document.createElement('option');
+    o1.value = y;
+    o1.textContent = 'سال ' + y.toLocaleString('fa-IR', {useGrouping:false});
+    if (y === startDefault) o1.selected = true;
+    sStart.appendChild(o1);
+
+    var o2 = document.createElement('option');
+    o2.value = y;
+    o2.textContent = 'سال ' + y.toLocaleString('fa-IR', {useGrouping:false});
+    if (y === endDefault) o2.selected = true;
+    sEnd.appendChild(o2);
+  });
+}
+
+// محاسبه مهریه به نرخ روز
+function calcMehriyeh() {
+  var amount = parseNum(document.getElementById('mehriyehAmount').value);
+  var yStart = parseInt(document.getElementById('yearStart').value, 10);
+  var yEnd = parseInt(document.getElementById('yearEnd').value, 10);
+
+  var cpiStart = CBI_CPI_SERIES[yStart] || 1;
+  var cpiEnd = CBI_CPI_SERIES[yEnd] || 1;
+
+  var ratio = cpiEnd / cpiStart;
+  var todayVal = amount * ratio;
+
+  document.getElementById('resMehriyehInit').textContent = Math.round(amount).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resMehriyehRatio').textContent = ratio.toFixed(2).replace('.', '/') + ' برابر';
+  document.getElementById('resMehriyehTotal').textContent = Math.round(todayVal).toLocaleString('fa-IR') + ' تومان';
+}
+
+// محاسبه مظنه‌سنج طلا
+function calcMazaneh() {
+  var mazaneh = parseNum(document.getElementById('mazanehPrice').value);
+  var grams = parseFloat(document.getElementById('goldGrams').value) || 0;
+  var soot = parseFloat(document.getElementById('goldSoot').value) || 0;
+
+  // ۱ گرم = ۱۰۰۰ سوت
+  var totalGrams = grams + (soot / 1000);
+  // فرمول اتحادیه: هر گرم ۱۸ عیار = مظنه / ۴.۳۳۱۸
+  var gram18kPrice = mazaneh / 4.3318;
+  var rawTotal = gram18kPrice * totalGrams;
+
+  document.getElementById('resGram18kPrice').textContent = Math.round(gram18kPrice).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resTotalWeightText').textContent = totalGrams.toFixed(3).replace('.', '/') + ' گرم';
+  document.getElementById('resRawGoldTotal').textContent = Math.round(rawTotal).toLocaleString('fa-IR') + ' تومان';
+}
+
+// منطق کمیسیون املاک
 function toggleDealFields() {
   var type = document.querySelector('input[name="dealType"]:checked').value;
   document.getElementById('rentFields').style.display = (type === 'rent') ? 'block' : 'none';
@@ -605,27 +890,22 @@ function calcAmlak() {
   if (type === 'rent') {
     var dep = parseNum(document.getElementById('depositAmount').value);
     var rent = parseNum(document.getElementById('rentAmount').value);
-    // هر ۱ میلیون تومان ودیعه معادل ۳۰ هزار تومان اجاره فرضی
     var totalVirtualRent = rent + (dep / 1000000) * 30000;
-    // کمیسیون هر طرف: ۲۵٪ از یک ماه اجاره فرضی
     commParty = totalVirtualRent * 0.25;
   } else {
     var sale = parseNum(document.getElementById('salePrice').value);
-    // کمیسیون فروش: ۰.۲۵٪ ثمن معامله از هر طرف
     commParty = sale * 0.0025;
   }
 
   var tax = commParty * 0.09;
   var totalParty = commParty + tax;
-  var totalBoth = totalParty * 2;
 
   document.getElementById('resPartyComm').textContent = Math.round(commParty).toLocaleString('fa-IR') + ' تومان';
   document.getElementById('resTaxComm').textContent = Math.round(tax).toLocaleString('fa-IR') + ' تومان';
   document.getElementById('resTotalParty').textContent = Math.round(totalParty).toLocaleString('fa-IR') + ' تومان';
-  document.getElementById('resTotalBoth').textContent = Math.round(totalBoth).toLocaleString('fa-IR') + ' تومان';
 }
 
-// ۳. منطق سود مرکب
+// منطق سود مرکب
 function calcCompound() {
   var init = parseNum(document.getElementById('cpInitial').value);
   var monthly = parseNum(document.getElementById('cpMonthly').value);
@@ -651,7 +931,7 @@ function calcCompound() {
   document.getElementById('resCpTotal').textContent = Math.round(finalAmount).toLocaleString('fa-IR') + ' تومان';
 }
 
-// ۴. منطق تشخیص کارت شتاب و اعتبارسنجی
+// منطق کارت شتاب
 var BANK_BINS = {
   "621986": { name: "بلوبانک (سامان)", icon: "💙" },
   "603799": { name: "بانک ملی ایران", icon: "🏛️" },
@@ -689,7 +969,6 @@ function checkLuhn(cardNum) {
 
 function handleCardInput(input) {
   var raw = input.value.replace(/[^0-9]/g, '');
-  // Format with space every 4 digits
   var formatted = raw.match(/.{1,4}/g)?.join(' ') || raw;
   input.value = formatted;
 
@@ -723,7 +1002,7 @@ function handleCardInput(input) {
   }
 }
 
-// ۵. تبدیل عدد به حروف فارسی
+// تبدیل عدد به حروف
 var yekan = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه"];
 var dahgan = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
 var dahToNozdah = ["ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
@@ -790,8 +1069,11 @@ function copyWordsText() {
   }
 }
 
-// مقداردهی اولیه
+// لود اولیه
 document.addEventListener("DOMContentLoaded", function(){
+  initYearDropdowns();
+  calcMehriyeh();
+  calcMazaneh();
   calcAmlak();
   calcCompound();
 });
