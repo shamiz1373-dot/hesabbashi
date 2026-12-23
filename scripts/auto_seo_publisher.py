@@ -675,7 +675,10 @@ document.head.appendChild(_najvaScript);
         </a>
       </div>
 
-      <div class="adslot" id="adIn"><div id="pos-analysis-49631"></div></div>
+      <div class="native-ad-wrapper">
+        <div class="native-ad-title"><span>📢</span><span>پیشنهادات ویژه و منتخب:</span></div>
+        <div id="pos-analysis-49631"></div>
+      </div>
 
       <h2 style="font-size:1.3rem;font-weight:800;color:var(--ink);margin:32px 0 16px">❓ سوالات متداول کاربران</h2>
       <div class="faq-list">
@@ -725,6 +728,21 @@ document.head.appendChild(_najvaScript);
   <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
 </aside>
 
+<script>
+document.addEventListener("DOMContentLoaded", function(){{
+  var b = document.getElementById("stickyAdBar");
+  var c = document.getElementById("pos-analysis-49631-sticky");
+  if (b && c) {{
+    var obs = new MutationObserver(function(){{
+      if (c.children.length > 0 && c.offsetHeight > 15) {{ b.classList.add("active"); }}
+    }});
+    obs.observe(c, {{childList: true, subtree: true}});
+    setTimeout(function(){{
+      if (c.children.length > 0 && c.offsetHeight > 15) {{ b.classList.add("active"); }}
+    }}, 3500);
+  }}
+}});
+</script>
 </body>
 </html>'''
 
