@@ -197,7 +197,10 @@ document.head.appendChild(_najvaScript);
   <p>با نوسانات شدید بازار طلا و رکوردهای قیمتی جدید سکه در ایران، یکی از پرتکرارترین پرسش‌های خریداران و سرمایه‌گذاران این است: <strong>«چقدر از قیمت سکه‌ای که می‌خریم طلاست و چقدر از آن حباب و پول اضافی است؟»</strong> در این راهنمای جامع از <strong>حساب‌باشی آنلاین</strong>، فرمول دقیق صرافی‌ها، جدول مشخصات سکه‌ها و روش تشخیص ریسک حباب را بررسی می‌کنیم.</p>
 
   <!-- جایگاه بنر همسان یکتانت — کد container را داخل div بگذارید -->
-  <div class="adslot" id="adIn"><div id="pos-analysis-49631"></div></div>
+  <div class="native-ad-wrapper">
+    <div class="native-ad-title"><span>📢</span><span>پیشنهادات ویژه و منتخب بازار:</span></div>
+    <div id="pos-analysis-49631"></div>
+  </div>
 
   <h2>۱. حباب سکه چیست و چرا ایجاد می‌شود؟</h2>
   <p>سکه در واقع یک قطعه طلا با وزن و عیار مشخص است که توسط بانک مرکزی جمهوری اسلامی ایران ضرب می‌شود. ارزش این قطعه طلا از دو بخش تشکیل شده است:</p>
@@ -348,6 +351,22 @@ document.head.appendChild(_najvaScript);
   </button>
   <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
 </aside>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var b = document.getElementById("stickyAdBar");
+  var c = document.getElementById("pos-analysis-49631-sticky");
+  if (b && c) {
+    var obs = new MutationObserver(function(){
+      if (c.children.length > 0 && c.offsetHeight > 15) { b.classList.add("active"); }
+    });
+    obs.observe(c, {childList: true, subtree: true});
+    setTimeout(function(){
+      if (c.children.length > 0 && c.offsetHeight > 15) { b.classList.add("active"); }
+    }, 3500);
+  }
+});
+</script>
 
 </body>
 </html>
