@@ -240,8 +240,7 @@ def build_article_page(topic, body_html, faqs):
     </details>''')
 
     faq_schema_str = json.dumps(faq_json, ensure_ascii=False)
-    faq_html_str = "
-".join(faq_html)
+    faq_html_str = chr(10).join(faq_html)
 
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
