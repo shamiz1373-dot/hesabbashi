@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جعبه‌ابزار آنلاین حساب‌باشی | کمیسیون املاک، سود مرکب و کارت بانکی</title>
+<meta name="description" content="مجموعه کامل ابزارهای محاسباتی رایگان: محاسبه کمیسیون املاک، شبیه‌ساز سود مرکب سرمایه‌گذاری، استعلام و تشخیص کارت بانکی، تبدیل عدد به حروف برای چک و فاکتور.">
+<link rel="canonical" href="https://hesabbashi.ir/tools/">
+
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="جعبه‌ابزار آنلاین حساب‌باشی | کمیسیون املاک، سود مرکب و کارت بانکی">
+<meta property="og:description" content="مجموعه ماشین‌حساب‌های هوشمند مالی: کمیسیون رهن و اجاره، سود مرکب، چک صیادی و کارت شتاب.">
+<meta property="og:url" content="https://hesabbashi.ir/tools/">
+<meta property="og:site_name" content="حساب‌باشی">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+
+<style>
+/* استایل‌های اختصاصی جعبه‌ابزار */
+.tools-nav-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  margin-bottom: 22px;
+  scrollbar-width: none;
+}
+.tools-nav-bar::-webkit-scrollbar { display: none; }
+.tool-nav-btn {
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .2s ease;
+}
+.tool-nav-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.tool-nav-btn.active {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px rgba(10, 99, 150, 0.35);
+}
+
+.tool-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 24px);
+  padding: 28px 24px;
+  margin-bottom: 32px;
+  box-shadow: var(--sh-1);
+}
+.tool-panel.active {
+  display: block;
+  animation: fadeIn .3s ease;
+}
+
+.tool-header-block {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tool-header-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tool-header-desc {
+  font-size: .88rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.8;
+}
+
+.input-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+@media (max-width: 640px) {
+  .input-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.form-group-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+.form-group-tool label {
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.form-input-tool {
+  background: var(--surface-2, #FAF9F5);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  direction: ltr;
+  text-align: right;
+  transition: all .2s;
+}
+.form-input-tool:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(10, 99, 150, 0.15);
+}
+
+.res-card-tool {
+  background: var(--brand-tint, #E0F2FE);
+  border: 1px solid rgba(10, 99, 150, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 24px;
+}
+.res-row-tool {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(10, 99, 150, 0.2);
+  font-size: .92rem;
+}
+.res-row-tool:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.res-val-tool {
+  font-weight: 900;
+  color: var(--brand-deep, #075985);
+  font-size: 1.15rem;
+  font-family: var(--mono);
+}
+
+/* کارت‌های ابزارهای کل سایت */
+.all-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.tool-tile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all .2s;
+}
+.tool-tile-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: 0 10px 24px -6px rgba(10, 99, 150, 0.18);
+}
+.tool-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tool-tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.tool-tile-title {
+  font-weight: 800;
+  font-size: .96rem;
+  color: var(--ink);
+  margin: 0;
+}
+.tool-tile-desc {
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+.tool-tile-cta {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+</style>
+
+<script>
+!function(e,t,n){
+    e.yektanetAnalyticsObject=n,
+    e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},
+    e[n].q=e[n].q||[];
+    var a=t.getElementsByTagName("head")[0],
+        r=new Date,
+        c="https://cdn.yektanet.ir/superscript-v2/izIadCNJ/native-49631/yn_pub.js?v="
+            +r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),
+        s=t.createElement("link");
+    s.rel="preload",
+    s.as="script",
+    s.href=c,
+    a.appendChild(s);
+    var l=t.createElement("script");
+    l.async=!0,
+    l.src=c,
+    a.appendChild(l);
+}(window,document,"yektanet");
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <header style="padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem">
+      <span style="background:var(--brand);color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem">🧮</span>
+      <span>حساب‌باشی</span>
+    </a>
+    <nav style="display:flex;gap:14px;font-size:.86rem">
+      <a href="/tools/" style="color:var(--brand);font-weight:800;text-decoration:none">جعبه‌ابزار ⚡</a>
+      <a href="/hobab/" style="color:var(--muted);text-decoration:none">حباب سکه</a>
+      <a href="/factor/" style="color:var(--muted);text-decoration:none">فاکتورساز</a>
+      <a href="/mag/" style="color:var(--muted);text-decoration:none">مجله مالی</a>
+      <a href="/donate/" style="color:var(--muted);text-decoration:none">حمایت 💙</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" style="font-size:.82rem;color:var(--muted);margin:16px 0">
+    <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / 
+    <span>جعبه‌ابزار آنلاین محاسبات</span>
+  </nav>
+
+  <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
+
+  <!-- نوار تب‌های انتخاب ابزار -->
+  <div class="tools-nav-bar">
+    <button type="button" class="tool-nav-btn active" onclick="switchToolTab('amlak', this)">🏠 کمیسیون املاک</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('compound', this)">📈 سود مرکب ثروت</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('card', this)">💳 کارت‌سنج شتاب</button>
+    <button type="button" class="tool-nav-btn" onclick="switchToolTab('words', this)">✍️ تبدیل عدد به حروف</button>
+  </div>
+
+  <!-- ================= ۱. ابزار محاسبه کمیسیون املاک ================= -->
+  <section class="tool-panel active" id="panel-amlak">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>🏠</span><span>محاسبه حق کمیسیون املاک (خرید، رهن و اجاره)</span></h2>
+      <p class="tool-header-desc">
+        محاسبه سهم هر طرف معامله و مالیات بر ارزش افزوده ۹٪ طبق آخرین نرخ‌نامه رسمی مصوب اتحادیه صنف مشاوران املاک.
+      </p>
+    </div>
+
+    <div class="form-group-tool" style="margin-bottom:16px">
+      <label>نوع معامله ملکی:</label>
+      <div style="display:flex;gap:12px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="radio" name="dealType" value="rent" checked onchange="toggleDealFields()">
+          <span>رهن و اجاره مسکونی</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="radio" name="dealType" value="sale" onchange="toggleDealFields()">
+          <span>خرید و فروش ملک</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- فیلدهای رهن و اجاره -->
+    <div id="rentFields">
+      <div class="input-grid-2">
+        <div class="form-group-tool">
+          <label>مبلغ ودیعه (رهن) به تومان:</label>
+          <input type="text" id="depositAmount" class="form-input-tool" placeholder="مثال: ۲۰۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcAmlak();">
+        </div>
+        <div class="form-group-tool">
+          <label>مبلغ اجاره ماهیانه به تومان:</label>
+          <input type="text" id="rentAmount" class="form-input-tool" placeholder="مثال: ۵,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcAmlak();">
+        </div>
+      </div>
+    </div>
+
+    <!-- فیلدهای خرید و فروش -->
+    <div id="saleFields" style="display:none">
+      <div class="form-group-tool" style="margin-bottom:16px">
+        <label>قیمت کل معامله (ثمن معامله) به تومان:</label>
+        <input type="text" id="salePrice" class="form-input-tool" placeholder="مثال: ۳,۵۰۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcAmlak();">
+      </div>
+    </div>
+
+    <div class="res-card-tool">
+      <div class="res-row-tool">
+        <span>سهم کمیسیون خریدار / مستأجر (بدون مالیات):</span>
+        <span class="res-val-tool" id="resPartyComm">۰ تومان</span>
+      </div>
+      <div class="res-row-tool">
+        <span>مالیات بر ارزش افزوده (۹٪ کمیسیون):</span>
+        <span class="res-val-tool" id="resTaxComm">۰ تومان</span>
+      </div>
+      <div class="res-row-tool" style="font-weight:800;color:var(--brand)">
+        <span>مبلغ نهایی قابل پرداخت هر طرف (با ارزش افزوده):</span>
+        <span class="res-val-tool" id="resTotalParty" style="font-size:1.3rem;color:var(--brand)">۰ تومان</span>
+      </div>
+      <div class="res-row-tool" style="margin-top:6px;font-size:.82rem;color:var(--muted)">
+        <span>مجموع دریافتی بنگاه از طرفین معامله:</span>
+        <span id="resTotalBoth" style="font-weight:700">۰ تومان</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۲. ابزار ماشین‌حساب سود مرکب ================= -->
+  <section class="tool-panel" id="panel-compound">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>📈</span><span>شبیه‌ساز سود مرکب و رشد ثروت (طلا، بورس و پس‌انداز)</span></h2>
+      <p class="tool-header-desc">
+        معجزه سود مرکب؛ ببینید اگر سود سرمایه‌گذاری خود را برداشت نکنید و مجدداً سرمایه‌گذاری شود، ثروت شما در آینده چقدر رشد می‌کند.
+      </p>
+    </div>
+
+    <div class="input-grid-2">
+      <div class="form-group-tool">
+        <label>سرمایه اولیه به تومان:</label>
+        <input type="text" id="cpInitial" class="form-input-tool" placeholder="مثال: ۵۰,۰۰۰,۰۰۰" value="۵۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcCompound();">
+      </div>
+      <div class="form-group-tool">
+        <label>پس‌انداز ماهانه جدید (اختیاری):</label>
+        <input type="text" id="cpMonthly" class="form-input-tool" placeholder="مثال: ۲,۰۰۰,۰۰۰" value="۲,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcCompound();">
+      </div>
+    </div>
+
+    <div class="input-grid-2">
+      <div class="form-group-tool">
+        <label>میانگین بازدهی سالانه (درصد):</label>
+        <input type="number" id="cpRate" class="form-input-tool" value="35" min="1" max="200" oninput="calcCompound();">
+        <small style="font-size:.76rem;color:var(--muted)">سود بانکی حدود ۲۳٪، صندوق طلا و درآمد ثابت ۲۵٪ تا ۴۵٪</small>
+      </div>
+      <div class="form-group-tool">
+        <label>مدت زمان سرمایه‌گذاری (سال):</label>
+        <input type="number" id="cpYears" class="form-input-tool" value="3" min="1" max="30" oninput="calcCompound();">
+      </div>
+    </div>
+
+    <div class="res-card-tool">
+      <div class="res-row-tool">
+        <span>مجموع اصل سرمایه واریز شده شما:</span>
+        <span class="res-val-tool" id="resCpPrincipal">۰ تومان</span>
+      </div>
+      <div class="res-row-tool">
+        <span>سود خالص حاصل از اثر سود مرکب:</span>
+        <span class="res-val-tool" id="resCpInterest" style="color:#059669">۰ تومان</span>
+      </div>
+      <div class="res-row-tool" style="font-weight:900">
+        <span>کل ارزش نهایی دارایی شما:</span>
+        <span class="res-val-tool" id="resCpTotal" style="font-size:1.35rem;color:var(--brand)">۰ تومان</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۳. ابزار اعتبارسنجی و کارت‌سنج شتاب ================= -->
+  <section class="tool-panel" id="panel-card">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>💳</span><span>کارت‌سنج هوشمند شتاب (تشخیص بانک و صحت کارت)</span></h2>
+      <p class="tool-header-desc">
+        با وارد کردن شماره کارت ۱۶ رقمی، نام بانک صادرکننده را بلافاصله شناسایی کرده و صحت شماره را با الگوریتم بین‌المللی Luhn بررسی کنید.
+      </p>
+    </div>
+
+    <div class="form-group-tool" style="max-width:480px;margin:0 auto 20px">
+      <label>شماره ۱۶ رقمی کارت بانکی:</label>
+      <input type="text" id="bankCardInput" class="form-input-tool" placeholder="6219 8618 ...." maxlength="19" style="font-family:var(--mono);font-size:1.3rem;letter-spacing:2px;text-align:center" oninput="handleCardInput(this)">
+    </div>
+
+    <div id="cardResultBox" style="max-width:480px;margin:0 auto;display:none">
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center">
+        <div id="bankLogoIcon" style="font-size:2.4rem;margin-bottom:8px">🏦</div>
+        <h3 id="bankNameTitle" style="font-size:1.15rem;margin:0 0 4px;color:var(--ink)">-</h3>
+        <div id="cardValidBadge" style="display:inline-block;font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px;margin-top:6px">-</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۴. ابزار تبدیل عدد به حروف ================= -->
+  <section class="tool-panel" id="panel-words">
+    <div class="tool-header-block">
+      <h2 class="tool-header-title"><span>✍️</span><span>تبدیل عدد به حروف (ویژه صدور چک صیادی و فاکتور)</span></h2>
+      <p class="tool-header-desc">
+        نگارش بی‌غلط مبالغ میلیونی و میلیاردی به حروف فارسی رسمی؛ از ابطال چک و اختلاف در قراردادها پیشگیری کنید.
+      </p>
+    </div>
+
+    <div class="input-grid-2">
+      <div class="form-group-tool">
+        <label>مبلغ به عدد (تومان):</label>
+        <input type="text" id="numToWordInput" class="form-input-tool" placeholder="مثال: ۴۵,۲۵۰,۰۰۰" oninput="formatCurrencyInput(this); handleNumToWords();">
+      </div>
+      <div class="form-group-tool">
+        <label>معادل به ریال:</label>
+        <input type="text" id="numToRialDisplay" class="form-input-tool" readonly style="background:var(--surface-2);color:var(--muted)">
+      </div>
+    </div>
+
+    <div class="res-card-tool">
+      <div style="font-size:.84rem;color:var(--muted);margin-bottom:6px">مبلغ به حروف فارسی (تومان):</div>
+      <div id="resWordsToman" style="font-size:1.15rem;font-weight:800;color:var(--brand-deep);line-height:1.8;min-height:36px">-</div>
+      
+      <div style="margin-top:14px;padding-top:10px;border-top:1px dashed rgba(10,99,150,0.2)">
+        <div style="font-size:.84rem;color:var(--muted);margin-bottom:6px">مبلغ به حروف رسمی (ریال):</div>
+        <div id="resWordsRial" style="font-size:1.05rem;font-weight:700;color:var(--ink-2);line-height:1.8">-</div>
+      </div>
+
+      <button type="button" class="btn" style="margin-top:16px;padding:8px 18px;font-size:.84rem" onclick="copyWordsText()">📋 کپی متن حروفی</button>
+    </div>
+  </section>
+
+  <!-- ویترین دسترسی به کلیه ابزارهای کاربردی حساب‌باشی -->
+  <h2 style="font-size:1.3rem;font-weight:900;color:var(--ink);margin:36px 0 16px;display:flex;align-items:center;gap:8px">
+    <span>🧮</span><span>کلیه ماشین‌حساب‌های هوشمند حساب‌باشی</span>
+  </h2>
+
+  <div class="all-tools-grid">
+    <a href="/hobab/" class="tool-tile-card">
+      <div>
+        <div class="tool-tile-top">
+          <div class="tool-tile-icon">🪙</div>
+          <h3 class="tool-tile-title">حباب‌سنج سکه و طلا</h3>
+        </div>
+        <p class="tool-tile-desc">محاسبه آنلاین ارزش ذاتی، درصد حباب سکه امامی، بهار آزادی، نیم و ربع‌سکه.</p>
+      </div>
+      <span class="tool-tile-cta">ورود به ابزار ←</span>
+    </a>
+
+    <a href="/factor/" class="tool-tile-card">
+      <div>
+        <div class="tool-tile-top">
+          <div class="tool-tile-icon">🧾</div>
+          <h3 class="tool-tile-title">فاکتورساز رسمی آنلاین</h3>
+        </div>
+        <p class="tool-tile-desc">صدور فوری فاکتور رسمی در ۶ تم شرکتی و لوکس، مهر و امضا با دانلود PDF استاندارد.</p>
+      </div>
+      <span class="tool-tile-cta">ورود به ابزار ←</span>
+    </a>
+
+    <a href="/sood-bank/" class="tool-tile-card">
+      <div>
+        <div class="tool-tile-top">
+          <div class="tool-tile-icon">🏦</div>
+          <h3 class="tool-tile-title">محاسبه سود بانکی</h3>
+        </div>
+        <p class="tool-tile-desc">محاسبه سود ماهانه و روزشمار سپرده‌های بانکی با نرخ‌های مصوب بانک مرکزی.</p>
+      </div>
+      <span class="tool-tile-cta">ورود به ابزار ←</span>
+    </a>
+
+    <a href="/sanavat/" class="tool-tile-card">
+      <div>
+        <div class="tool-tile-top">
+          <div class="tool-tile-icon">⚖️</div>
+          <h3 class="tool-tile-title">محاسبه سنوات کارگران</h3>
+        </div>
+        <p class="tool-tile-desc">فرمول دقیق ماده ۲۴ قانون کار جهت تسویه‌حساب حق سنوات پایان خدمت کارمندان.</p>
+      </div>
+      <span class="tool-tile-cta">ورود به ابزار ←</span>
+    </a>
+
+    <a href="/eydi/" class="tool-tile-card">
+      <div>
+        <div class="tool-tile-top">
+          <div class="tool-tile-icon">🎁</div>
+          <h3 class="tool-tile-title">محاسبه عیدی و پاداش</h3>
+        </div>
+        <p class="tool-tile-desc">سنجش کف و سقف قانونی عیدی مصوب وزارت کار برای انواع قرارداد و سابقه کاری.</p>
+      </div>
+      <span class="tool-tile-cta">ورود به ابزار ←</span>
+    </a>
+
+    <a href="/malayat/" class="tool-tile-card">
+      <div>
+        <div class="tool-tile-top">
+          <div class="tool-tile-icon">📊</div>
+          <h3 class="tool-tile-title">مالیات بر حقوق</h3>
+        </div>
+        <p class="tool-tile-desc">محاسبه پلکانی کسر مالیات بر درآمد حقوق سالانه و معافیت‌های قانونی فیش.</p>
+      </div>
+      <span class="tool-tile-cta">ورود به ابزار ←</span>
+    </a>
+  </div>
+
+  <div class="native-ad-wrapper">
+    <div class="native-ad-title"><span>📢</span><span>پیشنهادات ویژه و منتخب بازار:</span></div>
+    <div id="pos-analysis-49631"></div>
+  </div>
+
+  <!-- کارت حمایت مالی بلوبانک -->
+  <div class="blu-donate-card" style="margin:28px 0 20px;padding:22px 18px">
+    <div class="blu-donate-header">
+      <span>💙</span>
+      <h3 class="blu-donate-title" style="font-size:1.05rem">حمایت از توسعه رایگان جعبه‌ابزار حساب‌باشی</h3>
+    </div>
+    <p class="blu-donate-desc" style="font-size:.84rem;margin-bottom:14px">
+      تمام این ابزارها برای همه ایرانیان ۱۰۰٪ رایگان است. با یک قهوه یا چای می‌توانید از ما حمایت کنید:
+    </p>
+    <div class="blu-actions-row">
+      <button type="button" class="blu-btn-copy" style="font-size:.84rem;padding:9px 18px" onclick="navigator.clipboard.writeText('6219861816942220').then(function(){alert('شماره کارت بلوبانک (۶۲۱۹) کپی شد! در برنامه بانکی خود واریز نمایید.');})">
+        <span>📋 کپی شماره کارت بلوبانک (۶۲۱۹)</span>
+      </button>
+      <a href="/donate/" class="blu-btn-shaba" style="text-decoration:none;font-size:.84rem;padding:9px 16px">
+        <span>صفحه واریز و شبا ←</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>حساب‌باشی آنلاین | دفتر محاسبات قانون کار، مالیات و سیستم‌های مالی</p>
+    <div class="foot-links">
+      <a href="/">صفحه اصلی</a>
+      <a href="/tools/">جعبه‌ابزار</a>
+      <a href="/factor/">فاکتورساز آنلاین</a>
+      <a href="/hobab/">حباب‌سنج سکه</a>
+      <a href="/mag/">مجله تخصصی</a>
+      <a href="/donate/">حمایت مالی</a>
+      <a href="/ads/">تعرفه تبلیغات</a>
+      <a href="/sitemap.xml">نقشه سایت</a>
+    </div>
+  </footer>
+</div>
+
+<aside class="sticky-ad-bar" id="stickyAdBar" aria-label="تبلیغات">
+  <button type="button" class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('closed')" aria-label="بستن تبلیغ">
+    تبلیغات ✕
+  </button>
+  <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
+</aside>
+
+<script>
+// ۱. مدیریت تب‌ها
+function switchToolTab(tabKey, btn) {
+  document.querySelectorAll('.tool-nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tool-panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  var panel = document.getElementById('panel-' + tabKey);
+  if (panel) panel.classList.add('active');
+}
+
+// فرمت سه‌رقم سه‌رقم
+function formatCurrencyInput(input) {
+  var val = input.value.replace(/[^0-9]/g, '');
+  if (!val) { input.value = ''; return; }
+  input.value = Number(val).toLocaleString('fa-IR');
+}
+
+function parseNum(val) {
+  if (!val) return 0;
+  // Convert Persian numbers to English
+  var enVal = val.replace(/[۰-۹]/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+  return parseFloat(enVal.replace(/[^0-9.]/g, '')) || 0;
+}
+
+// ۲. منطق کمیسیون املاک
+function toggleDealFields() {
+  var type = document.querySelector('input[name="dealType"]:checked').value;
+  document.getElementById('rentFields').style.display = (type === 'rent') ? 'block' : 'none';
+  document.getElementById('saleFields').style.display = (type === 'sale') ? 'block' : 'none';
+  calcAmlak();
+}
+
+function calcAmlak() {
+  var type = document.querySelector('input[name="dealType"]:checked').value;
+  var commParty = 0;
+
+  if (type === 'rent') {
+    var dep = parseNum(document.getElementById('depositAmount').value);
+    var rent = parseNum(document.getElementById('rentAmount').value);
+    // هر ۱ میلیون تومان ودیعه معادل ۳۰ هزار تومان اجاره فرضی
+    var totalVirtualRent = rent + (dep / 1000000) * 30000;
+    // کمیسیون هر طرف: ۲۵٪ از یک ماه اجاره فرضی
+    commParty = totalVirtualRent * 0.25;
+  } else {
+    var sale = parseNum(document.getElementById('salePrice').value);
+    // کمیسیون فروش: ۰.۲۵٪ ثمن معامله از هر طرف
+    commParty = sale * 0.0025;
+  }
+
+  var tax = commParty * 0.09;
+  var totalParty = commParty + tax;
+  var totalBoth = totalParty * 2;
+
+  document.getElementById('resPartyComm').textContent = Math.round(commParty).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resTaxComm').textContent = Math.round(tax).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resTotalParty').textContent = Math.round(totalParty).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resTotalBoth').textContent = Math.round(totalBoth).toLocaleString('fa-IR') + ' تومان';
+}
+
+// ۳. منطق سود مرکب
+function calcCompound() {
+  var init = parseNum(document.getElementById('cpInitial').value);
+  var monthly = parseNum(document.getElementById('cpMonthly').value);
+  var rate = parseFloat(document.getElementById('cpRate').value) / 100 || 0;
+  var years = parseFloat(document.getElementById('cpYears').value) || 1;
+
+  var months = Math.round(years * 12);
+  var rMonthly = rate / 12;
+
+  var totalPrincipal = init + (monthly * months);
+  var finalAmount = init * Math.pow(1 + rMonthly, months);
+
+  if (rMonthly > 0) {
+    finalAmount += monthly * ((Math.pow(1 + rMonthly, months) - 1) / rMonthly);
+  } else {
+    finalAmount += monthly * months;
+  }
+
+  var pureInterest = finalAmount - totalPrincipal;
+
+  document.getElementById('resCpPrincipal').textContent = Math.round(totalPrincipal).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resCpInterest').textContent = Math.round(pureInterest).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('resCpTotal').textContent = Math.round(finalAmount).toLocaleString('fa-IR') + ' تومان';
+}
+
+// ۴. منطق تشخیص کارت شتاب و اعتبارسنجی
+var BANK_BINS = {
+  "621986": { name: "بلوبانک (سامان)", icon: "💙" },
+  "603799": { name: "بانک ملی ایران", icon: "🏛️" },
+  "603769": { name: "بانک صادرات ایران", icon: "🏢" },
+  "610433": { name: "بانک ملت", icon: "🔴" },
+  "585983": { name: "بانک تجارت", icon: "🔵" },
+  "589210": { name: "بانک سپه", icon: "🏛️" },
+  "627353": { name: "بانک تجارت", icon: "🔵" },
+  "502229": { name: "بانک پاسارگاد", icon: "💛" },
+  "622106": { name: "بانک پارسیان", icon: "🔶" },
+  "504172": { name: "بانک قرض‌الحسنه رسالت", icon: "🟢" },
+  "606373": { name: "بانک قرض‌الحسنه مهر ایران", icon: "🌿" },
+  "627412": { name: "بانک اقتصاد نوین", icon: "🟣" },
+  "627488": { name: "بانک کارآفرین", icon: "🏢" },
+  "502908": { name: "بانک توسعه تعاون", icon: "🤝" },
+  "639346": { name: "بانک سینا", icon: "🏛️" },
+  "628023": { name: "بانک مسکن", icon: "🏠" },
+  "603770": { name: "بانک کشاورزی", icon: "🌾" },
+  "627760": { name: "پست بانک ایران", icon: "📮" }
+};
+
+function checkLuhn(cardNum) {
+  var s = 0, double = false;
+  for (var i = cardNum.length - 1; i >= 0; i--) {
+    var digit = parseInt(cardNum.charAt(i), 10);
+    if (double) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    s += digit;
+    double = !double;
+  }
+  return (s % 10 === 0);
+}
+
+function handleCardInput(input) {
+  var raw = input.value.replace(/[^0-9]/g, '');
+  // Format with space every 4 digits
+  var formatted = raw.match(/.{1,4}/g)?.join(' ') || raw;
+  input.value = formatted;
+
+  var box = document.getElementById('cardResultBox');
+  if (raw.length >= 6) {
+    box.style.display = 'block';
+    var bin = raw.substring(0, 6);
+    var bank = BANK_BINS[bin] || { name: "بانک عضو شبکه شتاب", icon: "💳" };
+    document.getElementById('bankNameTitle').textContent = bank.name;
+    document.getElementById('bankLogoIcon').textContent = bank.icon;
+
+    var badge = document.getElementById('cardValidBadge');
+    if (raw.length === 16) {
+      var isValid = checkLuhn(raw);
+      if (isValid) {
+        badge.textContent = "شماره کارت کاملاً معتبر و صحیح است ✓";
+        badge.style.background = "#DCFCE7";
+        badge.style.color = "#166534";
+      } else {
+        badge.textContent = "رقم کنترلی کارت نامعتبر است (خطای تایپ) ✕";
+        badge.style.background = "#FEE2E2";
+        badge.style.color = "#991B1B";
+      }
+    } else {
+      badge.textContent = "در حال تکمیل ۱۶ رقم...";
+      badge.style.background = "#E0F2FE";
+      badge.style.color = "#0369A1";
+    }
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+// ۵. تبدیل عدد به حروف فارسی
+var yekan = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه"];
+var dahgan = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
+var dahToNozdah = ["ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
+var sadgan = ["", "یکصد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد"];
+var scales = ["", "هزار", "میلیون", "میلیارد", "تریلیون"];
+
+function chunk3ToWords(num) {
+  var s = Math.floor(num / 100);
+  var rem = num % 100;
+  var d = Math.floor(rem / 10);
+  var y = rem % 10;
+  var parts = [];
+
+  if (s > 0) parts.push(sadgan[s]);
+  if (rem >= 10 && rem <= 19) {
+    parts.push(dahToNozdah[rem - 10]);
+  } else {
+    if (d > 0) parts.push(dahgan[d]);
+    if (y > 0) parts.push(yekan[y]);
+  }
+  return parts.join(" و ");
+}
+
+function numToWordsFa(num) {
+  if (num === 0) return "صفر";
+  var chunks = [];
+  var n = num;
+  while (n > 0) {
+    chunks.push(n % 1000);
+    n = Math.floor(n / 1000);
+  }
+  var res = [];
+  for (var i = chunks.length - 1; i >= 0; i--) {
+    var c = chunks[i];
+    if (c > 0) {
+      var w = chunk3ToWords(c);
+      if (scales[i]) w += " " + scales[i];
+      res.push(w);
+    }
+  }
+  return res.join(" و ");
+}
+
+function handleNumToWords() {
+  var val = parseNum(document.getElementById('numToWordInput').value);
+  var rialVal = val * 10;
+  document.getElementById('numToRialDisplay').value = rialVal ? Number(rialVal).toLocaleString('fa-IR') + ' ریال' : '';
+
+  if (val > 0) {
+    document.getElementById('resWordsToman').textContent = numToWordsFa(val) + " تومان";
+    document.getElementById('resWordsRial').textContent = numToWordsFa(rialVal) + " ریال";
+  } else {
+    document.getElementById('resWordsToman').textContent = "-";
+    document.getElementById('resWordsRial').textContent = "-";
+  }
+}
+
+function copyWordsText() {
+  var t = document.getElementById('resWordsToman').textContent;
+  if (t && t !== '-') {
+    navigator.clipboard.writeText(t).then(function(){
+      alert('متن حروفی با موفقیت کپی شد: \n' + t);
+    });
+  }
+}
+
+// مقداردهی اولیه
+document.addEventListener("DOMContentLoaded", function(){
+  calcAmlak();
+  calcCompound();
+});
+</script>
+
+</body>
+</html>
