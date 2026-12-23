@@ -73,27 +73,9 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hesabbashi.ir/hobab-sekeh/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://hesabbashi.ir/sandogh-tala/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://hesabbashi.ir/mohasebeh-tala/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://hesabbashi.ir/haraj-sekeh/</loc>
+    <loc>https://hesabbashi.ir/donate/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 </urlset>
