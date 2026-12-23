@@ -216,13 +216,29 @@ def extract_faqs_with_ai(title, body):
             ("چگونه این محاسبات را به صورت دقیق استعلام کنیم؟", "همواره توصیه می‌شود علاوه بر محاسبات سیستمی، به سامانه رسمی اداره کار یا بانک مرکزی نیز مراجعه فرمایید.")
         ]
 
+SLUG_COVERS = {
+    "hobab-sekeh": ("/assets/img/cover-hobab-sekeh.jpg", "🪙 طلا، سکه و بازارهای مالی", "gold"),
+    "sandogh-tala": ("/assets/img/cover-sandogh-tala.jpg", "📈 بورس کالا و صندوق‌های طلا", "gold"),
+    "mohasebeh-tala": ("/assets/img/cover-mohasebeh-tala.jpg", "🪙 طلا و جواهر", "gold"),
+    "haraj-sekeh": ("/assets/img/cover-haraj-sekeh.jpg", "🪙 سکه و بانک مرکزی", "gold"),
+    "tala-abshodeh": ("/assets/img/cover-tala-abshodeh.jpg", "🪙 طلای آب‌شده", "gold"),
+    "vam-maskan-melli": ("/assets/img/cover-vam-maskan.jpg", "🏦 وام و تسهیلات", "bank"),
+    "dastmozd-kargaran": ("/assets/img/cover-dastmozd.jpg", "⚖️ قانون کار و حقوق", "labor"),
+    "sood-bank": ("/assets/img/cover-sood-bank.jpg", "🏦 سود بانکی", "bank"),
+    "sanavat": ("/assets/img/cover-sanavat.jpg", "⚖️ سنوات پایان کار", "labor"),
+    "saham-edalat": ("/assets/img/cover-saham-edalat.jpg", "📊 سهام عدالت", "invest"),
+}
+
 def build_article_page(topic, body_html, faqs):
     slug = topic["slug"]
     title = topic["title"]
     desc = topic["desc"]
     tool_link = topic.get("tool_link", "/")
     tool_cta = topic.get("tool_cta", "محاسبه آنلاین در حساب‌باشی")
-    cover_img = topic.get("cover_img", "/assets/img/og.jpg")
+    cover_info = SLUG_COVERS.get(slug, ("/assets/img/og.jpg", "📌 راهنمای تخصصی", "labor"))
+    cover_img = cover_info[0]
+    cat_name = cover_info[1]
+    cat_slug = cover_info[2]
     cat_name = topic.get("cat_name", "📌 راهنمای تخصصی")
     now_date = datetime.now().strftime("%Y-%m-%d")
 
