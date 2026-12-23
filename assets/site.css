@@ -1147,3 +1147,28 @@ body { padding-bottom: 75px; }
   border-radius: var(--r-sm);
   margin-bottom: 14px;
 }
+
+/* بهینه‌سازی جایگاه‌های تبلیغات همسان و بنر شناور */
+.native-ad-wrapper {
+  margin: 28px 0;
+  padding: 16px 14px;
+  background: var(--surface-2, #FAF9F5);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--r-md, 18px);
+}
+.native-ad-title {
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--muted, #64748B);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sticky-ad-bar.active,
+.sticky-ad-bar:has(.sticky-ad-content:not(:empty)) {
+  display: flex !important;
+}
+.sticky-ad-bar.closed {
+  display: none !important;
+}
