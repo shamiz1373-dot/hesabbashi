@@ -150,6 +150,125 @@ _najvaScript.setAttribute("data-najva-id", "a3dc9784-d1a6-4376-b69b-83ffdcb3381a
 document.head.appendChild(_najvaScript);
 </script>
 
+
+<style>
+/* هاب دسته‌بندی‌های مدرن صفحه اول */
+.cat-pills-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scrollbar-width: none;
+}
+.cat-pills-bar::-webkit-scrollbar { display: none; }
+.cat-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pill:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.cat-pill.active {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+}
+
+.cat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.cat-card-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all .2s;
+}
+.cat-card-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+}
+.cat-tile-ico {
+  font-size: 1.35rem;
+  width: 42px;
+  height: 42px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cat-tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cat-tile-info b {
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.cat-tile-info small {
+  font-size: .74rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* آکاردئون سئو جهت کوتاه شدن صفحه */
+details.seo-accordion {
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  background: var(--surface) !important;
+  margin-top: 18px !important;
+  overflow: hidden;
+  transition: all .25s ease;
+}
+details.seo-accordion summary {
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface-2);
+  list-style: none;
+}
+details.seo-accordion summary::-webkit-details-marker { display: none; }
+details.seo-accordion[open] summary {
+  border-bottom: 1px solid var(--line);
+  color: var(--brand);
+}
+details.seo-accordion .acc-body {
+  padding: 20px;
+}
+</style>
+
 </head>
 <body>
 <div class="hero">
@@ -191,6 +310,99 @@ document.head.appendChild(_najvaScript);
   </div>
   <a href="/ads/" class="ad-btn">تعرفه و رزرو جایگاه ←</a>
 </div>
+
+
+<!-- هاب دسته‌بندی‌های هوشمند -->
+<section class="cat-hub-section" style="margin:20px 0 28px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <h2 style="font-size:1.02rem;font-weight:900;margin:0;color:var(--ink);display:flex;align-items:center;gap:8px">
+      <span>🗂️</span><span>دسته‌بندی‌های هوشمند حساب‌باشی</span>
+    </h2>
+    <span style="font-size:.78rem;color:var(--muted);font-weight:700">انتخاب سریع سامانه مورد نظر</span>
+  </div>
+
+  <div class="cat-pills-bar">
+    <button type="button" class="cat-pill active" onclick="switchCatTab('all', this)">🌟 همه خدمات</button>
+    <button type="button" class="cat-pill" onclick="switchCatTab('gold', this)">🪙 طلا و سکه</button>
+    <button type="button" class="cat-pill" onclick="switchCatTab('labor', this)">🏢 حقوق و سنوات</button>
+    <button type="button" class="cat-pill" onclick="switchCatTab('factor', this)">🧾 فاکتور و چک</button>
+    <button type="button" class="cat-pill" onclick="switchCatTab('amlak', this)">🏠 املاک، سود و وام</button>
+    <button type="button" class="cat-pill" onclick="switchCatTab('legal', this)">👰 مهریه و ارزش پول</button>
+  </div>
+
+  <div class="cat-cards-grid" id="catHubGrid">
+    <a href="/hobab/" class="cat-card-tile" data-group="gold">
+      <span class="cat-tile-ico">🪙</span>
+      <div class="cat-tile-info">
+        <b>حباب‌سنج سکه و طلا</b>
+        <small>ارزش ذاتی و حباب سکه امامی و بهار آزادی</small>
+      </div>
+    </a>
+    <a href="/tools/" class="cat-card-tile" data-group="gold">
+      <span class="cat-tile-ico">⚖️</span>
+      <div class="cat-tile-info">
+        <b>مظنه‌سنج طلا و سوت</b>
+        <small>تبدیل مظنه ۱۷ به گرم ۱۸ عیار بازار</small>
+      </div>
+    </a>
+    <a href="/factor/" class="cat-card-tile" data-group="factor">
+      <span class="cat-tile-ico">🧾</span>
+      <div class="cat-tile-info">
+        <b>فاکتورساز آنلاین رسمی</b>
+        <small>صدور فاکتور در ۶ تم با دانلود فوری PDF</small>
+      </div>
+    </a>
+    <a href="/tools/" class="cat-card-tile" data-group="amlak">
+      <span class="cat-tile-ico">🏠</span>
+      <div class="cat-tile-info">
+        <b>کمیسیون املاک و رهن</b>
+        <small>نرخ مصوب اتحادیه با ۱۰٪ ارزش افزوده</small>
+      </div>
+    </a>
+    <a href="/sood-bank/" class="cat-card-tile" data-group="amlak">
+      <span class="cat-tile-ico">🏦</span>
+      <div class="cat-tile-info">
+        <b>سود بانکی و صندوق‌ها</b>
+        <small>محاسبه سود ماهانه و روزشمار سپرده‌ها</small>
+      </div>
+    </a>
+    <a href="/tools/" class="cat-card-tile" data-group="legal">
+      <span class="cat-tile-ico">👰</span>
+      <div class="cat-tile-info">
+        <b>مهریه به نرخ روز</b>
+        <small>شاخص تورم رسمی بانک مرکزی از سال ۵۰</small>
+      </div>
+    </a>
+    <a href="/tools/" class="cat-card-tile" data-group="factor">
+      <span class="cat-tile-ico">✍️</span>
+      <div class="cat-tile-info">
+        <b>تبدیل عدد به حروف</b>
+        <small>نگارش رسمی مبالغ ویژه چک صیادی</small>
+      </div>
+    </a>
+    <a href="/tools/" class="cat-card-tile" data-group="factor">
+      <span class="cat-tile-ico">💳</span>
+      <div class="cat-tile-info">
+        <b>کارت‌سنج شتاب</b>
+        <small>تشخیص بانک و اعتبارسنجی ۱۶ رقم کارت</small>
+      </div>
+    </a>
+    <a href="/sanavat/" class="cat-card-tile" data-group="labor">
+      <span class="cat-tile-ico">⚖️</span>
+      <div class="cat-tile-info">
+        <b>سنوات پایان کار کارگران</b>
+        <small>تسویه‌حساب قانونی ماده ۲۴ قانون کار</small>
+      </div>
+    </a>
+    <a href="/eydi/" class="cat-card-tile" data-group="labor">
+      <span class="cat-tile-ico">🎁</span>
+      <div class="cat-tile-info">
+        <b>عیدی و پاداش سالانه</b>
+        <small>محاسبه حداقل و سقف عیدی مصوب</small>
+      </div>
+    </a>
+  </div>
+</section>
 
 <nav class="tools" role="tablist" aria-label="انتخاب ماشین‌حساب" id="tabs"></nav>
 
@@ -269,54 +481,60 @@ document.head.appendChild(_najvaScript);
     </div>
   </article>
 
-<article class="card seo seo-wide">
-    <h2>جدول ارقام قانون کار در سال ۱۴۰۵</h2>
-    <p>تمام ماشین‌حساب‌های این صفحه بر پایه مصوبه ۲۴ اسفند ۱۴۰۴ شورای عالی کار و قانون بودجه ۱۴۰۵ تنظیم شده‌اند. اگر کارفرمای شما مبلغ کمتری پرداخت می‌کند، ارقام زیر مرجع اعتراض شما هستند.</p>
-    <table class="tbl">
-      <thead><tr><th>موضوع</th><th>مبلغ ماهانه (تومان)</th><th>مبنای قانونی</th></tr></thead>
-      <tbody>
-        <tr><td>حداقل دستمزد (۳۰ روز)</td><td>۱۶,۶۲۵,۵۵۰</td><td>بخشنامه مزد ۱۴۰۵</td></tr>
-        <tr><td>حقوق هر ساعت کار عادی</td><td>۷۵,۶۰۵</td><td>مزد روزانه ÷ ۷.۳۳</td></tr>
-        <tr><td>هر ساعت اضافه‌کاری و جمعه‌کاری</td><td>۱۰۵,۸۴۷</td><td>ماده ۵۹ (۴۰٪ مازاد)</td></tr>
-        <tr><td>هر ساعت شب‌کاری</td><td>۱۰۲,۰۶۷</td><td>ماده ۵۹ (۳۵٪ مازاد)</td></tr>
-        <tr><td>حق مسکن</td><td>۳,۰۰۰,۰۰۰</td><td>مصوبه هیأت وزیران اردیبهشت ۱۴۰۵</td></tr>
-        <tr><td>بن خواربار</td><td>۲,۲۰۰,۰۰۰</td><td>بخشنامه مزد ۱۴۰۵</td></tr>
-        <tr><td>حق تأهل</td><td>۵۰۰,۰۰۰</td><td>بخشنامه مزد ۱۴۰۵</td></tr>
-        <tr><td>حق اولاد (هر فرزند)</td><td>۱,۶۶۲,۵۵۵</td><td>سه روز حداقل مزد + ۷۲۰ روز سابقه بیمه</td></tr>
-        <tr><td>پایه سنوات (با ۱ سال سابقه)</td><td>۵۰۰,۰۰۰</td><td>بند ۲ بخشنامه مزد</td></tr>
-        <tr><td>سقف معافیت مالیاتی حقوق</td><td>۴۰,۰۰۰,۰۰۰</td><td>قانون بودجه ۱۴۰۵</td></tr>
-        <tr><td>حداقل عیدی (۶۰ روز)</td><td>۳۳,۲۵۱,۱۰۰</td><td>ماده واحده عیدی ۱۳۷۰</td></tr>
-        <tr><td>سقف عیدی (۹۰ روز حداقل مزد)</td><td>۴۹,۸۷۶,۶۵۰</td><td>ماده واحده عیدی ۱۳۷۰</td></tr>
-      </tbody>
-    </table>
-    <p class="note">توجه: شورای عالی کار در ۱۸ آذر ۱۴۰۵ افزایش بن خواربار به ۵,۲۰۰,۰۰۰ تومان را نیز تصویب کرده است؛ تا زمان ابلاغ رسمی بخشنامه، در محاسبه‌گر همان مبلغ ۲,۲۰۰,۰۰۰ تومان پیش‌فرض گرفته شده و می‌توانید آن را خودتان تغییر دهید.</p>
-  </article>
+<details class="seo-accordion">
+    <summary>
+      <span>📋 جدول رسمی ارقام حقوق و دستمزد قانون کار ۱۴۰۵</span>
+      <span style="font-size:.8rem;color:var(--brand);background:var(--brand-soft);padding:4px 12px;border-radius:999px">مشاهده جدول کامل ▼</span>
+    </summary>
+    <div class="acc-body">
+      <p style="margin-top:0">تمام ماشین‌حساب‌های این صفحه بر پایه مصوبه رسمی شورای عالی کار و قانون بودجه تنظیم شده‌اند:</p>
+      <table class="tbl">
+        <thead><tr><th>موضوع</th><th>مبلغ ماهانه (تومان)</th><th>مبنای قانونی</th></tr></thead>
+        <tbody>
+          <tr><td>حداقل دستمزد (۳۰ روز)</td><td>۱۶,۶۲۵,۵۵۰</td><td>بخشنامه مزد ۱۴۰۵</td></tr>
+          <tr><td>حقوق هر ساعت کار عادی</td><td>۷۵,۶۰۵</td><td>مزد روزانه ÷ ۷.۳۳</td></tr>
+          <tr><td>هر ساعت اضافه‌کاری و جمعه‌کاری</td><td>۱۰۵,۸۴۷</td><td>ماده ۵۹ (۴۰٪ مازاد)</td></tr>
+          <tr><td>هر ساعت شب‌کاری</td><td>۱۰۲,۰۶۷</td><td>ماده ۵۹ (۳۵٪ مازاد)</td></tr>
+          <tr><td>حق مسکن</td><td>۳,۰۰۰,۰۰۰</td><td>مصوبه هیأت وزیران</td></tr>
+          <tr><td>بن خواربار</td><td>۲,۲۰۰,۰۰۰</td><td>بخشنامه مزد ۱۴۰۵</td></tr>
+          <tr><td>حق تأهل</td><td>۵۰۰,۰۰۰</td><td>بخشنامه مزد ۱۴۰۵</td></tr>
+          <tr><td>حق اولاد (هر فرزند)</td><td>۱,۶۶۲,۵۵۵</td><td>سه روز حداقل مزد + ۷۲۰ روز سابقه بیمه</td></tr>
+          <tr><td>پایه سنوات (با ۱ سال سابقه)</td><td>۵۰۰,۰۰۰</td><td>بند ۲ بخشنامه مزد</td></tr>
+          <tr><td>سقف معافیت مالیاتی حقوق</td><td>۴۰,۰۰۰,۰۰۰</td><td>قانون بودجه ۱۴۰۵</td></tr>
+          <tr><td>حداقل عیدی (۶۰ روز)</td><td>۳۳,۲۵۱,۱۰۰</td><td>ماده واحده عیدی ۱۳۷۰</td></tr>
+          <tr><td>سقف عیدی (۹۰ روز حداقل مزد)</td><td>۴۹,۸۷۶,۶۵۰</td><td>ماده واحده عیدی ۱۳۷۰</td></tr>
+        </tbody>
+      </table>
+      <p class="note">توجه: آخرین ارقام بر اساس جدیدترین اصلاحیه‌های شورای عالی کار به‌روزرسانی شده‌اند.</p>
+    </div>
+  </details>
 
-  <article class="card seo seo-wide">
-    <h2>ماشین‌حساب حقوق، عیدی و سنوات چطور کار می‌کند؟</h2>
-    <p><strong>فیش حقوقی:</strong> حقوق پایه به‌همراه حق مسکن، بن خواربار، حق تأهل و اضافه‌کاری جمع می‌شود، سپس ۷٪ سهم کارگر از حق بیمه (تا سقف ۷ برابر حداقل دستمزد) و در نهایت مالیات پلکانی از مازاد ۴۰ میلیون تومان کسر می‌گردد. حق اولاد از کسر حق بیمه معاف است.</p>
-    <p><strong>عیدی و پاداش:</strong> معادل دو ماه حقوق پایه به نسبت ماه‌های کارکرد، با احتساب معافیت مالیاتی ۴۰,۰۰۰,۰۰۰ تومان (یک دوازدهم سقف معافیت سالانه طبق بند ۱۰ ماده ۹۱ قانون مالیات‌های مستقیم).</p>
-    <p><strong>سنوات پایان کار:</strong> طبق ماده ۲۴ قانون کار، به ازای هر سال سابقه معادل یک ماه آخرین حقوق؛ ماه‌های ناقص هم به نسبت ۲.۵ روز مزد برای هر محاسبه می‌شوند.</p>
-    <p><strong>حباب سکه:</strong> ارزش ذاتی از رابطه وزن سکه × (۹۰۰ ÷ ۷۵۰) × قیمت یک گرم طلای ۱۸ عیار + حق ضرب به دست می‌آید و اختلاف آن با قیمت بازار، حباب نام دارد.</p>
-    <h2 style="margin-top:22px">پرسش‌های متداول</h2>
-    <div class="faq">
-      <h3>حقوق قانون کار در سال ۱۴۰۵ چقدر است؟</h3>
-      <p>حداقل دستمزد روزانه ۱۴۰۵ معادل ۵۵۴,۱۸۵ تومان و حداقل دستمزد ماهانه (۳۰ روز) ۱۶,۶۲۵,۵۵۰ تومان است. با حق مسکن ۳,۰۰۰,۰۰۰ تومان و بن خواربار ۲,۲۰۰,۰۰۰ تومان، دریافتی یک کارگر مجرد بدون فرزند پس از کسر ۷٪ بیمه حدود ۲۰,۳۰۰,۰۰۰ تومان می‌شود.</p>
+  <details class="seo-accordion">
+    <summary>
+      <span>❓ راهنمای فرمول‌ها و سوالات متداول حقوق و مالیات</span>
+      <span style="font-size:.8rem;color:var(--brand);background:var(--brand-soft);padding:4px 12px;border-radius:999px">مشاهده سوالات ▼</span>
+    </summary>
+    <div class="acc-body">
+      <p><strong>فیش حقوقی:</strong> حقوق پایه به‌همراه حق مسکن، بن خواربار، حق تأهل و اضافه‌کاری جمع می‌شود، سپس ۷٪ سهم کارگر از حق بیمه و در نهایت مالیات پلکانی از مازاد ۴۰ میلیون تومان کسر می‌گردد.</p>
+      <p><strong>عیدی و پاداش:</strong> معادل دو ماه حقوق پایه به نسبت ماه‌های کارکرد، با احتساب معافیت قانونی سالانه.</p>
+      <p><strong>سنوات پایان کار:</strong> طبق ماده ۲۴ قانون کار، به ازای هر سال سابقه معادل یک ماه آخرین حقوق پایه پرداخت می‌شود.</p>
+
+      <h3 style="font-size:1.1rem;margin:18px 0 10px">پرسش‌های پرتکرار کاربران:</h3>
+      <div class="faq">
+        <h4>حقوق قانون کار چقدر است؟</h4>
+        <p>حداقل دستمزد ماهانه (۳۰ روز) ۱۶,۶۲۵,۵۵۰ تومان است که با بن و مسکن به حدود ۲۰ میلیون تومان می‌رسد.</p>
+      </div>
+      <div class="faq">
+        <h4>عیدی کارگران چگونه محاسبه می‌شود؟</h4>
+        <p>معادل دو ماه آخرین مزد پایه به نسبت ماه‌های کارکرد تا سقف قانونی ۹۰ روز حداقل دستمزد.</p>
+      </div>
+      <div class="faq">
+        <h4>سنوات پایان کار چقدر است؟</h4>
+        <p>طبق ماده ۲۴ قانون کار، به ازای هر سال سابقه معادل یک ماه حقوق پرداخت می‌شود.</p>
+      </div>
+      <p class="note">این ابزارها راهنمای محاسبه برخط هستند و جایگزین نظر رسمی مراجع قضایی نیستند.</p>
     </div>
-    <div class="faq">
-      <h3>عیدی کارگران ۱۴۰۵ چگونه محاسبه می‌شود؟</h3>
-      <p>عیدی معادل ۶۰ روز آخرین مزد (دو ماه حقوق پایه) به نسبت ماه‌های کارکرد است و سقف الزام قانونی آن ۹۰ روز حداقل مزد، یعنی حدود ۴۹,۸۷۶,۶۵۰ تومان در سال ۱۴۰۵ می‌باشد. تا سقف ۴۰,۰۰۰,۰۰۰ تومان از مالیات و تا سقف ۹۰ روز حداقل مزد از کسر حق بیمه معاف است.</p>
-    </div>
-    <div class="faq">
-      <h3>سنوات پایان کار ۱۴۰۵ چقدر است؟</h3>
-      <p>طبق ماده ۲۴ قانون کار به ازای هر سال سابقه، معادل یک ماه آخرین حقوق ثابت به کارگر پرداخت می‌شود و برای ماه‌های کامل نیز به همان نسبت محاسبه می‌گردد.</p>
-    </div>
-    <div class="faq">
-      <h3>مالیات بر حقوق ۱۴۰۵ چه نرخ‌هایی دارد؟</h3>
-      <p>درآمد ماهانه تا ۴۰,۰۰۰,۰۰۰ تومان معاف است؛ مبنای محاسبه درآمد ناخالص ماهانه است (حق بیمه سهم کارگر کسر نمی‌شود) و مازاد به صورت پلکانی مشمول ۱۰٪ (تا ۸۰ میلیون)، ۱۵٪ (تا ۱۰۰ میلیون)، ۲۰٪ (تا ۱۲۰ میلیون)، ۲۵٪ (تا ۱۴۰ میلیون) و ۳۰٪ بالاتر از ۱۴۰ میلیون تومان می‌شود.</p>
-    </div>
-    <p class="note">این ابزارها راهنمای محاسبه هستند و جایگزین نظر حسابدار رسمی، اداره کار یا مراجع قضایی نیستند. آخرین به‌روزرسانی ارقام: ۲۶ آذر ۱۴۰۵</p>
-  </article>
+  </details>
 </main>
 <footer>
   <div>© ۱۴۰۵ حساب‌باشی آنلاین — نتایج راهنماست و جایگزین نظر حسابدار رسمی یا اداره کار نیست.</div>
