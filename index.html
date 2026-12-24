@@ -331,6 +331,13 @@ details.seo-accordion .acc-body {
   </div>
 
   <div class="cat-cards-grid" id="catHubGrid">
+    <a href="/hesabdari/" class="cat-card-tile" data-group="factor" style="border:2px solid var(--brand);background:#EFF6FF">
+      <span class="cat-tile-ico" style="background:#DBEAFE">📒</span>
+      <div class="cat-tile-info">
+        <b style="color:var(--brand)">دفترچه حسابداری آنلاین (جدید)</b>
+        <small>ثبت دخل‌وخرج، طلب و بدهی با ذخیره در گوشی</small>
+      </div>
+    </a>
     <a href="/hobab/" class="cat-card-tile" data-group="gold">
       <span class="cat-tile-ico">🪙</span>
       <div class="cat-tile-info">
@@ -403,6 +410,26 @@ details.seo-accordion .acc-body {
     </a>
   </div>
 </section>
+<script>
+function switchCatTab(group, btn) {
+  var pills = document.querySelectorAll('.cat-pill');
+  for (var i = 0; i < pills.length; i++) {
+    pills[i].classList.remove('active');
+  }
+  if (btn) btn.classList.add('active');
+  
+  var cards = document.querySelectorAll('.cat-card-tile');
+  for (var j = 0; j < cards.length; j++) {
+    var card = cards[j];
+    var g = card.getAttribute('data-group');
+    if (group === 'all' || g === group) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  }
+}
+</script>
 
 <nav class="tools" role="tablist" aria-label="انتخاب ماشین‌حساب" id="tabs"></nav>
 
