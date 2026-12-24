@@ -773,19 +773,16 @@ def update_index_html(slug, title):
         return
     with open(index_file, "r", encoding="utf-8") as f:
         content = f.read()
-    if f"href=\"/{slug}/\"" in content:
+    if f"href="/{slug}/"" in content:
         return
-    target = '<div class="guides" id="guidesGrid">'
-    new_card = f'''<div class="guides" id="guidesGrid">
-      <a href="/{slug}/" class="guide-card">
-        <span class="guide-badge">📌 راهنما</span>
-        <h3 class="guide-title">{title}</h3>
-        <span class="guide-cta">مطالعه فرمول و راهنما ←</span>
-      </a>'''
-    content = content.replace(target, new_card, 1)
-    with open(index_file, "w", encoding="utf-8") as f:
-        f.write(content)
-    print(f"Updated index.html with new guide card for /{slug}/")
+    target = '<ul class="guides" id="guidesGrid">'
+    new_card = f'''<ul class="guides" id="guidesGrid">
+      <li><a href="/{slug}/"><span class="num" style="background:#FEF3C7;color:#D97706">جدید</span><span>{title}</span><em>راهنما</em></a></li>'''
+    if target in content:
+        content = content.replace(target, new_card, 1)
+        with open(index_file, "w", encoding="utf-8") as f:
+            f.write(content)
+        print(f"Updated index.html with new guide card for /{slug}/")
 
 def update_mag_html(slug, title, desc):
     mag_file = os.path.join("mag", "index.html")
