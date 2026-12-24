@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفترچه حسابداری و دخل‌وخرج آنلاین شخصی | حساب‌باشی</title>
+<meta name="description" content="سامانه رایگان و ۱۰۰٪ محرمانه مدیریت مالی و حسابداری شخصی: ثبت دخل‌وخرج روزانه، دفتر طلب و بدهی، نمودار مخارج و خروجی اکسل با ذخیره‌سازی آفلاین و امن در گوشی.">
+<link rel="canonical" href="https://hesabbashi.ir/hesabdari/">
+
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دفترچه حسابداری و دخل‌وخرج آنلاین شخصی | حساب‌باشی">
+<meta property="og:description" content="ثبت آسان درآمد، هزینه، طلب و بدهی با ذخیره خودکار آفلاین و بدون نیاز به نصب اپلیکیشن.">
+<meta property="og:url" content="https://hesabbashi.ir/hesabdari/">
+<meta property="og:site_name" content="حساب‌باشی">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+
+<style>
+/* استایل‌های اختصاصی دفترچه حسابداری */
+.ledger-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.ledger-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--sh-1);
+}
+.ledger-stat-title {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ledger-stat-num {
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-family: var(--mono);
+  color: var(--ink);
+  margin-top: 4px;
+}
+.ledger-stat-num.positive { color: #059669; }
+.ledger-stat-num.negative { color: #DC2626; }
+.ledger-stat-num.neutral { color: var(--brand); }
+
+.tab-nav-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scrollbar-width: none;
+  margin-bottom: 20px;
+}
+.tab-nav-pills::-webkit-scrollbar { display: none; }
+.tab-nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .2s ease;
+}
+.tab-nav-btn:hover { border-color: var(--brand); color: var(--brand); }
+.tab-nav-btn.active {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.32);
+}
+
+.ledger-tab-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--sh-1);
+}
+.ledger-tab-panel.active {
+  display: block;
+  animation: fadeIn .25s ease;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .form-grid-2 { grid-template-columns: 1fr; gap: 12px; }
+}
+
+.f-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+.f-group label {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.f-input, .f-select {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: .98rem;
+  font-weight: 700;
+  color: var(--ink);
+  direction: ltr;
+  text-align: right;
+  transition: all .2s;
+}
+.f-input:focus, .f-select:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  font-size: .86rem;
+}
+.tx-table th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 800;
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 2px solid var(--border);
+}
+.tx-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
+  vertical-align: middle;
+}
+.tx-table tr:last-child td { border-bottom: none; }
+.tx-badge-in {
+  display: inline-block;
+  background: #DCFCE7;
+  color: #166534;
+  font-size: .74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.tx-badge-out {
+  display: inline-block;
+  background: #FEE2E2;
+  color: #991B1B;
+  font-size: .74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.btn-del {
+  background: none;
+  border: none;
+  color: #DC2626;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: .9rem;
+  transition: background .2s;
+}
+.btn-del:hover { background: #FEE2E2; }
+
+/* پروگرس بار مخارج */
+.cat-bar-row {
+  margin-bottom: 14px;
+}
+.cat-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: .84rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink-2);
+}
+.cat-bar-track {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.cat-bar-fill {
+  height: 100%;
+  background: var(--brand);
+  border-radius: 999px;
+  transition: width .4s ease;
+}
+</style>
+
+<script>
+!function(e,t,n){
+    e.yektanetAnalyticsObject=n,
+    e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},
+    e[n].q=e[n].q||[];
+    var a=t.getElementsByTagName("head")[0],
+        r=new Date,
+        c="https://cdn.yektanet.ir/superscript-v2/izIadCNJ/native-49631/yn_pub.js?v="
+            +r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),
+        s=t.createElement("link");
+    s.rel="preload",
+    s.as="script",
+    s.href=c,
+    a.appendChild(s);
+    var l=t.createElement("script");
+    l.async=!0,
+    l.src=c,
+    a.appendChild(l);
+}(window,document,"yektanet");
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <header style="padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem">
+      <span style="background:var(--brand);color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem">🧮</span>
+      <span>حساب‌باشی</span>
+    </a>
+    <nav style="display:flex;gap:14px;font-size:.86rem">
+      <a href="/hesabdari/" style="color:var(--brand);font-weight:800;text-decoration:none">دفتر حساب 📒</a>
+      <a href="/tools/" style="color:var(--muted);text-decoration:none">جعبه‌ابزار ⚡</a>
+      <a href="/factor/" style="color:var(--muted);text-decoration:none">فاکتورساز</a>
+      <a href="/hobab/" style="color:var(--muted);text-decoration:none">حباب سکه</a>
+      <a href="/mag/" style="color:var(--muted);text-decoration:none">مجله مالی</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" style="font-size:.82rem;color:var(--muted);margin:16px 0">
+    <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / 
+    <span>دفترچه حسابداری و دخل‌وخرج آنلاین</span>
+  </nav>
+
+  <!-- کادر امنیت و حریم خصوصی -->
+  <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:18px">
+    <span style="font-size:1.3rem">🔒</span>
+    <div style="font-size:.82rem;color:#1E40AF;line-height:1.7">
+      <strong>حریم خصوصی ۱۰۰٪ تضمین‌شده:</strong> تمام اطلاعات دخل‌وخرج و طلب‌های شما منحصراً داخل مرورگر گوشی یا کامپیوترتان ذخیره می‌شود و هیچ اطلاعاتی به هیچ سروری ارسال نمی‌گردد.
+    </div>
+  </div>
+
+  <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
+
+  <!-- کارت‌های داشبورد خلاصه حساب -->
+  <div class="ledger-stat-grid">
+    <div class="ledger-stat-card">
+      <span class="ledger-stat-title"><span>💰</span><span>موجودی خالص نقدی:</span></span>
+      <span class="ledger-stat-num" id="dashBalance">۰ تومان</span>
+    </div>
+    <div class="ledger-stat-card">
+      <span class="ledger-stat-title"><span>📈</span><span>کل درآمد و دریافتی:</span></span>
+      <span class="ledger-stat-num positive" id="dashIncome">۰ تومان</span>
+    </div>
+    <div class="ledger-stat-card">
+      <span class="ledger-stat-title"><span>📉</span><span>کل هزینه‌ها و مخارج:</span></span>
+      <span class="ledger-stat-num negative" id="dashExpense">۰ تومان</span>
+    </div>
+    <div class="ledger-stat-card">
+      <span class="ledger-stat-title"><span>🤝</span><span>طلب‌های من از دیگران:</span></span>
+      <span class="ledger-stat-num positive" id="dashReceivable">۰ تومان</span>
+    </div>
+    <div class="ledger-stat-card">
+      <span class="ledger-stat-title"><span>🧾</span><span>بدهی‌های من به دیگران:</span></span>
+      <span class="ledger-stat-num negative" id="dashPayable">۰ تومان</span>
+    </div>
+  </div>
+
+  <!-- تب‌های اصلی بخش حسابداری -->
+  <div class="tab-nav-pills">
+    <button type="button" class="tab-nav-btn active" onclick="switchLedgerTab('tx', this)">💸 دخل‌وخرج (درآمد و هزینه)</button>
+    <button type="button" class="tab-nav-btn" onclick="switchLedgerTab('debts', this)">🤝 دفتر طلب و بدهی</button>
+    <button type="button" class="tab-nav-btn" onclick="switchLedgerTab('report', this)">📊 گزارش تفکیکی مخارج</button>
+    <button type="button" class="tab-nav-btn" onclick="switchLedgerTab('backup', this)">💾 پشتیبان و اکسل</button>
+  </div>
+
+  <!-- ================= تب ۱: ثبت تراکنش دخل‌وخرج ================= -->
+  <section class="ledger-tab-panel active" id="tab-panel-tx">
+    <h3 style="font-size:1.15rem;font-weight:900;margin:0 0 16px;color:var(--ink);display:flex;align-items:center;gap:8px">
+      <span>➕</span><span>ثبت تراکنش جدید مالی</span>
+    </h3>
+
+    <form id="txForm" onsubmit="handleAddTx(event)">
+      <div class="form-grid-2">
+        <div class="f-group">
+          <label>نوع تراکنش:</label>
+          <select id="txType" class="f-select">
+            <option value="expense">هزینه و خرج 🔴</option>
+            <option value="income">درآمد و دریافتی 🟢</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>مبلغ تراکنش به تومان:</label>
+          <input type="text" id="txAmount" class="f-input" inputmode="numeric" placeholder="مثال: ۲۵۰,۰۰۰" required oninput="formatCurrencyInput(this)">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="f-group">
+          <label>دسته‌بندی:</label>
+          <select id="txCategory" class="f-select">
+            <option value="خوراک و سوپرمارکت">خوراک و سوپرمارکت 🛒</option>
+            <option value="مسکن و اجاره">مسکن، اجاره و قبوض 🏠</option>
+            <option value="حقوق و درآمد">حقوق و دستمزد 💼</option>
+            <option value="قسط و وام">قسط، وام و پس‌انداز 🏦</option>
+            <option value="خودرو و حمل‌ونقل">خودرو و رفت‌وآمد 🚗</option>
+            <option value="پوشاک و خرید شخصی">پوشاک و خرید 👕</option>
+            <option value="پزشکی و درمان">سلامت و درمان 💊</option>
+            <option value="تفریح و آموزش">تفریح، کافه و آموزش ☕</option>
+            <option value="فروش و کسب‌وکار">فروش کالا و بیزینس 🛍️</option>
+            <option value="متفرقه">سایر و متفرقه 📌</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>بابت / شرح تراکنش:</label>
+          <input type="text" id="txDesc" class="f-input" placeholder="مثال: خرید خواربار ماهانه" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;padding:12px;font-size:.95rem;font-weight:800">
+        <span>ثبت و ذخیره فوری تراکنش ✓</span>
+      </button>
+    </form>
+
+    <h4 style="font-size:1.02rem;font-weight:800;margin:28px 0 12px;color:var(--ink);display:flex;align-items:center;justify-content:space-between">
+      <span>لیست تراکنش‌های ثبت‌شده</span>
+      <span id="txCountBadge" style="font-size:.78rem;color:var(--muted)">۰ تراکنش</span>
+    </h4>
+
+    <div style="overflow-x:auto">
+      <table class="tx-table">
+        <thead>
+          <tr>
+            <th>نوع</th>
+            <th>مبلغ</th>
+            <th>دسته</th>
+            <th>شرح</th>
+            <th>تاریخ</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="txTableBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">هنوز تراکنشی ثبت نکرده‌اید. اولین تراکنش خود را در بالا ثبت کنید!</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= تب ۲: دفتر طلب و بدهی ================= -->
+  <section class="ledger-tab-panel" id="tab-panel-debts">
+    <h3 style="font-size:1.15rem;font-weight:900;margin:0 0 16px;color:var(--ink);display:flex;align-items:center;gap:8px">
+      <span>🤝</span><span>ثبت حساب اشخاص (طلب و بدهی)</span>
+    </h3>
+
+    <form id="debtForm" onsubmit="handleAddDebt(event)">
+      <div class="form-grid-2">
+        <div class="f-group">
+          <label>وضعیت حساب:</label>
+          <select id="debtType" class="f-select">
+            <option value="receivable">من طلبکارم (شخص به من بدهکار است) 🟢</option>
+            <option value="payable">من بدهکارم (باید به شخص پرداخت کنم) 🔴</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>نام طرف حساب (شخص یا شرکت):</label>
+          <input type="text" id="debtPerson" class="f-input" placeholder="مثال: آقای احمدی" required>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="f-group">
+          <label>مبلغ به تومان:</label>
+          <input type="text" id="debtAmount" class="f-input" inputmode="numeric" placeholder="مثال: ۲,۰۰۰,۰۰۰" required oninput="formatCurrencyInput(this)">
+        </div>
+        <div class="f-group">
+          <label>تاریخ سررسید یا وعده:</label>
+          <input type="text" id="debtDueDate" class="f-input" placeholder="مثال: پایان این ماه">
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;padding:12px;font-size:.95rem;font-weight:800;background:#059669;border-color:#059669">
+        <span>ثبت حساب شخص در دفترچه ✓</span>
+      </button>
+    </form>
+
+    <h4 style="font-size:1.02rem;font-weight:800;margin:28px 0 12px;color:var(--ink)">حساب‌های باز اشخاص</h4>
+
+    <div style="overflow-x:auto">
+      <table class="tx-table">
+        <thead>
+          <tr>
+            <th>طرف حساب</th>
+            <th>وضعیت</th>
+            <th>مبلغ</th>
+            <th>سررسید</th>
+            <th>وضعیت تسویه</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="debtTableBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">حسابی ثبت نشده است.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= تب ۳: نمودار و گزارش مخارج ================= -->
+  <section class="ledger-tab-panel" id="tab-panel-report">
+    <h3 style="font-size:1.15rem;font-weight:900;margin:0 0 16px;color:var(--ink);display:flex;align-items:center;gap:8px">
+      <span>📊</span><span>تحلیل و تفکیک مخارج شما</span>
+    </h3>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:20px">
+      ببینید بیشترین درآمد شما صرف چه هزینه‌هایی شده است:
+    </p>
+
+    <div id="catReportContainer">
+      <div style="text-align:center;color:var(--muted);padding:30px">برای مشاهده نمودار، ابتدا چند هزینه ثبت فرمایید.</div>
+    </div>
+  </section>
+
+  <!-- ================= تب ۴: خروجی اکسل و پشتیبان ================= -->
+  <section class="ledger-tab-panel" id="tab-panel-backup">
+    <h3 style="font-size:1.15rem;font-weight:900;margin:0 0 16px;color:var(--ink);display:flex;align-items:center;gap:8px">
+      <span>💾</span><span>خروجی اکسل و پشتیبان‌گیری</span>
+    </h3>
+    <p style="font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:20px">
+      می‌توانید اطلاعات مالی خود را در قالب فایل اکسل (CSV استاندارد) دانلود کنید یا یک فایل پشتیبان بگیرید تا هرگز اطلاعاتتان از دست نرود.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+      <button type="button" class="btn" style="padding:10px 20px" onclick="exportToCSV()">
+        <span>📊 دریافت خروجی اکسل (CSV)</span>
+      </button>
+      <button type="button" class="btn" style="padding:10px 20px;background:#0284C7;border-color:#0284C7" onclick="exportBackupJSON()">
+        <span>📁 ذخیره فایل پشتیبان کامل (JSON)</span>
+      </button>
+      <label class="btn" style="padding:10px 20px;background:#64748B;border-color:#64748B;cursor:pointer">
+        <span>📥 بازگردانی از فایل پشتیبان</span>
+        <input type="file" accept=".json" style="display:none" onchange="importBackupJSON(this)">
+      </label>
+    </div>
+
+    <div style="background:#FEE2E2;border:1px solid #FECACA;border-radius:12px;padding:16px;margin-top:24px">
+      <div style="font-weight:800;color:#991B1B;font-size:.88rem;margin-bottom:6px">منطقه حساس:</div>
+      <p style="font-size:.82rem;color:#7F1D1D;margin:0 0 12px;line-height:1.7">
+        اگر می‌خواهید تمام اطلاعات حسابداری شما از حافظه این مرورگر پاک شود، از دکمه زیر استفاده کنید:
+      </p>
+      <button type="button" class="btn" style="background:#DC2626;border-color:#DC2626;padding:8px 16px;font-size:.82rem" onclick="clearAllData()">
+        <span>🗑️ پاک‌سازی کامل اطلاعات</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="native-ad-wrapper">
+    <div class="native-ad-title"><span>📢</span><span>پیشنهادات ویژه و منتخب بازار:</span></div>
+    <div id="pos-analysis-49631"></div>
+  </div>
+
+  <!-- کارت حمایت مالی بلوبانک -->
+  <div class="blu-donate-card" style="margin:28px 0 20px;padding:22px 18px">
+    <div class="blu-donate-header">
+      <span>💙</span>
+      <h3 class="blu-donate-title" style="font-size:1.05rem">حمایت از توسعه رایگان دفتر حسابداری حساب‌باشی</h3>
+    </div>
+    <p class="blu-donate-desc" style="font-size:.84rem;margin-bottom:14px">
+      این سامانه ۱۰۰٪ رایگان و بدون تبلیغات آزاردهنده کار می‌کند. با یک قهوه می‌توانید از ما حمایت فرمایید:
+    </p>
+    <div class="blu-actions-row">
+      <button type="button" class="blu-btn-copy" style="font-size:.84rem;padding:9px 18px" onclick="navigator.clipboard.writeText('6219861816942220').then(function(){alert('شماره کارت بلوبانک (۶۲۱۹) کپی شد! سپاس از همراهی شما.');})">
+        <span>📋 کپی شماره کارت بلوبانک (۶۲۱۹)</span>
+      </button>
+      <a href="/donate/" class="blu-btn-shaba" style="text-decoration:none;font-size:.84rem;padding:9px 16px">
+        <span>صفحه واریز و شبا ←</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>حساب‌باشی آنلاین | دفتر محاسبات قانون کار، مالیات و سیستم‌های مالی</p>
+    <div class="foot-links">
+      <a href="/">صفحه اصلی</a>
+      <a href="/hesabdari/">دفتر حساب</a>
+      <a href="/tools/">جعبه‌ابزار</a>
+      <a href="/factor/">فاکتورساز آنلاین</a>
+      <a href="/hobab/">حباب‌سنج سکه</a>
+      <a href="/mag/">مجله تخصصی</a>
+      <a href="/donate/">حمایت مالی</a>
+      <a href="/sitemap.xml">نقشه سایت</a>
+    </div>
+  </footer>
+</div>
+
+<aside class="sticky-ad-bar" id="stickyAdBar" aria-label="تبلیغات">
+  <button type="button" class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('closed')" aria-label="بستن تبلیغ">
+    تبلیغات ✕
+  </button>
+  <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
+</aside>
+
+<script>
+// موتور مدیریت داده‌های حسابداری در LocalStorage
+var STORAGE_KEY_TX = "hb_ledger_txs";
+var STORAGE_KEY_DEBTS = "hb_ledger_debts";
+
+function toEnglishDigits(str) {
+  if (!str) return '';
+  return str.toString()
+    .replace(/[۰-۹]/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/[٠-٩]/g, function(d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+}
+
+function formatCurrencyInput(input) {
+  var raw = toEnglishDigits(input.value).replace(/[^0-9]/g, '');
+  if (!raw) { input.value = ''; return; }
+  input.value = raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function parseNum(val) {
+  if (!val) return 0;
+  var enVal = toEnglishDigits(val).replace(/[^0-9.]/g, '');
+  return parseFloat(enVal) || 0;
+}
+
+function getTxs() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY_TX)) || []; }
+  catch(e) { return []; }
+}
+
+function saveTxs(txs) {
+  localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(txs));
+  renderApp();
+}
+
+function getDebts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY_DEBTS)) || []; }
+  catch(e) { return []; }
+}
+
+function saveDebts(debts) {
+  localStorage.setItem(STORAGE_KEY_DEBTS, JSON.stringify(debts));
+  renderApp();
+}
+
+// تب‌ها
+function switchLedgerTab(tabId, btn) {
+  document.querySelectorAll('.tab-nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.ledger-tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  var p = document.getElementById('tab-panel-' + tabId);
+  if (p) p.classList.add('active');
+}
+
+// ثبت تراکنش دخل‌وخرج
+function handleAddTx(e) {
+  e.preventDefault();
+  var type = document.getElementById('txType').value;
+  var amount = parseNum(document.getElementById('txAmount').value);
+  var cat = document.getElementById('txCategory').value;
+  var desc = document.getElementById('txDesc').value.trim();
+
+  if (!amount || amount <= 0) {
+    alert("لطفاً مبلغ معتبر وارد نمایید.");
+    return;
+  }
+
+  var d = new Date();
+  var dateStr = d.toLocaleDateString('fa-IR');
+
+  var newTx = {
+    id: Date.now(),
+    type: type,
+    amount: amount,
+    category: cat,
+    desc: desc,
+    date: dateStr
+  };
+
+  var list = getTxs();
+  list.unshift(newTx);
+  saveTxs(list);
+
+  document.getElementById('txAmount').value = '';
+  document.getElementById('txDesc').value = '';
+}
+
+function deleteTx(id) {
+  if (!confirm("آیا از حذف این تراکنش اطمینان دارید؟")) return;
+  var list = getTxs().filter(function(x){ return x.id !== id; });
+  saveTxs(list);
+}
+
+// ثبت طلب و بدهی
+function handleAddDebt(e) {
+  e.preventDefault();
+  var type = document.getElementById('debtType').value;
+  var person = document.getElementById('debtPerson').value.trim();
+  var amount = parseNum(document.getElementById('debtAmount').value);
+  var due = document.getElementById('debtDueDate').value.trim() || 'نامشخص';
+
+  if (!amount || amount <= 0) {
+    alert("لطفاً مبلغ معتبر وارد نمایید.");
+    return;
+  }
+
+  var newDebt = {
+    id: Date.now(),
+    type: type,
+    person: person,
+    amount: amount,
+    dueDate: due,
+    settled: false
+  };
+
+  var list = getDebts();
+  list.unshift(newDebt);
+  saveDebts(list);
+
+  document.getElementById('debtPerson').value = '';
+  document.getElementById('debtAmount').value = '';
+  document.getElementById('debtDueDate').value = '';
+}
+
+function toggleSettleDebt(id) {
+  var list = getDebts();
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id === id) {
+      list[i].settled = !list[i].settled;
+      break;
+    }
+  }
+  saveDebts(list);
+}
+
+function deleteDebt(id) {
+  if (!confirm("آیا از حذف این حساب اطمینان دارید؟")) return;
+  var list = getDebts().filter(function(x){ return x.id !== id; });
+  saveDebts(list);
+}
+
+function sendReminder(person, amount) {
+  var msg = encodeURIComponent("سلام " + person + " عزیز، وقت بخیر.\nاحتراماً پیرو حساب دفتری‌مان، مبلغ " + Number(amount).toLocaleString('fa-IR') + " تومان بابت بدهی معوقه ثبت شده است. لطفاً در صورت امکان جهت تسویه حساب هماهنگی فرمایید. با احترام.");
+  window.open("https://api.whatsapp.com/send?text=" + msg, "_blank");
+}
+
+// رندر کل اپلیکیشن
+function renderApp() {
+  var txs = getTxs();
+  var debts = getDebts();
+
+  var totalIncome = 0;
+  var totalExpense = 0;
+  var catTotals = {};
+
+  var txTbody = document.getElementById('txTableBody');
+  if (txs.length === 0) {
+    txTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">هنوز تراکنشی ثبت نکرده‌اید. اولین تراکنش خود را در بالا ثبت کنید!</td></tr>';
+  } else {
+    var html = '';
+    txs.forEach(function(tx){
+      if (tx.type === 'income') {
+        totalIncome += tx.amount;
+      } else {
+        totalExpense += tx.amount;
+        catTotals[tx.category] = (catTotals[tx.category] || 0) + tx.amount;
+      }
+
+      var badge = (tx.type === 'income') 
+        ? '<span class="tx-badge-in">درآمد 🟢</span>'
+        : '<span class="tx-badge-out">هزینه 🔴</span>';
+
+      html += '<tr>' +
+        '<td>' + badge + '</td>' +
+        '<td style="font-weight:800;font-family:var(--mono)">' + Number(tx.amount).toLocaleString('fa-IR') + ' تومان</td>' +
+        '<td>' + tx.category + '</td>' +
+        '<td>' + tx.desc + '</td>' +
+        '<td style="font-size:.78rem;color:var(--muted)">' + tx.date + '</td>' +
+        '<td><button type="button" class="btn-del" onclick="deleteTx(' + tx.id + ')">🗑️ حذف</button></td>' +
+      '</tr>';
+    });
+    txTbody.innerHTML = html;
+  }
+  document.getElementById('txCountBadge').textContent = txs.length.toLocaleString('fa-IR') + ' تراکنش';
+
+  // حساب طلب و بدهی
+  var totalRec = 0;
+  var totalPay = 0;
+  var debtTbody = document.getElementById('debtTableBody');
+
+  if (debts.length === 0) {
+    debtTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">حسابی ثبت نشده است.</td></tr>';
+  } else {
+    var dHtml = '';
+    debts.forEach(function(d){
+      if (!d.settled) {
+        if (d.type === 'receivable') totalRec += d.amount;
+        else totalPay += d.amount;
+      }
+
+      var statusText = d.settled 
+        ? '<span style="color:#059669;font-weight:800">تسویه شد ✓</span>'
+        : '<span style="color:#D97706;font-weight:800">در انتظار وصول ⏳</span>';
+
+      var typeBadge = (d.type === 'receivable')
+        ? '<span class="tx-badge-in">طلبکارم 🟢</span>'
+        : '<span class="tx-badge-out">بدهکارم 🔴</span>';
+
+      dHtml += '<tr>' +
+        '<td><strong>' + d.person + '</strong></td>' +
+        '<td>' + typeBadge + '</td>' +
+        '<td style="font-weight:800;font-family:var(--mono)">' + Number(d.amount).toLocaleString('fa-IR') + ' ت</td>' +
+        '<td style="font-size:.78rem;color:var(--muted)">' + d.dueDate + '</td>' +
+        '<td>' + statusText + '</td>' +
+        '<td>' +
+          '<button type="button" class="btn" style="padding:4px 10px;font-size:.74rem;margin-left:6px" onclick="toggleSettleDebt(' + d.id + ')">' + (d.settled ? 'لغو تسویه' : 'تسویه شد ✓') + '</button>' +
+          '<button type="button" class="btn" style="padding:4px 10px;font-size:.74rem;background:#10B981;border-color:#10B981;margin-left:6px" onclick="sendReminder(\'' + d.person + '\',' + d.amount + ')">💬 یادآوری</button>' +
+          '<button type="button" class="btn-del" onclick="deleteDebt(' + d.id + ')">🗑️</button>' +
+        '</td>' +
+      '</tr>';
+    });
+    debtTbody.innerHTML = dHtml;
+  }
+
+  // به‌روزرسانی کارت‌های داشبورد
+  var balance = totalIncome - totalExpense;
+  var bEl = document.getElementById('dashBalance');
+  bEl.textContent = Number(balance).toLocaleString('fa-IR') + ' تومان';
+  bEl.className = 'ledger-stat-num ' + (balance >= 0 ? 'positive' : 'negative');
+
+  document.getElementById('dashIncome').textContent = Number(totalIncome).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('dashExpense').textContent = Number(totalExpense).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('dashReceivable').textContent = Number(totalRec).toLocaleString('fa-IR') + ' تومان';
+  document.getElementById('dashPayable').textContent = Number(totalPay).toLocaleString('fa-IR') + ' تومان';
+
+  // گزارش مخارج
+  var repBox = document.getElementById('catReportContainer');
+  if (totalExpense <= 0) {
+    repBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px">برای مشاهده نمودار، ابتدا چند هزینه ثبت فرمایید.</div>';
+  } else {
+    var rHtml = '';
+    var cats = Object.keys(catTotals).sort(function(a,b){ return catTotals[b] - catTotals[a]; });
+    cats.forEach(function(c){
+      var sum = catTotals[c];
+      var pct = Math.round((sum / totalExpense) * 100);
+      rHtml += '<div class="cat-bar-row">' +
+        '<div class="cat-bar-labels">' +
+          '<span>' + c + '</span>' +
+          '<span>' + Number(sum).toLocaleString('fa-IR') + ' تومان (' + pct.toLocaleString('fa-IR') + '٪)</span>' +
+        '</div>' +
+        '<div class="cat-bar-track"><div class="cat-bar-fill" style="width:' + pct + '%"></div></div>' +
+      '</div>';
+    });
+    repBox.innerHTML = rHtml;
+  }
+}
+
+// خروجی اکسل
+function exportToCSV() {
+  var txs = getTxs();
+  if (txs.length === 0) { alert("تراکنشی برای خروجی اکسل وجود ندارد."); return; }
+  var csv = "\uFEFFنوع,مبلغ (تومان),دسته‌بندی,شرح,تاریخ\n";
+  txs.forEach(function(t){
+    csv += (t.type === 'income' ? 'درآمد' : 'هزینه') + ',' + t.amount + ',"' + t.category + '","' + t.desc + '",' + t.date + "\n";
+  });
+  var blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "hesabbashi_transactions_" + Date.now() + ".csv";
+  link.click();
+}
+
+// خروجی و پشتیبان JSON
+function exportBackupJSON() {
+  var data = { txs: getTxs(), debts: getDebts(), exportDate: new Date().toISOString() };
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "hesabbashi_backup_" + Date.now() + ".json";
+  link.click();
+}
+
+function importBackupJSON(input) {
+  var file = input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var data = JSON.parse(e.target.result);
+      if (data.txs) localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(data.txs));
+      if (data.debts) localStorage.setItem(STORAGE_KEY_DEBTS, JSON.stringify(data.debts));
+      renderApp();
+      alert("اطلاعات پشتیبان با موفقیت بازگردانی شد ✓");
+    } catch(err) {
+      alert("خطا در خواندن فایل پشتیبان!");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearAllData() {
+  if (confirm("هشدار جدی: آیا مطمئنید می‌خواهید تمام تراکنش‌ها و حساب‌های دفتری پاک شوند؟ این عملیات غیرقابل بازگشت است.")) {
+    localStorage.removeItem(STORAGE_KEY_TX);
+    localStorage.removeItem(STORAGE_KEY_DEBTS);
+    renderApp();
+    alert("اطلاعات با موفقیت پاک‌سازی شد.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  renderApp();
+});
+</script>
+
+</body>
+</html>
