@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رزومه‌ساز آنلاین رایگان اداری و شرکتی | حساب‌باشی</title>
+<meta name="description" content="سامانه رایگان و ۱۰۰٪ محرمانه ساخت رزومه کاری رسمی: بدون نیاز به ثبت‌نام، با پیش‌نمایش زنده هم‌زمان، دانلود مستقیم فایل PDF قطع A4 بدون واترمارک و ذخیره خودکار در گوشی.">
+<link rel="canonical" href="https://hesabbashi.ir/cv/">
+
+<!-- Open Graph / Social -->
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="رزومه‌ساز آنلاین رایگان اداری و شرکتی | حساب‌باشی">
+<meta property="og:description" content="رزومه‌ساز استاندارد شغلی و استخدامی: بدون نیاز به ثبت‌نام، بدون هزینه و بدون واترمارک با دانلود فوری PDF.">
+<meta property="og:url" content="https://hesabbashi.ir/cv/">
+<meta property="og:site_name" content="حساب‌باشی">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+
+<!-- Schema.org Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "رزومه‌ساز آنلاین حساب‌باشی",
+  "url": "https://hesabbashi.ir/cv/",
+  "description": "سامانه رایگان و استاندارد ساخت رزومه کاری و اداری با پیش‌نمایش هم‌زمان و دانلود مستقیم PDF بدون واترمارک.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IRR"
+  }
+}
+</script>
+
+<style>
+:root {
+  --cv-accent: #047857;
+  --cv-accent-soft: #ECFDF5;
+  --cv-accent-line: #A7F3D0;
+}
+
+/* چینش دو ستونه استودیویی رزومه */
+.cv-workbench {
+  display: grid;
+  grid-template-columns: minmax(360px, 480px) minmax(420px, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin: 20px 0 40px;
+}
+
+@media (max-width: 960px) {
+  .cv-workbench {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* نوار ابزار کنترل رزومه */
+.cv-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  box-shadow: var(--sh-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cv-theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cv-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  transition: transform .18s;
+}
+.cv-swatch:hover { transform: scale(1.15); }
+.cv-swatch.active { box-shadow: 0 0 0 2.5px var(--ink); transform: scale(1.12); }
+
+.cv-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cv-btn-tool {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .2s;
+}
+.cv-btn-tool:hover {
+  background: var(--surface);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.cv-btn-primary {
+  background: linear-gradient(145deg, var(--cv-accent), #065F46);
+  color: #FFFFFF !important;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.35);
+  transition: all .2s;
+}
+.cv-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* پنل ورودی فرم رزومه */
+.cv-form-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cv-form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--sh-1);
+}
+
+.cv-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+.cv-card-title {
+  font-size: .98rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv-field {
+  margin-bottom: 12px;
+}
+.cv-field:last-child {
+  margin-bottom: 0;
+}
+.cv-field label {
+  display: block;
+  font-size: .79rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.cv-field input, .cv-field textarea, .cv-field select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .88rem;
+  box-sizing: border-box;
+  transition: border-color .18s, background .18s;
+}
+.cv-field textarea {
+  resize: vertical;
+  min-height: 85px;
+  line-height: 1.7;
+}
+.cv-field input:focus, .cv-field textarea:focus, .cv-field select:focus {
+  outline: none;
+  border-color: var(--cv-accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--cv-accent-soft);
+}
+
+.cv-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 500px) {
+  .cv-row-2 { grid-template-columns: 1fr; }
+}
+
+.cv-dynamic-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.cv-del-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #FEE2E2;
+  color: #DC2626;
+  border: none;
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  font-size: .8rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: .18s;
+}
+.cv-del-btn:hover { background: #DC2626; color: #fff; }
+
+.cv-add-item-btn {
+  width: 100%;
+  background: var(--cv-accent-soft);
+  color: var(--cv-accent);
+  border: 1px dashed var(--cv-accent-line);
+  padding: 11px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: .18s;
+}
+.cv-add-item-btn:hover {
+  background: var(--cv-accent);
+  color: #fff;
+  border-style: solid;
+}
+
+/* برگه پیش‌نمایش A4 رزومه */
+.cv-preview-container {
+  position: sticky;
+  top: 20px;
+}
+
+.cv-paper {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  padding: 38px 40px;
+  min-height: 820px;
+  box-sizing: border-box;
+  font-family: "Vazirmatn", sans-serif;
+  line-height: 1.8;
+  position: relative;
+}
+
+/* هدر رزومه در برگه */
+.cv-doc-header {
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+.cv-doc-name {
+  font-family: var(--display);
+  font-size: 1.68rem;
+  font-weight: 900;
+  color: #0F172A;
+  margin: 0 0 4px;
+  letter-spacing: -.4px;
+}
+.cv-doc-role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cv-accent);
+  margin: 0 0 12px;
+}
+.cv-doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: .8rem;
+  color: #475569;
+}
+.cv-doc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* بخش‌های رزومه */
+.cv-doc-section {
+  margin-bottom: 20px;
+}
+.cv-doc-sec-title {
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--cv-accent);
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 4px;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -.2px;
+}
+
+.cv-doc-summary {
+  font-size: .86rem;
+  color: #334155;
+  text-align: justify;
+  margin: 0;
+  line-height: 1.85;
+}
+
+/* آیتم‌های سوابق */
+.cv-entry {
+  margin-bottom: 14px;
+}
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+.cv-entry-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.cv-entry-title {
+  font-size: .92rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+.cv-entry-company {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+.cv-entry-date {
+  font-size: .78rem;
+  color: #64748B;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cv-entry-desc {
+  font-size: .82rem;
+  color: #475569;
+  margin: 3px 0 0;
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+/* چیپ‌های مهارت و زبان */
+.cv-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.cv-chip {
+  background: #F1F5F9;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+/* استایل‌های اختصاصی پرینت و خروجی PDF */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .hero, .cv-toolbar, .cv-form-pane, .mast, .theme-btn, .adslot, .direct-ad-banner, footer, .cv-tabs-mobile {
+    display: none !important;
+  }
+  .wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .cv-workbench {
+    display: block !important;
+    margin: 0 !important;
+  }
+  .cv-preview-container {
+    position: static !important;
+  }
+  .cv-paper {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    width: 100% !important;
+  }
+}
+
+/* سوئیچر موبایل */
+.cv-tabs-mobile {
+  display: none;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) {
+  .cv-tabs-mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+}
+.cv-tab-m-btn {
+  border: none;
+  background: none;
+  padding: 10px;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .18s;
+}
+.cv-tab-m-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sh-1);
+}
+</style>
+</head>
+<body>
+
+<div class="hero" style="padding-bottom: 22px; margin-bottom: 24px;">
+  <div class="wrap" style="max-width: 1200px;">
+    <header class="mast">
+      <a class="brand" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="16" fill="#052F49"/>
+      <g fill="#fff"><ellipse cx="32" cy="19" rx="18" ry="6.4" opacity=".45"/>
+        <ellipse cx="32" cy="31" rx="18" ry="6.4" opacity=".72"/><ellipse cx="32" cy="43" rx="18" ry="6.4"/></g>
+      <rect x="21" y="41.4" width="22" height="3.2" rx="1.6" fill="#4ADE9E"/></svg>
+        <span class="brand-t"><b>حساب‌باشی</b><small>رزومه‌ساز استاندارد شغلی و استخدامی</small></span>
+      </a>
+      <div class="mast-act">
+        <a href="/" style="text-decoration:none;font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2)" title="بازگشت به صفحه اصلی"><span>← صفحه اصلی</span></a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت روشن و تاریک" title="روشن / تاریک"><svg class="ic-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="ic-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 10 4a6.8 6.8 0 0 0 10 10.5z"/></svg></button>
+      </div>
+    </header>
+
+    <div style="margin-top:14px">
+      <p class="eyebrow"><i></i> ۱۰۰٪ رایگان · بدون نیاز به ثبت‌نام · بدون واترمارک</p>
+      <h1 class="lead" style="font-size:1.6rem;margin-bottom:6px">رزومه‌ساز رسمی، شرکتی و استاندارد حساب‌باشی</h1>
+      <p class="sub" style="max-width:65ch;margin-bottom:0">اطلاعات شغلی‌تان را وارد کنید و پیش‌نمایش برگه رزومه را در لحظه ببینید. خروجی مستقیم با قطع استاندارد چاپ A4 و با بالاترین کیفیت فونت وزیرمتن ذخیره می‌شود.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="max-width: 1240px;">
+
+  <!-- نوار ابزار اصلی -->
+  <div class="cv-toolbar">
+    <div class="cv-theme-picker">
+      <span style="font-size:.82rem;font-weight:800;color:var(--ink-2);margin-left:6px">رنگ سازمانی:</span>
+      <div class="cv-swatch active" style="background:#047857" onclick="setThemeColor('#047857', '#ECFDF5', '#A7F3D0', this)" title="سبز زمردی اداری"></div>
+      <div class="cv-swatch" style="background:#1E40AF" onclick="setThemeColor('#1E40AF', '#EFF6FF', '#BFDBFE', this)" title="سرمه‌ای متین شرکتی"></div>
+      <div class="cv-swatch" style="background:#0F172A" onclick="setThemeColor('#0F172A', '#F1F5F9', '#CBD5E1', this)" title="ذغالی مینیمال"></div>
+      <div class="cv-swatch" style="background:#881337" onclick="setThemeColor('#881337', '#FFF1F2', '#FECDD3', this)" title="زرشکی لوکس"></div>
+    </div>
+
+    <div class="cv-action-btns">
+      <button type="button" class="cv-btn-tool" onclick="loadDefaultSample()"><span>🔄 بارگذاری نمونه</span></button>
+      <button type="button" class="cv-btn-tool" onclick="clearForm()"><span>🗑️ پاک‌سازی فرم</span></button>
+      <button type="button" class="cv-btn-primary" onclick="window.print()"><span>📥 دانلود فوری PDF (پرینت A4)</span></button>
+    </div>
+  </div>
+
+  <!-- سوئیچر ویژه موبایل -->
+  <div class="cv-tabs-mobile">
+    <button type="button" class="cv-tab-m-btn active" id="btnTabForm" onclick="switchMobilePane('form')">✏️ ویرایش اطلاعات</button>
+    <button type="button" class="cv-tab-m-btn" id="btnTabPreview" onclick="switchMobilePane('preview')">👁️ پیش‌نمایش رزومه (A4)</button>
+  </div>
+
+  <!-- محیط کاری ۲ ستونه -->
+  <div class="cv-workbench">
+
+    <!-- ستون اول: فرم ویرایش اطلاعات -->
+    <div class="cv-form-pane" id="cvFormPane">
+
+      <!-- ۱. مشخصات هویتی و تماس -->
+      <div class="cv-form-card">
+        <div class="cv-card-header">
+          <span class="cv-card-title"><span>👤</span><span>اطلاعات فردی و شغلی</span></span>
+          <small style="font-size:.74rem;color:var(--money);font-weight:700">ذخیره زنده</small>
+        </div>
+        <div class="cv-row-2">
+          <div class="cv-field">
+            <label>نام و نام خانوادگی</label>
+            <input type="text" id="inpName" placeholder="مثال: علیرضا کمالی" oninput="renderCV()">
+          </div>
+          <div class="cv-field">
+            <label>عنوان شغلی اصلی</label>
+            <input type="text" id="inpTitle" placeholder="مثال: سرپرست ارشد مالی و حسابداری" oninput="renderCV()">
+          </div>
+        </div>
+        <div class="cv-row-2">
+          <div class="cv-field">
+            <label>شماره تماس مستقیم</label>
+            <input type="text" id="inpPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" oninput="renderCV()" dir="ltr">
+          </div>
+          <div class="cv-field">
+            <label>آدرس ایمیل</label>
+            <input type="email" id="inpEmail" placeholder="kamali@example.com" oninput="renderCV()" dir="ltr">
+          </div>
+        </div>
+        <div class="cv-row-2">
+          <div class="cv-field">
+            <label>شهر سکونت</label>
+            <input type="text" id="inpCity" placeholder="تهران" oninput="renderCV()">
+          </div>
+          <div class="cv-field">
+            <label>وضعیت نظام وظیفه / تأهل</label>
+            <input type="text" id="inpMilitary" placeholder="معافیت دائم / متأهل" oninput="renderCV()">
+          </div>
+        </div>
+        <div class="cv-row-2">
+          <div class="cv-field">
+            <label>حقوق درخواستی ماهانه</label>
+            <input type="text" id="inpSalary" placeholder="توافقی (حدود ۳۵ میلیون)" oninput="renderCV()">
+          </div>
+          <div class="cv-field">
+            <label>لینکدین یا وب‌سایت (اختیاری)</label>
+            <input type="text" id="inpLinkedin" placeholder="linkedin.com/in/username" oninput="renderCV()" dir="ltr">
+          </div>
+        </div>
+      </div>
+
+      <!-- ۲. درباره من -->
+      <div class="cv-form-card">
+        <div class="cv-card-header">
+          <span class="cv-card-title"><span>✍️</span><span>خلاصه حرفه‌ای (درباره من)</span></span>
+        </div>
+        <div class="cv-field">
+          <textarea id="inpSummary" placeholder="در ۲ تا ۳ خط خلاصه تخصص، رویکرد کاری و مهم‌ترین ارزش‌های افزوده‌ای که به سازمان اضافه می‌کنید را بنویسید..." oninput="renderCV()"></textarea>
+        </div>
+      </div>
+
+      <!-- ۳. سوابق کاری -->
+      <div class="cv-form-card">
+        <div class="cv-card-header">
+          <span class="cv-card-title"><span>💼</span><span>سوابق کاری و دستاوردها</span></span>
+        </div>
+        <div id="expContainer"></div>
+        <button type="button" class="cv-add-item-btn" onclick="addExperience()"><span>+ افزودن موقعیت شغلی جدید</span></button>
+      </div>
+
+      <!-- ۴. تحصیلات -->
+      <div class="cv-form-card">
+        <div class="cv-card-header">
+          <span class="cv-card-title"><span>🎓</span><span>سوابق تحصیلی</span></span>
+        </div>
+        <div id="eduContainer"></div>
+        <button type="button" class="cv-add-item-btn" onclick="addEducation()"><span>+ افزودن مقطع تحصیلی</span></button>
+      </div>
+
+      <!-- ۵. مهارت‌ها -->
+      <div class="cv-form-card">
+        <div class="cv-card-header">
+          <span class="cv-card-title"><span>⚡</span><span>مهارت‌های تخصصی و نرم‌افزاری</span></span>
+        </div>
+        <div class="cv-field">
+          <label>مهارت‌ها را با ویرگول (،) یا کاما از هم جدا کنید:</label>
+          <input type="text" id="inpSkills" placeholder="سپیدار، راهکاران سیستم، اکسل پیشرفته، گزارشات فصلی، ارزش افزوده، سامانه مودیان" oninput="renderCV()">
+        </div>
+      </div>
+
+      <!-- ۶. زبان‌های خارجی و دوره‌ها -->
+      <div class="cv-form-card">
+        <div class="cv-card-header">
+          <span class="cv-card-title"><span>🌐</span><span>زبان‌های خارجی و گواهینامه‌ها</span></span>
+        </div>
+        <div class="cv-field">
+          <label>زبان‌های خارجی (جدا با کاما):</label>
+          <input type="text" id="inpLangs" placeholder="انگلیسی (حرفه‌ای - B2)، ترکی استانبولی (متوسط)" oninput="renderCV()">
+        </div>
+        <div class="cv-field" style="margin-top:12px">
+          <label>دوره‌ها و مدارک حرفه‌ای (جدا با کاما):</label>
+          <input type="text" id="inpCerts" placeholder="ممیزی مالیاتی و لایحه‌نویسی، استاندارد حسابداری ۱، گواهی ICDL پیشرفته" oninput="renderCV()">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ستون دوم: برگه A4 پیش‌نمایش زنده رزومه -->
+    <div class="cv-preview-container" id="cvPreviewPane">
+      <div class="cv-paper" id="cvPaper">
+        <!-- هدر چاپی -->
+        <header class="cv-doc-header">
+          <h2 class="cv-doc-name" id="docName">علیرضا کمالی</h2>
+          <p class="cv-doc-role" id="docTitle">سرپرست ارشد مالی و حسابداری</p>
+          <div class="cv-doc-meta-bar" id="docMeta">
+            <span class="cv-doc-meta-item">📱 <span id="docPhone">۰۹۱۲۳۴۵۶۷۸۹</span></span>
+            <span class="cv-doc-meta-item">✉️ <span id="docEmail">kamali@example.com</span></span>
+            <span class="cv-doc-meta-item">📍 <span id="docCity">تهران</span></span>
+            <span class="cv-doc-meta-item" id="metaMilitaryWrap">🎖️ <span id="docMilitary">معافیت دائم / متأهل</span></span>
+            <span class="cv-doc-meta-item" id="metaSalaryWrap" style="font-weight:700;color:var(--cv-accent)">💰 حقوق درخواستی: <span id="docSalary">۳۵,۰۰۰,۰۰۰ تومان</span></span>
+            <span class="cv-doc-meta-item" id="metaLinkedinWrap">🔗 <span id="docLinkedin">linkedin.com/in/kamali</span></span>
+          </div>
+        </header>
+
+        <!-- خلاصه حرفه‌ای -->
+        <section class="cv-doc-section" id="secSummary">
+          <h3 class="cv-doc-sec-title"><span>👤</span><span>خلاصه سوابق حرفه‌ای</span></h3>
+          <p class="cv-doc-summary" id="docSummary">کارشناس ارشد حسابداری با ۸ سال سابقه مدیریت مالی، استقرار نرم‌افزارهای یکپارچه مالی و بستن حساب‌های سالانه. مسلط به تکالیف سامانه مؤدیان، مالیات بر ارزش افزوده، ارسال اظهارنامه‌های عملکرد و دفاع در هیأت‌های حل اختلاف مالیاتی.</p>
+        </section>
+
+        <!-- سوابق کاری -->
+        <section class="cv-doc-section" id="secExp">
+          <h3 class="cv-doc-sec-title"><span>💼</span><span>سوابق شغلی</span></h3>
+          <div id="docExpList"></div>
+        </section>
+
+        <!-- سوابق تحصیلی -->
+        <section class="cv-doc-section" id="secEdu">
+          <h3 class="cv-doc-sec-title"><span>🎓</span><span>سوابق تحصیلی</span></h3>
+          <div id="docEduList"></div>
+        </section>
+
+        <!-- مهارت‌های تخصصی -->
+        <section class="cv-doc-section" id="secSkills">
+          <h3 class="cv-doc-sec-title"><span>⚡</span><span>مهارت‌های تخصصی و نرم‌افزاری</span></h3>
+          <div class="cv-chips-wrap" id="docSkillsList"></div>
+        </section>
+
+        <!-- دوره‌ها و زبان‌ها -->
+        <section class="cv-doc-section" id="secOther">
+          <div class="cv-row-2">
+            <div id="subSecCerts">
+              <h3 class="cv-doc-sec-title"><span>📜</span><span>دوره‌ها و گواهینامه‌ها</span></h3>
+              <div class="cv-chips-wrap" id="docCertsList"></div>
+            </div>
+            <div id="subSecLangs">
+              <h3 class="cv-doc-sec-title"><span>🌐</span><span>زبان‌های خارجی</span></h3>
+              <div class="cv-chips-wrap" id="docLangsList"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// مدل داده‌ای پویا
+var cvData = {
+  name: "علیرضا کمالی",
+  title: "سرپرست ارشد مالی و حسابداری",
+  phone: "۰۹۱۲۳۴۵۶۷۸۹",
+  email: "kamali@example.com",
+  city: "تهران",
+  military: "معافیت دائم / متأهل",
+  salary: "۳۵,۰۰۰,۰۰۰ تومان",
+  linkedin: "linkedin.com/in/kamali",
+  summary: "کارشناس ارشد حسابداری با ۸ سال سابقه مدیریت مالی، استقرار نرم‌افزارهای یکپارچه مالی و بستن حساب‌های سالانه. مسلط به تکالیف سامانه مؤدیان، مالیات بر ارزش افزوده، ارسال اظهارنامه‌های عملکرد و دفاع در هیأت‌های حل اختلاف مالیاتی.",
+  experiences: [
+    {
+      title: "سرپرست حسابداری مالی و مالیاتی",
+      company: "شرکت بازرگانی فراگامان تجارت",
+      date: "۱۴۰۱ - اکنون",
+      desc: "• مدیریت تیم ۵ نفره حسابداری و کنترل کلیه اسناد مالی و دریافت/پرداخت\n• راه‌اندازی سامانه مؤدیان و صدور صورتحساب الکترونیکی بدون مغایرت\n• تنظیم گزارشات فصلی ماده ۱۶۹ و اظهارنامه ارزش افزوده با صفر درصد جریمه"
+    },
+    {
+      title: "کارشناس حسابداری عمومی و حقوق و دستمزد",
+      company: "گروه صنایع غذایی البرز",
+      date: "۱۳۹۷ - ۱۴۰۱",
+      desc: "• محاسبه ماهانه حقوق، مزایا، اضافه‌کاری و بیمه تأمین اجتماعی برای ۱۸۰ پرسنل\n• مغایرت‌گیری بانکی ماهانه و تطبیق حساب مشتریان و تأمین‌کنندگان\n• همکاری در تهیه صورت‌های مالی سالانه و گزارش حسابرسی مستقل"
+    }
+  ],
+  educations: [
+    {
+      degree: "کارشناسی ارشد حسابداری",
+      school: "دانشگاه تهران",
+      date: "۱۳۹۶ - ۱۳۹۸"
+    },
+    {
+      degree: "کارشناسی حسابداری و مدیریت مالی",
+      school: "دانشگاه علامه طباطبائی",
+      date: "۱۳۹۲ - ۱۳۹۶"
+    }
+  ],
+  skills: "سپیدار سیستم، راهکاران سیستم، اکسل پیشرفته (توابع و داشبورد)، سامانه مودیان، اظهارنامه مالیاتی، قوانین کار و تأمین اجتماعی، تحریر دفاتر قانونی",
+  certs: "دوره جامع ممیزی مالیاتی و لایحه‌نویسی اداری، استانداردهای حسابداری ایران، گواهی بورس و تحلیل مالی",
+  langs: "فارسی (زبان مادری)، انگلیسی (مسلط به متون تجاری و مکاتبات اداری)"
+};
+
+// تم رنگی
+function setThemeColor(primary, soft, line, btn) {
+  document.documentElement.style.setProperty('--cv-accent', primary);
+  document.documentElement.style.setProperty('--cv-accent-soft', soft);
+  document.documentElement.style.setProperty('--cv-accent-line', line);
+  var swatches = document.querySelectorAll('.cv-swatch');
+  swatches.forEach(function(s) { s.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+}
+
+// سوئیچر موبایل
+function switchMobilePane(pane) {
+  var formPane = document.getElementById('cvFormPane');
+  var previewPane = document.getElementById('cvPreviewPane');
+  var btnForm = document.getElementById('btnTabForm');
+  var btnPreview = document.getElementById('btnTabPreview');
+
+  if (pane === 'form') {
+    formPane.style.display = 'flex';
+    previewPane.style.display = 'none';
+    btnForm.classList.add('active');
+    btnPreview.classList.remove('active');
+  } else {
+    formPane.style.display = 'none';
+    previewPane.style.display = 'block';
+    btnForm.classList.remove('active');
+    btnPreview.classList.add('active');
+  }
+}
+
+// بارگذاری فرم از متغیر
+function populateFormFromData() {
+  document.getElementById('inpName').value = cvData.name || '';
+  document.getElementById('inpTitle').value = cvData.title || '';
+  document.getElementById('inpPhone').value = cvData.phone || '';
+  document.getElementById('inpEmail').value = cvData.email || '';
+  document.getElementById('inpCity').value = cvData.city || '';
+  document.getElementById('inpMilitary').value = cvData.military || '';
+  document.getElementById('inpSalary').value = cvData.salary || '';
+  document.getElementById('inpLinkedin').value = cvData.linkedin || '';
+  document.getElementById('inpSummary').value = cvData.summary || '';
+  document.getElementById('inpSkills').value = cvData.skills || '';
+  document.getElementById('inpCerts').value = cvData.certs || '';
+  document.getElementById('inpLangs').value = cvData.langs || '';
+
+  renderExperienceInputs();
+  renderEducationInputs();
+  renderCV();
+}
+
+// رندر سوابق شغلی
+function renderExperienceInputs() {
+  var container = document.getElementById('expContainer');
+  container.innerHTML = '';
+  cvData.experiences.forEach(function(exp, idx) {
+    var item = document.createElement('div');
+    item.className = 'cv-dynamic-item';
+    item.innerHTML = '<button type="button" class="cv-del-btn" onclick="removeExp(' + idx + ')" title="حذف این سابقه">✕</button>' +
+      '<div class="cv-row-2">' +
+        '<div class="cv-field">' +
+          '<label>عنوان شغل</label>' +
+          '<input type="text" value="' + (exp.title || '') + '" oninput="updateExp(' + idx + ', 'title', this.value)">' +
+        '</div>' +
+        '<div class="cv-field">' +
+          '<label>نام شرکت یا سازمان</label>' +
+          '<input type="text" value="' + (exp.company || '') + '" oninput="updateExp(' + idx + ', 'company', this.value)">' +
+        '</div>' +
+      '</div>' +
+      '<div class="cv-field">' +
+        '<label>بازه زمانی (مثال: ۱۴۰۰ - ۱۴۰۳ یا اکنون)</label>' +
+        '<input type="text" value="' + (exp.date || '') + '" oninput="updateExp(' + idx + ', 'date', this.value)">' +
+      '</div>' +
+      '<div class="cv-field">' +
+        '<label>شرح وظایف و دستاوردهای کلیدی</label>' +
+        '<textarea oninput="updateExp(' + idx + ', 'desc', this.value)">' + (exp.desc || '') + '</textarea>' +
+      '</div>';
+    container.appendChild(item);
+  });
+}
+
+function addExperience() {
+  cvData.experiences.push({ title: '', company: '', date: '', desc: '' });
+  renderExperienceInputs();
+  renderCV();
+}
+
+function removeExp(idx) {
+  cvData.experiences.splice(idx, 1);
+  renderExperienceInputs();
+  renderCV();
+}
+
+function updateExp(idx, key, val) {
+  cvData.experiences[idx][key] = val;
+  renderCV();
+}
+
+// رندر تحصیلات
+function renderEducationInputs() {
+  var container = document.getElementById('eduContainer');
+  container.innerHTML = '';
+  cvData.educations.forEach(function(edu, idx) {
+    var item = document.createElement('div');
+    item.className = 'cv-dynamic-item';
+    item.innerHTML = '<button type="button" class="cv-del-btn" onclick="removeEdu(' + idx + ')" title="حذف این مدرک">✕</button>' +
+      '<div class="cv-row-2">' +
+        '<div class="cv-field">' +
+          '<label>مقطع و رشته تحصیلی</label>' +
+          '<input type="text" value="' + (edu.degree || '') + '" oninput="updateEdu(' + idx + ', 'degree', this.value)">' +
+        '</div>' +
+        '<div class="cv-field">' +
+          '<label>نام دانشگاه یا مؤسسه</label>' +
+          '<input type="text" value="' + (edu.school || '') + '" oninput="updateEdu(' + idx + ', 'school', this.value)">' +
+        '</div>' +
+      '</div>' +
+      '<div class="cv-field">' +
+        '<label>سال فارغ‌التحصیلی</label>' +
+        '<input type="text" value="' + (edu.date || '') + '" oninput="updateEdu(' + idx + ', 'date', this.value)">' +
+      '</div>';
+    container.appendChild(item);
+  });
+}
+
+function addEducation() {
+  cvData.educations.push({ degree: '', school: '', date: '' });
+  renderEducationInputs();
+  renderCV();
+}
+
+function removeEdu(idx) {
+  cvData.educations.splice(idx, 1);
+  renderEducationInputs();
+  renderCV();
+}
+
+function updateEdu(idx, key, val) {
+  cvData.educations[idx][key] = val;
+  renderCV();
+}
+
+// خواندن فرم و رندر زنده روی برگه
+function renderCV() {
+  cvData.name = document.getElementById('inpName').value;
+  cvData.title = document.getElementById('inpTitle').value;
+  cvData.phone = document.getElementById('inpPhone').value;
+  cvData.email = document.getElementById('inpEmail').value;
+  cvData.city = document.getElementById('inpCity').value;
+  cvData.military = document.getElementById('inpMilitary').value;
+  cvData.salary = document.getElementById('inpSalary').value;
+  cvData.linkedin = document.getElementById('inpLinkedin').value;
+  cvData.summary = document.getElementById('inpSummary').value;
+  cvData.skills = document.getElementById('inpSkills').value;
+  cvData.certs = document.getElementById('inpCerts').value;
+  cvData.langs = document.getElementById('inpLangs').value;
+
+  // هدر برگه
+  document.getElementById('docName').textContent = cvData.name || 'نام و نام خانوادگی';
+  document.getElementById('docTitle').textContent = cvData.title || 'عنوان شغلی';
+  document.getElementById('docPhone').textContent = cvData.phone || '-';
+  document.getElementById('docEmail').textContent = cvData.email || '-';
+  document.getElementById('docCity').textContent = cvData.city || '-';
+
+  var milWrap = document.getElementById('metaMilitaryWrap');
+  if (cvData.military) {
+    milWrap.style.display = 'inline-flex';
+    document.getElementById('docMilitary').textContent = cvData.military;
+  } else {
+    milWrap.style.display = 'none';
+  }
+
+  var salWrap = document.getElementById('metaSalaryWrap');
+  if (cvData.salary) {
+    salWrap.style.display = 'inline-flex';
+    document.getElementById('docSalary').textContent = cvData.salary;
+  } else {
+    salWrap.style.display = 'none';
+  }
+
+  var linkWrap = document.getElementById('metaLinkedinWrap');
+  if (cvData.linkedin) {
+    linkWrap.style.display = 'inline-flex';
+    document.getElementById('docLinkedin').textContent = cvData.linkedin;
+  } else {
+    linkWrap.style.display = 'none';
+  }
+
+  // درباره من
+  var secSummary = document.getElementById('secSummary');
+  if (cvData.summary) {
+    secSummary.style.display = 'block';
+    document.getElementById('docSummary').textContent = cvData.summary;
+  } else {
+    secSummary.style.display = 'none';
+  }
+
+  // سوابق کاری
+  var docExpList = document.getElementById('docExpList');
+  docExpList.innerHTML = '';
+  var hasExp = false;
+  cvData.experiences.forEach(function(exp) {
+    if (exp.title || exp.company) {
+      hasExp = true;
+      var el = document.createElement('div');
+      el.className = 'cv-entry';
+      var compSpan = exp.company ? '<span class="cv-entry-company"> | ' + exp.company + '</span>' : '';
+      var descP = exp.desc ? '<p class="cv-entry-desc">' + exp.desc + '</p>' : '';
+      el.innerHTML = '<div class="cv-entry-top">' +
+        '<div><span class="cv-entry-title">' + (exp.title || '') + '</span>' + compSpan + '</div>' +
+        '<span class="cv-entry-date">' + (exp.date || '') + '</span>' +
+      '</div>' + descP;
+      docExpList.appendChild(el);
+    }
+  });
+  document.getElementById('secExp').style.display = hasExp ? 'block' : 'none';
+
+  // سوابق تحصیلی
+  var docEduList = document.getElementById('docEduList');
+  docEduList.innerHTML = '';
+  var hasEdu = false;
+  cvData.educations.forEach(function(edu) {
+    if (edu.degree || edu.school) {
+      hasEdu = true;
+      var el = document.createElement('div');
+      el.className = 'cv-entry';
+      var schoolSpan = edu.school ? '<span class="cv-entry-company"> | ' + edu.school + '</span>' : '';
+      el.innerHTML = '<div class="cv-entry-top">' +
+        '<div><span class="cv-entry-title">' + (edu.degree || '') + '</span>' + schoolSpan + '</div>' +
+        '<span class="cv-entry-date">' + (edu.date || '') + '</span>' +
+      '</div>';
+      docEduList.appendChild(el);
+    }
+  });
+  document.getElementById('secEdu').style.display = hasEdu ? 'block' : 'none';
+
+  // مهارت‌ها
+  var docSkillsList = document.getElementById('docSkillsList');
+  docSkillsList.innerHTML = '';
+  var skillArr = cvData.skills ? cvData.skills.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
+  if (skillArr.length > 0) {
+    document.getElementById('secSkills').style.display = 'block';
+    skillArr.forEach(function(sk) {
+      var chip = document.createElement('span');
+      chip.className = 'cv-chip';
+      chip.textContent = sk;
+      docSkillsList.appendChild(chip);
+    });
+  } else {
+    document.getElementById('secSkills').style.display = 'none';
+  }
+
+  // مدارک
+  var docCertsList = document.getElementById('docCertsList');
+  docCertsList.innerHTML = '';
+  var certArr = cvData.certs ? cvData.certs.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
+  if (certArr.length > 0) {
+    document.getElementById('subSecCerts').style.display = 'block';
+    certArr.forEach(function(ct) {
+      var chip = document.createElement('span');
+      chip.className = 'cv-chip';
+      chip.textContent = ct;
+      docCertsList.appendChild(chip);
+    });
+  } else {
+    document.getElementById('subSecCerts').style.display = 'none';
+  }
+
+  // زبان‌ها
+  var docLangsList = document.getElementById('docLangsList');
+  docLangsList.innerHTML = '';
+  var langArr = cvData.langs ? cvData.langs.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
+  if (langArr.length > 0) {
+    document.getElementById('subSecLangs').style.display = 'block';
+    langArr.forEach(function(lg) {
+      var chip = document.createElement('span');
+      chip.className = 'cv-chip';
+      chip.textContent = lg;
+      docLangsList.appendChild(chip);
+    });
+  } else {
+    document.getElementById('subSecLangs').style.display = 'none';
+  }
+
+  // پنهان‌سازی بخش ترکیبی اگر هر دو خالی بود
+  document.getElementById('secOther').style.display = (certArr.length > 0 || langArr.length > 0) ? 'block' : 'none';
+
+  // ذخیره در LocalStorage
+  try {
+    localStorage.setItem('hb_cv_data', JSON.stringify(cvData));
+  } catch(e) {}
+}
+
+function loadDefaultSample() {
+  localStorage.removeItem('hb_cv_data');
+  location.reload();
+}
+
+function clearForm() {
+  if (confirm('آیا از پاک‌سازی تمام فیلدها و شروع رزومه جدید اطمینان دارید؟')) {
+    cvData = {
+      name: '', title: '', phone: '', email: '', city: '', military: '', salary: '', linkedin: '',
+      summary: '', experiences: [{ title: '', company: '', date: '', desc: '' }],
+      educations: [{ degree: '', school: '', date: '' }],
+      skills: '', certs: '', langs: ''
+    };
+    populateFormFromData();
+  }
+}
+
+// مقداردهی اولیه
+(function init() {
+  try {
+    var saved = localStorage.getItem('hb_cv_data');
+    if (saved) {
+      cvData = JSON.parse(saved);
+    }
+  } catch(e) {}
+  populateFormFromData();
+})();
+</script>
+
+<script src="/assets/app-ui.js"></script>
+</body>
+</html>
