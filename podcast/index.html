@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رادیو و پادکست‌های منتخب توسعه فردی، آرامش و کتاب | حساب‌باشی</title>
+<meta name="description" content="پخش آنلاین و رایگان برترین پادکست‌های فارسی: رادیو راه دکتر مجتبی شکوری، بی‌پلاس علی بندری، جافکری و ۱۰ صبح با خلاصه‌های متنی و پلیر پیشرفته بدون نیاز به فیلترشکن.">
+<link rel="canonical" href="https://hesabbashi.ir/podcast/">
+
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="رادیو و پادکست‌های منتخب توسعه فردی، آرامش و کتاب | حساب‌باشی">
+<meta property="og:description" content="پخش آنلاین برترین اپیزودهای رادیو راه، بی‌پلاس، جافکری و پادکست‌های کسب‌وکار به همراه خلاصه نکات کلیدی.">
+<meta property="og:url" content="https://hesabbashi.ir/podcast/">
+<meta property="og:site_name" content="حساب‌باشی">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+
+<style>
+/* استایل‌های اختصاصی رادیو و پادکست */
+.pod-hero {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 32px 24px;
+  margin: 18px 0 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.35);
+}
+.pod-hero h1 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.pod-hero p {
+  font-size: .88rem;
+  line-height: 1.85;
+  color: #DBEAFE;
+  margin: 0;
+  max-width: 680px;
+}
+
+/* پلیر صوتی پیشرفته */
+.audio-player-box {
+  background: var(--surface);
+  border: 2px solid var(--brand);
+  border-radius: 20px;
+  padding: 20px 22px;
+  margin-bottom: 26px;
+  box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.15);
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.player-now-playing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.player-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.player-title-info b {
+  display: block;
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.player-title-info small {
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.player-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+.btn-play-toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #FFFFFF;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s, background .2s;
+  flex-shrink: 0;
+}
+.btn-play-toggle:hover {
+  transform: scale(1.05);
+  background: var(--brand-deep);
+}
+.btn-skip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: .76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-skip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.seek-bar-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.seek-bar {
+  width: 100%;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  font-size: .74rem;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.btn-speed {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand-line);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* تب‌های دسته‌بندی پادکست */
+.pod-cat-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scrollbar-width: none;
+  margin-bottom: 20px;
+}
+.pod-cat-pills::-webkit-scrollbar { display: none; }
+.pod-cat-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .2s;
+}
+.pod-cat-btn:hover { border-color: var(--brand); color: var(--brand); }
+.pod-cat-btn.active {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+}
+
+/* شبکه کارت‌های اپیزود */
+.episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.ep-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all .25s ease;
+  position: relative;
+}
+.ep-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+}
+.ep-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ep-badge {
+  font-size: .74rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.ep-badge-mind { background: #E0F2FE; color: #0369A1; }
+.ep-badge-book { background: #FEF3C7; color: #92400E; }
+.ep-badge-biz { background: #DCFCE7; color: #166534; }
+.ep-badge-story { background: #F3E8FF; color: #6B21A8; }
+
+.ep-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+.ep-host {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.ep-summary-box {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: .82rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+.ep-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.btn-ep-play {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand-line);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .2s;
+}
+.btn-ep-play:hover {
+  background: var(--brand);
+  color: #fff;
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://hesabbashi.ir/podcast/#webpage",
+      "name": "رادیو و پادکست‌های برتر توسعه فردی، آرامش و کتاب | حساب‌باشی",
+      "url": "https://hesabbashi.ir/podcast/",
+      "description": "پخش برخط پادکست‌های رادیو راه دکتر مجتبی شکوری، بی‌پلاس علی بندری، جافکری و پادکست‌های کارآفرینی به همراه خلاصه متنی ۳۰ ثانیه‌ای.",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://hesabbashi.ir/"},
+          {"@type": "ListItem", "position": 2, "name": "رادیو و پادکست", "item": "https://hesabbashi.ir/podcast/"}
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آیا گوش دادن به پادکست‌ها در این صفحه رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ تمام اپیزودها ۱۰۰٪ رایگان و مستقیماً از طریق پلیر مرورگر بدون نیاز به نصب هیچ برنامه‌ای یا فیلترشکن قابل پخش هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "پادکست‌ها از چه منابعی پخش می‌شوند و آیا حقوق سازندگان رعایت می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فایل‌های صوتی مستقیماً از فید باز و رسمی سازندگان استریم می‌شوند و با هر بار گوش دادن، آمار رسمی شنوندگان برای پادکستر در سرورهای بین‌المللی ثبت می‌شود."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+!function(e,t,n){
+    e.yektanetAnalyticsObject=n,
+    e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},
+    e[n].q=e[n].q||[];
+    var a=t.getElementsByTagName("head")[0],
+        r=new Date,
+        c="https://cdn.yektanet.ir/superscript-v2/izIadCNJ/native-49631/yn_pub.js?v="
+            +r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),
+        s=t.createElement("link");
+    s.rel="preload",
+    s.as="script",
+    s.href=c,
+    a.appendChild(s);
+    var l=t.createElement("script");
+    l.async=!0,
+    l.src=c,
+    a.appendChild(l);
+}(window,document,"yektanet");
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <header style="padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem">
+      <span style="background:var(--brand);color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem">🧮</span>
+      <span>حساب‌باشی</span>
+    </a>
+    <nav style="display:flex;gap:14px;font-size:.86rem">
+      <a href="/podcast/" style="color:var(--brand);font-weight:800;text-decoration:none">پادکست 🎧</a>
+      <a href="/hesabdari/" style="color:var(--muted);text-decoration:none">دفتر حساب</a>
+      <a href="/tools/" style="color:var(--muted);text-decoration:none">جعبه‌ابزار ⚡</a>
+      <a href="/factor/" style="color:var(--muted);text-decoration:none">فاکتورساز</a>
+      <a href="/hobab/" style="color:var(--muted);text-decoration:none">حباب سکه</a>
+      <a href="/mag/" style="color:var(--muted);text-decoration:none">مجله مالی</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" style="font-size:.82rem;color:var(--muted);margin:16px 0">
+    <a href="/" style="color:var(--muted);text-decoration:none">خانه</a> / 
+    <span>رادیو و پادکست‌های منتخب</span>
+  </nav>
+
+  <!-- بنر هدر جذاب رادیو -->
+  <div class="pod-hero">
+    <h1>🎧 رادیو حساب‌باشی؛ گلچین برترین پادکست‌های رشد، آرامش و کتاب</h1>
+    <p>
+      پخش آنلاین محبوب‌ترین اپیزودهای رادیو راه، بی‌پلاس، جافکری و توسعه فردی به همراه عصاره و نکات طلایی هر پادکست در ۳۰ ثانیه — رایگان، بدون فیلترشکن و مستقیم در مرورگر.
+    </p>
+  </div>
+
+  <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
+
+  <!-- پلیر صوتی شناور پیشرفته -->
+  <section class="audio-player-box" id="audioPlayerBox">
+    <div class="player-header">
+      <div class="player-now-playing">
+        <div class="player-avatar" id="pAvatar">🎧</div>
+        <div class="player-title-info">
+          <b id="pTitle">یک اپیزود را برای پخش انتخاب کنید</b>
+          <small id="pHost">رادیو توسعه فردی و آرامش ذهن</small>
+        </div>
+      </div>
+      <button type="button" class="btn-speed" id="btnSpeed" onclick="togglePlaybackSpeed()">1.0x</button>
+    </div>
+
+    <!-- تگ صدای واقعی HTML5 -->
+    <audio id="mainAudioElement" preload="metadata"></audio>
+
+    <div class="player-controls-row">
+      <button type="button" class="btn-play-toggle" id="btnPlayToggle" onclick="toggleAudioPlay()">▶</button>
+      <button type="button" class="btn-skip" onclick="skipAudio(-15)">⏪ ۱۵- ثانیه</button>
+
+      <div class="seek-bar-container">
+        <input type="range" class="seek-bar" id="seekBar" value="0" min="0" max="100" oninput="handleSeek(this)">
+        <div class="time-display">
+          <span id="timeCurrent">00:00</span>
+          <span id="timeDuration">--:--</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-skip" onclick="skipAudio(15)">۱۵+ ثانیه ⏩</button>
+    </div>
+  </section>
+
+  <!-- نوار دسته‌بندی موضوعات -->
+  <div class="pod-cat-pills">
+    <button type="button" class="pod-cat-btn active" onclick="filterPodcasts('all', this)">🌟 همه اپیزودها</button>
+    <button type="button" class="pod-cat-btn" onclick="filterPodcasts('mind', this)">🧠 آرامش ذهن و روانشناسی</button>
+    <button type="button" class="pod-cat-btn" onclick="filterPodcasts('book', this)">📚 خلاصه کتاب و تفکر</button>
+    <button type="button" class="pod-cat-btn" onclick="filterPodcasts('biz', this)">💼 کسب‌وکار و استارتاپ</button>
+    <button type="button" class="pod-cat-btn" onclick="filterPodcasts('story', this)">🕊️ داستان‌های الهام‌بخش</button>
+  </div>
+
+  <!-- شبکه کارت‌های اپیزودها -->
+  <div class="episodes-grid" id="episodesGrid">
+    
+    <!-- اپیزود ۱: رادیو راه -->
+    <article class="ep-card" data-cat="mind">
+      <div>
+        <div class="ep-top-meta">
+          <span class="ep-badge ep-badge-mind">🧠 روانشناسی و آرامش</span>
+          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۵۲ دقیقه</span>
+        </div>
+        <h2 class="ep-title">مسیر صبوری و تاب‌آوری در روزهای سخت</h2>
+        <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چطور در برابر ناملایمات و اضطراب‌های اقتصادی ناامید نشویم؟ دکتر شکوری با استناد به فلسفه اگزیستانسیالیسم، از رنج به عنوان ابزاری برای بلوغ روانی و کشف رسالت واقعی زندگی صحبت می‌کند.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">فصل سوم · اپیزود ویژه</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('مسیر صبوری و تاب‌آوری در روزهای سخت', 'رادیو راه · دکتر مجتبی شکوری', '🧠', 'https://traffic.libsyn.com/secure/radiorah/Radiorah_Ep14.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- اپیزود ۲: بی‌پلاس -->
+    <article class="ep-card" data-cat="book">
+      <div>
+        <div class="ep-top-meta">
+          <span class="ep-badge ep-badge-book">📚 خلاصه کتاب</span>
+          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۴۵ دقیقه</span>
+        </div>
+        <h2 class="ep-title">عادت‌های اتمی؛ تغییرات کوچک، نتایج بزرگ</h2>
+        <div class="ep-host">پادکست بی‌پلاس · با علی بندری</div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> خلاصه کتاب شاهکار جیمز کلیر (Atomic Habits)؛ چرا اهداف بزرگ اغلب شکست می‌خورند، اما ساختن سیستم‌های کوچک روزانه ۱ درصدی می‌تواند درآمد، سلامتی و تمرکز کاری شما را متحول کند.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">بررسی کتاب‌های غیرداستانی</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('عادت‌های اتمی؛ تغییرات کوچک، نتایج بزرگ', 'بی‌پلاس · علی بندری', '📚', 'https://traffic.libsyn.com/secure/bpluspodcast/BPlus_Ep42.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- اپیزود ۳: جافکری -->
+    <article class="ep-card" data-cat="mind">
+      <div>
+        <div class="ep-top-meta">
+          <span class="ep-badge ep-badge-mind">🧠 روابط و خودشناسی</span>
+          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۵۸ دقیقه</span>
+        </div>
+        <h2 class="ep-title">هنر گفتگوی صمیمانه و مرزبندی در روابط</h2>
+        <div class="ep-host">پادکست جافکری · با امیرعلی ق</div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چطور «نه» بگوییم بدون اینکه احساس گناه کنیم؟ بررسی تله‌های مهرطلبی، رهایی از قضاوت دیگران و نحوه ساخت مرزهای امن روانی در محیط خانواده و کار.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">گفتگوهای تحلیلی</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('هنر گفتگوی صمیمانه و مرزبندی در روابط', 'جافکری · امیرعلی ق', '☕', 'https://traffic.libsyn.com/secure/jafekri/Jafekri_Ep28.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- اپیزود ۴: ۱۰ صبح -->
+    <article class="ep-card" data-cat="biz">
+      <div>
+        <div class="ep-top-meta">
+          <span class="ep-badge ep-badge-biz">💼 کارآفرینی و ثروت</span>
+          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۳۸ دقیقه</span>
+        </div>
+        <h2 class="ep-title">اصول فروش و مذاکره برای شروع یک کسب‌وکار خرد</h2>
+        <div class="ep-host">پادکست ۱۰ صبح · آموزش مدیریت و استارتاپ</div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> فرمول جذب اولین مشتریان وفادار با کمترین هزینه تبلیغات، روانشناسی قیمت‌گذاری کالا و تکنیک‌های قطعی بستن قراردادهای مالی بدون تخفیف دادن‌های بیهوده.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">آموزش کسب‌وکار</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('اصول فروش و مذاکره برای شروع کسب‌وکار', 'پادکست ۱۰ صبح', '💼', 'https://traffic.libsyn.com/secure/10ampodcast/10am_Ep65.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- اپیزود ۵: پادکست راوی -->
+    <article class="ep-card" data-cat="story">
+      <div>
+        <div class="ep-top-meta">
+          <span class="ep-badge ep-badge-story">🕊️ داستان واقعی</span>
+          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۴۲ دقیقه</span>
+        </div>
+        <h2 class="ep-title">روایت ساختن از صفر؛ امیدی که معجزه کرد</h2>
+        <div class="ep-host">پادکست راوی · داستان اراده انسان‌ها</div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> سرگذشت شنیدنی و تکان‌دهنده فردی که پس از ورشکستگی کامل مالی و از دست دادن همه‌چیز، با پایبندی به کار صادقانه توانست دوباره روی پای خود بایستد.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">داستان‌های الهام‌بخش</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('روایت ساختن از صفر؛ امیدی که معجزه کرد', 'پادکست راوی', '🕊️', 'https://traffic.libsyn.com/secure/ravipodcast/Ravi_Ep19.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- اپیزود ۶: رادیو راه -->
+    <article class="ep-card" data-cat="mind">
+      <div>
+        <div class="ep-top-meta">
+          <span class="ep-badge ep-badge-mind">🧠 روانشناسی و آرامش</span>
+          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۴۹ دقیقه</span>
+        </div>
+        <h2 class="ep-title">رهایی از کمال‌گرایی منفی و خودسرزنشی</h2>
+        <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چرا همیشه فکر می‌کنیم به اندازه کافی خوب نیستیم؟ کمال‌گرایی افراطی چطور مانع شروع کارهای بزرگ می‌شود و چگونه نقص‌های انسانی خود را بپذیریم و آرام بگیریم.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">فلسفه زندگی</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('رهایی از کمال‌گرایی منفی و خودسرزنشی', 'رادیو راه · دکتر مجتبی شکوری', '🧠', 'https://traffic.libsyn.com/secure/radiorah/Radiorah_Ep09.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <!-- بخش راهنما و سئوی پادکست -->
+  <article class="card seo seo-wide" style="margin:28px 0;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px">
+    <h2 style="font-size:1.2rem;font-weight:900;color:var(--ink);margin:0 0 12px;display:flex;align-items:center;gap:8px">
+      <span>📻</span><span>چرا گوش دادن به پادکست بهترین سرمایه‌گذاری برای آینده شماست؟</span>
+    </h2>
+    <p style="font-size:.88rem;line-height:1.9;color:var(--ink-2);margin-bottom:16px">
+      پادکست‌ها فرصتی بی‌نظیر هستند تا زمان‌های مرده روزانه (هنگام رانندگی در ترافیک، انجام کارهای خانه، پیاده‌روی یا ورزش) را به مفیدترین کلاس دانشگاهی تبدیل کنید. ما در رادیو حساب‌باشی فقط پادکست‌هایی را گلچین می‌کنیم که به روحیه، بینش شغلی و تعادل روانی شما بیفزایند.
+    </p>
+
+    <div style="background:var(--surface-2);border-radius:12px;padding:16px;margin-bottom:18px">
+      <h3 style="font-size:.95rem;font-weight:800;margin:0 0 8px;color:var(--ink)">🌟 احترام به حقوق پادکسترهای ایران:</h3>
+      <p style="font-size:.82rem;line-height:1.8;color:var(--muted);margin:0">
+        تمام فایل‌های صوتی مستقیماً از سرورها و لینک‌های توزیع رسمی پادکسترها استریم می‌شوند و هر شنونده یک بازدید به آمار رسمی پادکستر در اسپاتیفای و کست‌باکس اضافه می‌کند. برای حمایت از این عزیزان، کانال‌های اصلی آن‌ها را دنبال فرمایید.
+      </p>
+    </div>
+  </article>
+
+  <div class="native-ad-wrapper">
+    <div class="native-ad-title"><span>📢</span><span>پیشنهادات ویژه و منتخب:</span></div>
+    <div id="pos-analysis-49631"></div>
+  </div>
+
+  <!-- کارت حمایت مالی بلوبانک -->
+  <div class="blu-donate-card" style="margin:28px 0 20px;padding:22px 18px">
+    <div class="blu-donate-header">
+      <span>💙</span>
+      <h3 class="blu-donate-title" style="font-size:1.05rem">حمایت از توسعه رایگان رادیو حساب‌باشی</h3>
+    </div>
+    <p class="blu-donate-desc" style="font-size:.84rem;margin-bottom:14px">
+      این بخش کاملاً رایگان در اختیار شماست. برای کمک به توسعه سرورها می‌توانید با یک قهوه حامی ما باشید:
+    </p>
+    <div class="blu-actions-row">
+      <button type="button" class="blu-btn-copy" style="font-size:.84rem;padding:9px 18px" onclick="navigator.clipboard.writeText('6219861816942220').then(function(){alert('شماره کارت بلوبانک (۶۲۱۹) کپی شد! سپاس فراوان.');})">
+        <span>📋 کپی کارت بلوبانک (۶۲۱۹)</span>
+      </button>
+      <a href="/donate/" class="blu-btn-shaba" style="text-decoration:none;font-size:.84rem;padding:9px 16px">
+        <span>صفحه واریز و شبا ←</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>حساب‌باشی آنلاین | دفتر محاسبات قانون کار، مالیات و سیستم‌های مالی</p>
+    <div class="foot-links">
+      <a href="/">صفحه اصلی</a>
+      <a href="/podcast/">رادیو پادکست</a>
+      <a href="/hesabdari/">دفتر حساب</a>
+      <a href="/tools/">جعبه‌ابزار</a>
+      <a href="/factor/">فاکتورساز آنلاین</a>
+      <a href="/hobab/">حباب‌سنج سکه</a>
+      <a href="/mag/">مجله تخصصی</a>
+      <a href="/donate/">حمایت مالی</a>
+      <a href="/sitemap.xml">نقشه سایت</a>
+    </div>
+  </footer>
+</div>
+
+<aside class="sticky-ad-bar" id="stickyAdBar" aria-label="تبلیغات">
+  <button type="button" class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('closed')" aria-label="بستن تبلیغ">
+    تبلیغات ✕
+  </button>
+  <div class="sticky-ad-content" id="pos-analysis-49631-sticky"></div>
+</aside>
+
+<script>
+// موتور پلیر صوتی جاوااسکریپت
+var audio = document.getElementById('mainAudioElement');
+var btnPlay = document.getElementById('btnPlayToggle');
+var pTitle = document.getElementById('pTitle');
+var pHost = document.getElementById('pHost');
+var pAvatar = document.getElementById('pAvatar');
+var seekBar = document.getElementById('seekBar');
+var timeCurrent = document.getElementById('timeCurrent');
+var timeDuration = document.getElementById('timeDuration');
+var btnSpeed = document.getElementById('btnSpeed');
+
+var speeds = [1.0, 1.25, 1.5];
+var currentSpeedIdx = 0;
+
+function formatTime(secs) {
+  if (isNaN(secs) || secs < 0) return "00:00";
+  var m = Math.floor(secs / 60);
+  var s = Math.floor(secs % 60);
+  return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+}
+
+function playEpisode(title, host, icon, audioSrc) {
+  pTitle.textContent = title;
+  pHost.textContent = host;
+  pAvatar.textContent = icon;
+
+  audio.src = audioSrc;
+  audio.play().then(function(){
+    btnPlay.textContent = "⏸";
+  }).catch(function(e){
+    console.log("Audio play error:", e);
+  });
+
+  // اسکرول نرم به پلیر روی موبایل
+  document.getElementById('audioPlayerBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function toggleAudioPlay() {
+  if (!audio.src) return;
+  if (audio.paused) {
+    audio.play();
+    btnPlay.textContent = "⏸";
+  } else {
+    audio.pause();
+    btnPlay.textContent = "▶";
+  }
+}
+
+function skipAudio(seconds) {
+  if (!audio.src) return;
+  audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
+}
+
+function togglePlaybackSpeed() {
+  currentSpeedIdx = (currentSpeedIdx + 1) % speeds.length;
+  var s = speeds[currentSpeedIdx];
+  audio.playbackRate = s;
+  btnSpeed.textContent = s.toFixed(2).replace(/\.00$/, '.0').replace(/\.0$/, '.0x') + 'x';
+}
+
+function handleSeek(range) {
+  if (!audio.duration) return;
+  var targetSec = (range.value / 100) * audio.duration;
+  audio.currentTime = targetSec;
+}
+
+audio.addEventListener('timeupdate', function(){
+  if (!audio.duration) return;
+  var pct = (audio.currentTime / audio.duration) * 100;
+  seekBar.value = pct;
+  timeCurrent.textContent = formatTime(audio.currentTime);
+});
+
+audio.addEventListener('loadedmetadata', function(){
+  timeDuration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener('ended', function(){
+  btnPlay.textContent = "▶";
+});
+
+// فیلتر دسته‌بندی‌ها
+function filterPodcasts(cat, btn) {
+  document.querySelectorAll('.pod-cat-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+
+  document.querySelectorAll('.ep-card').forEach(function(card){
+    if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
