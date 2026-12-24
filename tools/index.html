@@ -345,7 +345,7 @@
     <div class="input-grid-2">
       <div class="form-group-tool">
         <label>مبلغ اولیه مهریه یا بدهی (تومان):</label>
-        <input type="text" id="mehriyehAmount" class="form-input-tool" placeholder="مثال: ۵۰۰,۰۰۰" value="۱,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcMehriyeh();">
+        <input type="text" id="mehriyehAmount" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۵۰۰,۰۰۰" value="1,000,000" oninput="formatCurrencyInput(this); calcMehriyeh();">
       </div>
       <div class="form-group-tool">
         <label>سال وقوع عقد یا ایجاد بدهی:</label>
@@ -390,7 +390,7 @@
     <div class="input-grid-2">
       <div class="form-group-tool">
         <label>قیمت مظنه بازار (هر مثقال طلای ۱۷) به تومان:</label>
-        <input type="text" id="mazanehPrice" class="form-input-tool" placeholder="مثال: ۱۹,۵۰۰,۰۰۰" value="۲۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcMazaneh();">
+        <input type="text" id="mazanehPrice" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۱۹,۵۰۰,۰۰۰" value="20,000,000" oninput="formatCurrencyInput(this); calcMazaneh();">
       </div>
       <div class="form-group-tool">
         <label>وزن طلا (گرم و سوت اختیاری):</label>
@@ -448,11 +448,11 @@
       <div class="input-grid-2">
         <div class="form-group-tool">
           <label>مبلغ ودیعه (رهن) به تومان:</label>
-          <input type="text" id="depositAmount" class="form-input-tool" placeholder="مثال: ۲۰۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcAmlak();">
+          <input type="text" id="depositAmount" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۲۰۰,۰۰۰,۰۰۰" value="200,000,000" oninput="formatCurrencyInput(this); calcAmlak();">
         </div>
         <div class="form-group-tool">
           <label>مبلغ اجاره ماهیانه به تومان:</label>
-          <input type="text" id="rentAmount" class="form-input-tool" placeholder="مثال: ۵,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcAmlak();">
+          <input type="text" id="rentAmount" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۵,۰۰۰,۰۰۰" value="5,000,000" oninput="formatCurrencyInput(this); calcAmlak();">
         </div>
       </div>
     </div>
@@ -460,7 +460,7 @@
     <div id="saleFields" style="display:none">
       <div class="form-group-tool" style="margin-bottom:16px">
         <label>قیمت کل معامله (ثمن معامله) به تومان:</label>
-        <input type="text" id="salePrice" class="form-input-tool" placeholder="مثال: ۳,۵۰۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcAmlak();">
+        <input type="text" id="salePrice" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۳,۵۰۰,۰۰۰,۰۰۰" value="3,500,000,000" oninput="formatCurrencyInput(this); calcAmlak();">
       </div>
     </div>
 
@@ -496,11 +496,11 @@
     <div class="input-grid-2">
       <div class="form-group-tool">
         <label>سرمایه اولیه به تومان:</label>
-        <input type="text" id="cpInitial" class="form-input-tool" placeholder="مثال: ۵۰,۰۰۰,۰۰۰" value="۵۰,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcCompound();">
+        <input type="text" id="cpInitial" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۵۰,۰۰۰,۰۰۰" value="50,000,000" oninput="formatCurrencyInput(this); calcCompound();">
       </div>
       <div class="form-group-tool">
         <label>پس‌انداز ماهانه جدید (اختیاری):</label>
-        <input type="text" id="cpMonthly" class="form-input-tool" placeholder="مثال: ۲,۰۰۰,۰۰۰" value="۲,۰۰۰,۰۰۰" oninput="formatCurrencyInput(this); calcCompound();">
+        <input type="text" id="cpMonthly" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۲,۰۰۰,۰۰۰" value="2,000,000" oninput="formatCurrencyInput(this); calcCompound();">
       </div>
     </div>
 
@@ -542,7 +542,7 @@
 
     <div class="form-group-tool" style="max-width:480px;margin:0 auto 20px">
       <label>شماره ۱۶ رقمی کارت بانکی:</label>
-      <input type="text" id="bankCardInput" class="form-input-tool" placeholder="6219 8618 ...." maxlength="19" style="font-family:var(--mono);font-size:1.3rem;letter-spacing:2px;text-align:center" oninput="handleCardInput(this)">
+      <input type="text" id="bankCardInput" class="form-input-tool" inputmode="numeric" placeholder="6219 8618 ...." maxlength="19" style="font-family:var(--mono);font-size:1.3rem;letter-spacing:2px;text-align:center" oninput="handleCardInput(this)">
     </div>
 
     <div id="cardResultBox" style="max-width:480px;margin:0 auto;display:none">
@@ -566,7 +566,7 @@
     <div class="input-grid-2">
       <div class="form-group-tool">
         <label>مبلغ به عدد (تومان):</label>
-        <input type="text" id="numToWordInput" class="form-input-tool" placeholder="مثال: ۴۵,۲۵۰,۰۰۰" oninput="formatCurrencyInput(this); handleNumToWords();">
+        <input type="text" id="numToWordInput" class="form-input-tool" inputmode="numeric" placeholder="مثال: ۴۵,۲۵۰,۰۰۰" oninput="formatCurrencyInput(this); handleNumToWords();">
       </div>
       <div class="form-group-tool">
         <label>معادل به ریال:</label>
@@ -805,16 +805,27 @@ function switchToolTab(tabKey, btn) {
 }
 
 // فرمت سه‌رقم سه‌رقم
+function toEnglishDigits(str) {
+  if (!str) return '';
+  return str.toString()
+    .replace(/[۰-۹]/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/[٠-٩]/g, function(d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+}
+
 function formatCurrencyInput(input) {
-  var val = input.value.replace(/[^0-9]/g, '');
-  if (!val) { input.value = ''; return; }
-  input.value = Number(val).toLocaleString('fa-IR');
+  var raw = toEnglishDigits(input.value).replace(/[^0-9]/g, '');
+  if (!raw) {
+    input.value = '';
+    return;
+  }
+  // Format with standard thousands separator
+  input.value = raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 function parseNum(val) {
   if (!val) return 0;
-  var enVal = val.toString().replace(/[۰-۹]/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
-  return parseFloat(enVal.replace(/[^0-9.]/g, '')) || 0;
+  var enVal = toEnglishDigits(val).replace(/[^0-9.]/g, '');
+  return parseFloat(enVal) || 0;
 }
 
 // جدول شاخص‌های رسمی بانک مرکزی ایران (پایه ۱۳۹۵ = ۱۰۰)
