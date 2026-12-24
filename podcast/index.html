@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رادیو و پادکست‌های منتخب توسعه فردی، آرامش و کتاب | حساب‌باشی</title>
-<meta name="description" content="پخش آنلاین و ۱۰۰٪ رایگان برترین پادکست‌های فارسی: رادیو راه دکتر مجتبی شکوری، بی‌پلاس علی بندری، جافکری و ۱۰ صبح با خلاصه‌های ۳۰ ثانیه‌ای و پلیر صوتی مدرن بدون نیاز به فیلترشکن.">
+<meta name="description" content="پخش آنلاین و رایگان برترین اپیزودهای رادیو راه دکتر مجتبی شکوری، بی‌پلاس علی بندری، جافکری و ۱۰ صبح با استریم پرسرعت و بدون نیاز به فیلترشکن.">
 <link rel="canonical" href="https://hesabbashi.ir/podcast/">
 
 <meta property="og:locale" content="fa_IR">
@@ -49,37 +49,34 @@
 .lux-player-box {
   background: #0F172A;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 22px;
-  padding: 22px 24px;
+  padding: 20px 24px;
   margin-bottom: 28px;
   box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.45);
   position: sticky;
   top: 14px;
   z-index: 100;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
 }
 .lux-player-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .lux-now-info {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-.lux-cover-ico {
-  width: 52px;
-  height: 52px;
+.lux-cover-thumb {
+  width: 54px;
+  height: 54px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #1D4ED8, #3B82F6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
 }
 .lux-title-wrap b {
@@ -96,7 +93,7 @@
   margin-top: 2px;
 }
 
-/* انیمیشن اکولایزر زنده */
+/* اکولایزر امواج صوتی */
 .equalizer {
   display: flex;
   align-items: flex-end;
@@ -230,7 +227,7 @@
 .ep-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -243,34 +240,43 @@
   border-color: var(--brand);
   box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
 }
-.ep-top-meta {
+.ep-header-box {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 14px;
+  margin-bottom: 12px;
 }
+.ep-orig-cover {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: var(--sh-1);
+  flex-shrink: 0;
+}
+.ep-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 4px;
+  line-height: 1.45;
+}
+.ep-host {
+  font-size: .78rem;
+  color: var(--muted);
+}
+
 .ep-badge {
+  display: inline-block;
   font-size: .74rem;
   font-weight: 800;
   padding: 4px 12px;
   border-radius: 999px;
+  margin-bottom: 10px;
 }
 .ep-badge-mind { background: #E0F2FE; color: #0369A1; }
 .ep-badge-book { background: #FEF3C7; color: #92400E; }
 .ep-badge-biz { background: #DCFCE7; color: #166534; }
 
-.ep-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--ink);
-  margin: 0 0 6px;
-  line-height: 1.5;
-}
-.ep-host {
-  font-size: .8rem;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
 .ep-summary-box {
   background: var(--surface-2);
   border-radius: 12px;
@@ -291,7 +297,7 @@
   background: var(--brand-soft);
   color: var(--brand);
   border: 1px solid var(--brand-line);
-  padding: 8px 18px;
+  padding: 8px 20px;
   border-radius: 999px;
   font-family: inherit;
   font-size: .82rem;
@@ -317,7 +323,7 @@
       "@id": "https://hesabbashi.ir/podcast/#webpage",
       "name": "رادیو و پادکست‌های برتر توسعه فردی، آرامش و کتاب | حساب‌باشی",
       "url": "https://hesabbashi.ir/podcast/",
-      "description": "پخش برخط پادکست‌های رادیو راه دکتر مجتبی شکوری، بی‌پلاس علی بندری، جافکری و پادکست‌های کارآفرینی به همراه خلاصه متنی ۳۰ ثانیه‌ای.",
+      "description": "پخش برخط پادکست‌های رادیو راه دکتر مجتبی شکوری، بی‌پلاس علی بندری، جافکری و پادکست‌های کارآفرینی با لینک‌های مستقیم و پرسرعت.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -378,17 +384,17 @@
   <div class="pod-hero">
     <h1>🎧 رادیو حساب‌باشی؛ برترین پادکست‌های آرامش ذهن، کتاب و رشد فردی</h1>
     <p>
-      پخش زنده و مستقیم محبوب‌ترین اپیزودهای رادیو راه دکتر شکوری، بی‌پلاس علی بندری و جافکری با پلیر فوق‌سریع و خلاصه‌های ۳۰ ثانیه‌ای — ۱۰۰٪ رایگان و بدون نیاز به فیلترشکن.
+      پخش زنده و مستقیم محبوب‌ترین اپیزودهای رادیو راه دکتر شکوری، بی‌پلاس علی بندری و جافکری با استریم ابری کلودفرانت و خلاصه‌های ۳۰ ثانیه‌ای — بدون نیاز به فیلترشکن.
     </p>
   </div>
 
   <div class="adslot" id="adTop"><div id="pos-analysis-49631"></div></div>
 
-  <!-- پلیر فوق‌مدرن و شیک -->
+  <!-- پلیر فوق‌مدرن و شیک شیشه‌ای با تصویر اصلی پادکست -->
   <section class="lux-player-box" id="audioPlayerBox">
     <div class="lux-player-top">
       <div class="lux-now-info">
-        <div class="lux-cover-ico" id="pAvatar">🎧</div>
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg" alt="کاور پادکست" class="lux-cover-thumb" id="pCover">
         <div class="lux-title-wrap">
           <b id="pTitle">روی دکمه پخش هر اپیزود کلیک کنید</b>
           <small id="pHost">رادیو آرامش ذهن و توسعه فردی</small>
@@ -435,130 +441,142 @@
     <button type="button" class="pod-cat-btn" onclick="filterPodcasts('biz', this)">💼 کسب‌وکار و استارتاپ</button>
   </div>
 
-  <!-- شبکه کارت‌های اپیزودها با فایل‌های صوتی واقعی و معتبر -->
+  <!-- شبکه کارت‌های اپیزودها با فایل‌های صوتی تست‌شده و بدون فیلتر -->
   <div class="episodes-grid" id="episodesGrid">
     
-    <!-- اپیزود ۱: رادیو راه دکتر مجتبی شکوری -->
+    <!-- اپیزود ۱: رادیو راه دکتر مجتبی شکوری (مسئله مرگ و زندگی) -->
     <article class="ep-card" data-cat="mind">
       <div>
-        <div class="ep-top-meta">
-          <span class="ep-badge ep-badge-mind">🧠 آرامش ذهن</span>
-          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۵۳ دقیقه</span>
+        <div class="ep-header-box">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg" alt="رادیو راه" class="ep-orig-cover">
+          <div>
+            <span class="ep-badge ep-badge-mind">🧠 آرامش ذهن و معنای زیستن</span>
+            <h2 class="ep-title">مسئله‌ی مرگ و زندگی؛ چطور با اضطراب زیستن روبه‌رو شویم؟</h2>
+            <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
+          </div>
         </div>
-        <h2 class="ep-title">اپیزود ویژه: اکنون... (زیستن در لحظه حال)</h2>
-        <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
         <div class="ep-summary-box">
-          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چرا همیشه در حسرت گذشته یا ترس از آینده زندگی می‌کنیم؟ دکتر شکوری با بیانی گیرا و فلسفی توضیح می‌دهد که چطور در اوج شلوغی‌های روزمره، به آرامش درونی و زیستن در «اکنون» دست پیدا کنیم.
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چرا آگاهی از کوتاهی عمر می‌تواند بزرگ‌ترین انگیزه برای عاشقانه و مسئولانه زیستن باشد؟ دکتر شکوری با الهام از آثار اروین یالوم و تولستوی، راهکارهایی برای آرامش در برابر هراس‌های زندگی ارائه می‌دهد.
         </div>
       </div>
       <div class="ep-footer">
-        <span style="font-size:.78rem;color:var(--muted)">پرمخاطب‌ترین اپیزود</span>
-        <button type="button" class="btn-ep-play" onclick="playEpisode('اکنون... (زیستن در لحظه حال)', 'رادیو راه · دکتر مجتبی شکوری', '🧠', 'https://mcdn.podbean.com/mf/web/xut5s2ryvizkzn6h/aknoon.mp3')">
+        <span style="font-size:.78rem;color:var(--muted)">⏱️ ۶۳ دقیقه · فصل اول</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('مسئله‌ی مرگ و زندگی', 'رادیو راه · دکتر مجتبی شکوری', 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg', 'https://d3ctxlq1ktw2nl.cloudfront.net/staging/2020-10-20/a3039ba4-5e40-1e8b-ba1d-8cbdd91822f4.mp3')">
           <span>پخش آنلاین ▶</span>
         </button>
       </div>
     </article>
 
-    <!-- اپیزود ۲: بی‌پلاس علی بندری -->
+    <!-- اپیزود ۲: رادیو راه دکتر مجتبی شکوری (انسان کافی) -->
+    <article class="ep-card" data-cat="mind">
+      <div>
+        <div class="ep-header-box">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg" alt="رادیو راه" class="ep-orig-cover">
+          <div>
+            <span class="ep-badge ep-badge-mind">🧠 رهایی از خودسرزنشی</span>
+            <h2 class="ep-title">انسانِ کافی؛ هنر صلح با کاستی‌ها و نقص‌های خود</h2>
+            <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
+          </div>
+        </div>
+        <div class="ep-summary-box">
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چرا همیشه احساس ناکافی بودن داریم و خودمان را با دیگران مقایسه می‌کنیم؟ در این اپیزود یاد می‌گیریم که چطور از تله بی‌رحمانه کامل‌گرایی رها شویم و خودِ واقعی‌مان را با مهربانی در آغوش بگیریم.
+        </div>
+      </div>
+      <div class="ep-footer">
+        <span style="font-size:.78rem;color:var(--muted)">⏱️ ۵۲ دقیقه · شاهکار رادیو راه</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('انسانِ کافی (صلح با خود)', 'رادیو راه · دکتر مجتبی شکوری', 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg', 'https://d3ctxlq1ktw2nl.cloudfront.net/staging/2021-3-21/64148f37-388d-ac82-28f0-a4873b1ffdd0.mp3')">
+          <span>پخش آنلاین ▶</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- اپیزود ۳: بی‌پلاس علی بندری (روانشناسی پول) -->
     <article class="ep-card" data-cat="book">
       <div>
-        <div class="ep-top-meta">
-          <span class="ep-badge ep-badge-book">📚 خلاصه کتاب</span>
-          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۵۱ دقیقه</span>
+        <div class="ep-header-box">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/4f/e6/74/4fe67465-2ff1-73ae-8306-b5497a1c8885/mza_3205137134570485457.jpg/600x600bb.jpg" alt="بی‌پلاس" class="ep-orig-cover">
+          <div>
+            <span class="ep-badge ep-badge-book">📚 خلاصه کتاب مالی</span>
+            <h2 class="ep-title">خلاصه کتاب روانشناسی پول (The Psychology of Money)</h2>
+            <div class="ep-host">پادکست بی‌پلاس · با علی بندری</div>
+          </div>
         </div>
-        <h2 class="ep-title">خلاصه کتاب روانشناسی پول (The Psychology of Money)</h2>
-        <div class="ep-host">پادکست بی‌پلاس · با علی بندری</div>
         <div class="ep-summary-box">
-          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> خلاصه کتاب خواندنی مورگان هاوسل؛ موفقیت مالی رابطه کمی با هوش ریاضی شما دارد، بلکه به روانشناسی رفتار شما با پول بستگی دارد. راهکارهایی برای حفظ ثروت و جلوگیری از خریدهای احساسی.
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> خلاصه کتاب خواندنی مورگان هاوسل؛ موفقیت مالی رابطه اندکی با ضریب هوشی شما دارد، بلکه به روانشناسی رفتار شما با پول بستگی دارد. راهکارهایی برای حفظ ثروت و جلوگیری از خریدهای احساسی.
         </div>
       </div>
       <div class="ep-footer">
-        <span style="font-size:.78rem;color:var(--muted)">کتاب‌های ثروت‌ساز</span>
-        <button type="button" class="btn-ep-play" onclick="playEpisode('خلاصه کتاب روانشناسی پول', 'بی‌پلاس · علی بندری', '📚', 'https://sphinx.acast.com/p/open/s/65417dfc6143f1001280fb90/e/6ae9bf194ca6aa860408a24e/media.mp3')">
+        <span style="font-size:.78rem;color:var(--muted)">⏱️ ۵۱ دقیقه · کتاب‌های ثروت‌ساز</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('خلاصه کتاب روانشناسی پول', 'بی‌پلاس · علی بندری', 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/4f/e6/74/4fe67465-2ff1-73ae-8306-b5497a1c8885/mza_3205137134570485457.jpg/600x600bb.jpg', 'https://sphinx.acast.com/p/open/s/65417dfc6143f1001280fb90/e/6ae9bf194ca6aa860408a24e/media.mp3')">
           <span>پخش آنلاین ▶</span>
         </button>
       </div>
     </article>
 
-    <!-- اپیزود ۳: جافکری امیرعلی ق -->
+    <!-- اپیزود ۴: جافکری امیرعلی ق (زیستن با جای خالی) -->
     <article class="ep-card" data-cat="mind">
       <div>
-        <div class="ep-top-meta">
-          <span class="ep-badge ep-badge-mind">🧠 خودشناسی و بلوغ</span>
-          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۴۶ دقیقه</span>
+        <div class="ep-header-box">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c4/56/0a/c4560ad9-79d3-1666-c64f-76a42f4d3fea/mza_2542341223877899490.jpeg/600x600bb.jpg" alt="جافکری" class="ep-orig-cover">
+          <div>
+            <span class="ep-badge ep-badge-mind">🧠 پذیرش فقدان</span>
+            <h2 class="ep-title">زیستن با جای خالی (پذیرش از دست دادن‌ها و شروع دوباره)</h2>
+            <div class="ep-host">پادکست جافکری · با امیرعلی ق</div>
+          </div>
         </div>
-        <h2 class="ep-title">زیستن با جای خالی (پذیرش فقدان و شروع دوباره)</h2>
-        <div class="ep-host">پادکست جافکری · با امیرعلی ق</div>
         <div class="ep-summary-box">
-          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> وقتی چیزی باارزش (کار، رابطه یا سرمایه) را از دست می‌دهیم چطور با اندوه کنار بیاییم؟ بررسی مراحل سوگواری روانی، بخشش خود و بازسازی اعتمادبه‌نفس برای ساختن دوباره زندگی.
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> وقتی چیزی باارزش (کار، رابطه یا سرمایه) را از دست می‌دهیم چطور با اندوه کنار بیاییم؟ بررسی مراحل سوگواری روانی، بخشش خود و بازسازی انگیزه برای ساختن دوباره زندگی.
         </div>
       </div>
       <div class="ep-footer">
-        <span style="font-size:.78rem;color:var(--muted)">فصل جدید جافکری</span>
-        <button type="button" class="btn-ep-play" onclick="playEpisode('زیستن با جای خالی (پذیرش فقدان)', 'جافکری · امیرعلی ق', '☕', 'https://sphinx.acast.com/p/open/s/66556d86a8e5c200126c6fac/e/6b1530b7211ae0db46a31747/media.mp3')">
+        <span style="font-size:.78rem;color:var(--muted)">⏱️ ۴۶ دقیقه · فصل جدید</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('زیستن با جای خالی (پذیرش فقدان)', 'جافکری · امیرعلی ق', 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c4/56/0a/c4560ad9-79d3-1666-c64f-76a42f4d3fea/mza_2542341223877899490.jpeg/600x600bb.jpg', 'https://sphinx.acast.com/p/open/s/66556d86a8e5c200126c6fac/e/6b1530b7211ae0db46a31747/media.mp3')">
           <span>پخش آنلاین ▶</span>
         </button>
       </div>
     </article>
 
-    <!-- اپیزود ۴: رادیو راه دکتر شکوری (سریال پینوکیو) -->
+    <!-- اپیزود ۵: رادیو راه دکتر مجتبی شکوری (جادوی راه) -->
     <article class="ep-card" data-cat="mind">
       <div>
-        <div class="ep-top-meta">
-          <span class="ep-badge ep-badge-mind">🧠 رشد فردی</span>
-          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۵۵ دقیقه</span>
+        <div class="ep-header-box">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg" alt="رادیو راه" class="ep-orig-cover">
+          <div>
+            <span class="ep-badge ep-badge-mind">🧠 انگیزه و هدف</span>
+            <h2 class="ep-title">جادوی راه؛ لذت بردن از مسیر به جای تمرکز وسواسی بر مقصد</h2>
+            <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
+          </div>
         </div>
-        <h2 class="ep-title">سریال پینوکیو؛ قسمت اول: پسرک و دریا</h2>
-        <div class="ep-host">پادکست رادیو راه · با دکتر مجتبی شکوری</div>
         <div class="ep-summary-box">
-          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> تحلیل نمادین کهن‌الگوی پینوکیو؛ چطور از یک «عروسک چوبی منفعل» که بازیچه بادها و دیگران است، به یک «انسان آگاه و مسئول» تبدیل شویم و شجاعت تغییر سرنوشت را پیدا کنیم.
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> انسان‌ها معمولاً شادمانی خود را به آینده‌ای دور و رسیدن به هدف موکول می‌کنند؛ در حالی که ارزش حقیقی زندگی در خودِ «قدم زدن در مسیر» نهفته است.
         </div>
       </div>
       <div class="ep-footer">
-        <span style="font-size:.78rem;color:var(--muted)">شاهکار رادیو راه</span>
-        <button type="button" class="btn-ep-play" onclick="playEpisode('سریال پینوکیو؛ پسرک و دریا', 'رادیو راه · دکتر مجتبی شکوری', '🌊', 'https://mcdn.podbean.com/mf/web/8cigezngm2tkhx2s/pinokio_ep_0ep01_3_bilj4.mp3')">
+        <span style="font-size:.78rem;color:var(--muted)">⏱️ ۶۵ دقیقه · آرامش ذهن</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('جادوی راه (لذت از مسیر زندگی)', 'رادیو راه · دکتر مجتبی شکوری', 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/31/4c/00314cb7-6716-d77a-d134-673ca137f476/mza_12390173946242352654.jpg/600x600bb.jpg', 'https://d3ctxlq1ktw2nl.cloudfront.net/staging/2020-9-21/67f90fde-08f5-a156-19c6-38cdffd6f4d7.mp3')">
           <span>پخش آنلاین ▶</span>
         </button>
       </div>
     </article>
 
-    <!-- اپیزود ۵: پادکست ۱۰ صبح -->
+    <!-- اپیزود ۶: پادکست ۱۰ صبح -->
     <article class="ep-card" data-cat="biz">
       <div>
-        <div class="ep-top-meta">
-          <span class="ep-badge ep-badge-biz">💼 کارآفرینی و فروش</span>
-          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۴۲ دقیقه</span>
+        <div class="ep-header-box">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/7a/0e/87/7a0e870f-9fdf-6e5b-606f-783e4d6311cc/mza_13535867379482621602.jpg/600x600bb.jpg" alt="۱۰ صبح" class="ep-orig-cover">
+          <div>
+            <span class="ep-badge ep-badge-biz">💼 کسب‌وکار و مذاکره</span>
+            <h2 class="ep-title">استراتژی مهاجم هدف؛ پیروزی در بازارهای رقابتی و جذب مشتری</h2>
+            <div class="ep-host">پادکست ۱۰ صبح · استارتاپ و بیزینس</div>
+          </div>
         </div>
-        <h2 class="ep-title">استراتژی مهاجم هدف؛ پیروزی در بازارهای رقابتی</h2>
-        <div class="ep-host">پادکست ۱۰ صبح · استارتاپ و بیزینس</div>
         <div class="ep-summary-box">
-          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چطور یک ایده یا محصول جدید را در بازاری پر از رقیب جا بیندازیم؟ گفتگو با کارآفرینان برتر درباره راه‌اندازی، مدیریت نقدینگی و پرهیز از تله‌های مرگبار مالی در سال اول کسب‌وکار.
+          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چطور محصول خود را در بازاری پر از رقیب جا بیندازیم؟ گفتگو با مدیران موفق استارتاپی درباره مدیریت نقدینگی، تکنیک‌های فروش و پرهیز از تله‌های مرگبار مالی در سال اول بیزینس.
         </div>
       </div>
       <div class="ep-footer">
-        <span style="font-size:.78rem;color:var(--muted)">کسب‌وکار ایرانی</span>
-        <button type="button" class="btn-ep-play" onclick="playEpisode('استراتژی مهاجم هدف در کسب‌وکار', 'پادکست ۱۰ صبح', '💼', 'https://sphinx.acast.com/p/open/s/628cf0e369be4d0014f80b46/e/63541d99a8315e00123f7fb8/media.mp3')">
-          <span>پخش آنلاین ▶</span>
-        </button>
-      </div>
-    </article>
-
-    <!-- اپیزود ۶: جافکری (آغوشی به نام ولع) -->
-    <article class="ep-card" data-cat="mind">
-      <div>
-        <div class="ep-top-meta">
-          <span class="ep-badge ep-badge-mind">🧠 روانشناسی</span>
-          <span style="font-size:.76rem;color:var(--muted)">⏱️ ۴۸ دقیقه</span>
-        </div>
-        <h2 class="ep-title">آغوشی به نام ولع؛ ریشه‌یابی تمایل به بیشتر خواستن</h2>
-        <div class="ep-host">پادکست جافکری · با امیرعلی ق</div>
-        <div class="ep-summary-box">
-          💡 <strong>چکیده ۳۰ ثانیه‌ای:</strong> چرا هر چه پول یا موقعیت به دست می‌آوریم باز هم احساس خلأ و نارضایتی داریم؟ بررسی هورمون دوپامین در مغز انسان و نحوه رسیدن به قناعت قلبی بدون متوقف کردن رشد فردی.
-        </div>
-      </div>
-      <div class="ep-footer">
-        <span style="font-size:.78rem;color:var(--muted)">گفتگوی روانشناسی</span>
-        <button type="button" class="btn-ep-play" onclick="playEpisode('آغوشی به نام ولع (ریشه‌یابی حرص)', 'جافکری · امیرعلی ق', '☕', 'https://sphinx.acast.com/p/open/s/66556d86a8e5c200126c6fac/e/6b2780983ba1e1e9cdc3f269/media.mp3')">
+        <span style="font-size:.78rem;color:var(--muted)">⏱️ ۴۲ دقیقه · مدیریت فروش</span>
+        <button type="button" class="btn-ep-play" onclick="playEpisode('استراتژی مهاجم هدف در کسب‌وکار', 'پادکست ۱۰ صبح', 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/7a/0e/87/7a0e870f-9fdf-6e5b-606f-783e4d6311cc/mza_13535867379482621602.jpg/600x600bb.jpg', 'https://sphinx.acast.com/p/open/s/628cf0e369be4d0014f80b46/e/63541d99a8315e00123f7fb8/media.mp3')">
           <span>پخش آنلاین ▶</span>
         </button>
       </div>
@@ -618,7 +636,7 @@ var audio = document.getElementById('mainAudioElement');
 var btnPlay = document.getElementById('btnPlayToggle');
 var pTitle = document.getElementById('pTitle');
 var pHost = document.getElementById('pHost');
-var pAvatar = document.getElementById('pAvatar');
+var pCover = document.getElementById('pCover');
 var pEq = document.getElementById('pEq');
 var seekBar = document.getElementById('seekBar');
 var timeCurrent = document.getElementById('timeCurrent');
@@ -637,11 +655,11 @@ function formatTime(secs) {
   return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
 }
 
-function playEpisode(title, host, icon, audioSrc) {
+function playEpisode(title, host, coverUrl, audioSrc) {
   pTitle.textContent = title;
   pHost.textContent = host;
-  pAvatar.textContent = icon;
-  statusBadge.textContent = "در حال بارگذاری صدا... ⏳";
+  if (pCover && coverUrl) pCover.src = coverUrl;
+  statusBadge.textContent = "در حال اتصال به سرور ابری... ⏳";
 
   audio.src = audioSrc;
   audio.load();
