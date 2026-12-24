@@ -523,7 +523,7 @@ def build_article_page(topic, body_html, faqs):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://hesabbashi.ir/{slug}/">
 <meta property="og:site_name" content="حساب‌باشی">
-<meta property="og:image" content="https://hesabbashi.ir{cover_img}">
+<meta property="og:image" content="https://hesabbashi.ir/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -645,13 +645,7 @@ document.head.appendChild(_najvaScript);
       </div>
     </header>
 
-    <!-- تصویر شاخص بزرگ و مدرن -->
-    <figure class="mag-featured-figure">
-      <img src="{cover_img}" alt="{title}" class="mag-featured-img" width="1200" height="675" loading="eager">
-      <figcaption class="mag-featured-caption">
-        تصویر شاخص: راهنمای تحلیلی {title} - حساب‌باشی آنلاین
-      </figcaption>
-    </figure>
+    <!-- طراحی متنی مینیمال، سریع و استاندارد سئو (بدون وابستگی به تصویر) -->
 
     <!-- کادر نکات کلیدی -->
     <div class="mag-takeaways-box">
@@ -798,16 +792,15 @@ def update_mag_html(slug, title, desc):
     cat_badge = cover_info[1]
     cat_slug = cover_info[2]
     new_card = f'''<div class="mag-grid" id="magGrid">
-    <a href="/{slug}/" class="mag-card" data-cat="{cat_slug}">
+    <a href="/{slug}/" class="mag-card" data-cat="{cat_slug}" style="padding:22px 20px 18px;border-top:4px solid var(--brand)">
       <div>
-        <img src="{cover_img}" alt="{title}" class="mag-card-thumb" loading="lazy">
-        <span class="mag-badge">{cat_badge}</span>
+        <span class="mag-badge" style="position:static;display:inline-block;margin-bottom:12px">{cat_badge}</span>
         <h2>{title}</h2>
         <p>{desc}</p>
       </div>
-      <div class="mag-meta">
+      <div class="mag-meta" style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border)">
         <span>⏱️ ۵ دقیقه مطالعه</span>
-        <span>جدید ←</span>
+        <span>مطالعه راهنما ←</span>
       </div>
     </a>'''
     content = content.replace(target, new_card, 1)
