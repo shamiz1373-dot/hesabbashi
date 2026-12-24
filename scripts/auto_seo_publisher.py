@@ -761,22 +761,55 @@ def update_sitemap(slug):
         f.write(content)
     print(f"Updated sitemap.xml with /{slug}/")
 
-def update_index_html(slug, title):
+def update_index_html(slug, title, category="راهنما"):
     index_file = "index.html"
     if not os.path.exists(index_file):
         return
     with open(index_file, "r", encoding="utf-8") as f:
         content = f.read()
-    if f"href="/{slug}/"" in content:
+
+    m = re.search(r'(<ul class="guides" id="guidesGrid">)(.*?)(</ul>)', content, flags=re.DOTALL)
+    if not m:
         return
-    target = '<ul class="guides" id="guidesGrid">'
-    new_card = f'''<ul class="guides" id="guidesGrid">
-      <li><a href="/{slug}/"><span class="num" style="background:#FEF3C7;color:#D97706">جدید</span><span>{title}</span><em>راهنما</em></a></li>'''
-    if target in content:
-        content = content.replace(target, new_card, 1)
-        with open(index_file, "w", encoding="utf-8") as f:
-            f.write(content)
-        print(f"Updated index.html with new guide card for /{slug}/")
+
+    # Extract existing items: (url, title, category)
+    raw_items = re.findall(r'<li>\s*<a href="([^"]+)">.*?<span>(.*?)</span>\s*<em>(.*?)</em>\s*</a>\s*</li>', m.group(2), flags=re.DOTALL)
+    filtered = [item for item in raw_items if item[0].strip('/') != slug.strip('/')]
+
+    # New item at top
+    new_url = f"/{slug}/"
+    full_list = [(new_url, title, category)] + filtered
+
+    # Tehran time slot check:
+    # 08:00 morning (hour < 12) -> Yellow badge
+    # 16:00 afternoon (hour >= 12) -> Red badge
+    tehran_tz = timezone(timedelta(hours=3, minutes=30))
+    now_tehran = datetime.now(tehran_tz)
+    hour = now_tehran.hour
+
+    if hour < 12:
+        new_badge = '<span class="num" style="background:#FEF3C7;color:#D97706;font-weight:800">جدید</span>'
+        slot_label = "صبح (زرد)"
+    else:
+        new_badge = '<span class="num" style="background:#FEE2E2;color:#DC2626;font-weight:800">جدید</span>'
+        slot_label = "ساعت شانزده/عصر (قرمز)"
+
+    fa_digits = "۰۱۲۳۴۵۶۷۸۹"
+    def to_fa(n):
+        return "".join(fa_digits[int(d)] for d in str(n))
+
+    # Re-render items: top item gets 'جدید', all previous items get numbered ۱, ۲, ۳, ...
+    new_li_elements = []
+    for idx, (url, t, c) in enumerate(full_list[:8]):
+        badge = new_badge if idx == 0 else f'<span class="num">{to_fa(idx)}</span>'
+        new_li_elements.append(f'      <li><a href="{url}">{badge}<span>{t}</span><em>{c}</em></a></li>')
+
+    new_inner = "\n" + "\n".join(new_li_elements) + "\n    "
+    new_content = content[:m.start(2)] + new_inner + content[m.end(2):]
+
+    with open(index_file, "w", encoding="utf-8") as f:
+        f.write(new_content)
+    print(f"Updated index.html: newest /{slug}/ marked as جدید {slot_label}, older articles renumbered sequentially.")
 
 def update_mag_html(slug, title, desc):
     mag_file = os.path.join("mag", "index.html")
@@ -845,7 +878,7 @@ def main():
     print(f"✅ Generated {out_file} ({len(html)} bytes)")
 
     update_sitemap(selected_topic["slug"])
-    update_index_html(selected_topic["slug"], selected_topic["title"])
+    update_index_html(selected_topic["slug"], selected_topic["title"], selected_topic.get("cat", "راهنما"))
     update_mag_html(selected_topic["slug"], selected_topic["title"], selected_topic["desc"])
     print("🎉 Publishing pipeline complete!")
 
