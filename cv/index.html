@@ -793,8 +793,7 @@ var colorNames = {
   '#0369A1': 'آبی کبالت'
 };
 
-// مدل داده‌ای پویا
-var cvData = {
+var defaultSample = {
   themeColor: { primary: '#047857', soft: '#ECFDF5', line: '#A7F3D0' },
   name: "علیرضا کمالی",
   title: "سرپرست ارشد مالی و حسابداری",
@@ -810,13 +809,13 @@ var cvData = {
       title: "سرپرست حسابداری مالی و مالیاتی",
       company: "شرکت بازرگانی فراگامان تجارت",
       date: "۱۴۰۱ - اکنون",
-      desc: "• مدیریت تیم ۵ نفره حسابداری و کنترل کلیه اسناد مالی و دریافت/پرداخت\n• راه‌اندازی سامانه مؤدیان و صدور صورتحساب الکترونیکی بدون مغایرت\n• تنظیم گزارشات فصلی ماده ۱۶۹ و اظهارنامه ارزش افزوده با صفر درصد جریمه"
+      desc: ["• مدیریت تیم ۵ نفره حسابداری و کنترل کلیه اسناد مالی و دریافت/پرداخت", "• راه‌اندازی سامانه مؤدیان و صدور صورتحساب الکترونیکی بدون مغایرت", "• تنظیم گزارشات فصلی ماده ۱۶۹ و اظهارنامه ارزش افزوده با صفر درصد جریمه"].join("\n")
     },
     {
       title: "کارشناس حسابداری عمومی و حقوق و دستمزد",
       company: "گروه صنایع غذایی البرز",
       date: "۱۳۹۷ - ۱۴۰۱",
-      desc: "• محاسبه ماهانه حقوق، مزایا، اضافه‌کاری و بیمه تأمین اجتماعی برای ۱۸۰ پرسنل\n• مغایرت‌گیری بانکی ماهانه و تطبیق حساب مشتریان و تأمین‌کنندگان\n• همکاری در تهیه صورت‌های مالی سالانه و گزارش حسابرسی مستقل"
+      desc: ["• محاسبه ماهانه حقوق، مزایا، اضافه‌کاری و بیمه تأمین اجتماعی برای ۱۸۰ پرسنل", "• مغایرت‌گیری بانکی ماهانه و تطبیق حساب مشتریان و تأمین‌کنندگان", "• همکاری در تهیه صورت‌های مالی سالانه و گزارش حسابرسی مستقل"].join("\n")
     }
   ],
   educations: [
@@ -836,8 +835,10 @@ var cvData = {
   langs: "فارسی (زبان مادری)، انگلیسی (مسلط به متون تجاری و مکاتبات اداری)"
 };
 
-// تم رنگی
+var cvData = JSON.parse(JSON.stringify(defaultSample));
+
 function setThemeColor(primary, soft, line) {
+  if (!primary) primary = '#047857';
   if (!soft) soft = primary + '18';
   if (!line) line = primary + '40';
 
@@ -852,23 +853,24 @@ function setThemeColor(primary, soft, line) {
     paper.style.setProperty('--cv-accent-line', line);
   }
 
-  cvData.themeColor = { primary: primary, soft: soft, line: line };
+  if (!cvData.themeColor) cvData.themeColor = {};
+  cvData.themeColor.primary = primary;
+  cvData.themeColor.soft = soft;
+  cvData.themeColor.line = line;
 
-  // به‌روزرسانی استایل‌های تب‌ها و سواچ‌ها
   document.querySelectorAll('.cv-theme-pill').forEach(function(pill) {
     var c = pill.getAttribute('data-color');
-    pill.classList.toggle('active', c && c.toLowerCase() === primary.toLowerCase());
+    pill.classList.toggle('active', !!(c && c.toLowerCase() === primary.toLowerCase()));
   });
 
   document.querySelectorAll('.cv-swatch').forEach(function(sw) {
     var c = sw.getAttribute('data-color');
-    sw.classList.toggle('active', c && c.toLowerCase() === primary.toLowerCase());
+    sw.classList.toggle('active', !!(c && c.toLowerCase() === primary.toLowerCase()));
   });
 
-  // لیبل نام رنگ
   var lbl = document.getElementById('currentColorLabel');
   if (lbl) {
-    lbl.textContent = colorNames[primary] || 'رنگ انتخابی (' + primary + ')';
+    lbl.textContent = colorNames[primary] || ('رنگ انتخابی ' + primary);
     lbl.style.color = primary;
     lbl.style.background = soft;
   }
@@ -886,12 +888,12 @@ function setThemeColor(primary, soft, line) {
 }
 
 function setCustomThemeColor(hex) {
+  if (!hex) return;
   var soft = hex + '18';
   var line = hex + '40';
   setThemeColor(hex, soft, line);
 }
 
-// سوئیچر موبایل
 function switchMobilePane(pane) {
   var formPane = document.getElementById('cvFormPane');
   var previewPane = document.getElementById('cvPreviewPane');
@@ -899,35 +901,41 @@ function switchMobilePane(pane) {
   var btnPreview = document.getElementById('btnTabPreview');
 
   if (pane === 'form') {
-    formPane.style.display = 'flex';
-    previewPane.style.display = 'none';
-    btnForm.classList.add('active');
-    btnPreview.classList.remove('active');
+    if (formPane) formPane.style.display = 'flex';
+    if (previewPane) previewPane.style.display = 'none';
+    if (btnForm) btnForm.classList.add('active');
+    if (btnPreview) btnPreview.classList.remove('active');
   } else {
-    formPane.style.display = 'none';
-    previewPane.style.display = 'block';
-    btnForm.classList.remove('active');
-    btnPreview.classList.add('active');
+    if (formPane) formPane.style.display = 'none';
+    if (previewPane) previewPane.style.display = 'block';
+    if (btnForm) btnForm.classList.remove('active');
+    if (btnPreview) btnPreview.classList.add('active');
   }
 }
 
-// بارگذاری فرم از متغیر
 function populateFormFromData() {
-  document.getElementById('inpName').value = cvData.name || '';
-  document.getElementById('inpTitle').value = cvData.title || '';
-  document.getElementById('inpPhone').value = cvData.phone || '';
-  document.getElementById('inpEmail').value = cvData.email || '';
-  document.getElementById('inpCity').value = cvData.city || '';
-  document.getElementById('inpMilitary').value = cvData.military || '';
-  document.getElementById('inpSalary').value = cvData.salary || '';
-  document.getElementById('inpLinkedin').value = cvData.linkedin || '';
-  document.getElementById('inpSummary').value = cvData.summary || '';
-  document.getElementById('inpSkills').value = cvData.skills || '';
-  document.getElementById('inpCerts').value = cvData.certs || '';
-  document.getElementById('inpLangs').value = cvData.langs || '';
+  var setVal = function(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.value = val || '';
+  };
+
+  setVal('inpName', cvData.name);
+  setVal('inpTitle', cvData.title);
+  setVal('inpPhone', cvData.phone);
+  setVal('inpEmail', cvData.email);
+  setVal('inpCity', cvData.city);
+  setVal('inpMilitary', cvData.military);
+  setVal('inpSalary', cvData.salary);
+  setVal('inpLinkedin', cvData.linkedin);
+  setVal('inpSummary', cvData.summary);
+  setVal('inpSkills', cvData.skills);
+  setVal('inpCerts', cvData.certs);
+  setVal('inpLangs', cvData.langs);
 
   if (cvData.themeColor && cvData.themeColor.primary) {
     setThemeColor(cvData.themeColor.primary, cvData.themeColor.soft, cvData.themeColor.line);
+  } else {
+    setThemeColor('#047857', '#ECFDF5', '#A7F3D0');
   }
 
   renderExperienceInputs();
@@ -935,32 +943,70 @@ function populateFormFromData() {
   renderCV();
 }
 
-// رندر سوابق شغلی
 function renderExperienceInputs() {
   var container = document.getElementById('expContainer');
+  if (!container) return;
   container.innerHTML = '';
+
   cvData.experiences.forEach(function(exp, idx) {
     var item = document.createElement('div');
     item.className = 'cv-dynamic-item';
-    item.innerHTML = '<button type="button" class="cv-del-btn" onclick="removeExp(' + idx + ')" title="حذف این سابقه">✕</button>' +
-      '<div class="cv-row-2">' +
-        '<div class="cv-field">' +
-          '<label>عنوان شغل</label>' +
-          '<input type="text" value="' + (exp.title || '') + '" oninput="updateExp(' + idx + ', 'title', this.value)">' +
-        '</div>' +
-        '<div class="cv-field">' +
-          '<label>نام شرکت یا سازمان</label>' +
-          '<input type="text" value="' + (exp.company || '') + '" oninput="updateExp(' + idx + ', 'company', this.value)">' +
-        '</div>' +
-      '</div>' +
-      '<div class="cv-field">' +
-        '<label>بازه زمانی (مثال: ۱۴۰۰ - ۱۴۰۳ یا اکنون)</label>' +
-        '<input type="text" value="' + (exp.date || '') + '" oninput="updateExp(' + idx + ', 'date', this.value)">' +
-      '</div>' +
-      '<div class="cv-field">' +
-        '<label>شرح وظایف و دستاوردهای کلیدی</label>' +
-        '<textarea oninput="updateExp(' + idx + ', 'desc', this.value)">' + (exp.desc || '') + '</textarea>' +
-      '</div>';
+
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'cv-del-btn';
+    delBtn.innerHTML = '✕';
+    delBtn.title = 'حذف این سابقه';
+    delBtn.onclick = function() { removeExp(idx); };
+    item.appendChild(delBtn);
+
+    var r2 = document.createElement('div');
+    r2.className = 'cv-row-2';
+
+    var f1 = document.createElement('div');
+    f1.className = 'cv-field';
+    f1.innerHTML = '<label>عنوان شغل</label>';
+    var inpTitle = document.createElement('input');
+    inpTitle.type = 'text';
+    inpTitle.value = exp.title || '';
+    inpTitle.placeholder = 'مثال: سرپرست مالی';
+    inpTitle.oninput = function() { updateExp(idx, 'title', this.value); };
+    f1.appendChild(inpTitle);
+    r2.appendChild(f1);
+
+    var f2 = document.createElement('div');
+    f2.className = 'cv-field';
+    f2.innerHTML = '<label>نام شرکت یا سازمان</label>';
+    var inpComp = document.createElement('input');
+    inpComp.type = 'text';
+    inpComp.value = exp.company || '';
+    inpComp.placeholder = 'مثال: شرکت بازرگانی';
+    inpComp.oninput = function() { updateExp(idx, 'company', this.value); };
+    f2.appendChild(inpComp);
+    r2.appendChild(f2);
+    item.appendChild(r2);
+
+    var f3 = document.createElement('div');
+    f3.className = 'cv-field';
+    f3.innerHTML = '<label>بازه زمانی (مثال: ۱۴۰۰ - اکنون)</label>';
+    var inpDate = document.createElement('input');
+    inpDate.type = 'text';
+    inpDate.value = exp.date || '';
+    inpDate.placeholder = '۱۴۰۱ - اکنون';
+    inpDate.oninput = function() { updateExp(idx, 'date', this.value); };
+    f3.appendChild(inpDate);
+    item.appendChild(f3);
+
+    var f4 = document.createElement('div');
+    f4.className = 'cv-field';
+    f4.innerHTML = '<label>شرح وظایف و دستاوردهای کلیدی</label>';
+    var txtDesc = document.createElement('textarea');
+    txtDesc.value = exp.desc || '';
+    txtDesc.placeholder = 'مسئولیت‌ها و دستاوردهای کلیدی...';
+    txtDesc.oninput = function() { updateExp(idx, 'desc', this.value); };
+    f4.appendChild(txtDesc);
+    item.appendChild(f4);
+
     container.appendChild(item);
   });
 }
@@ -978,32 +1024,66 @@ function removeExp(idx) {
 }
 
 function updateExp(idx, key, val) {
-  cvData.experiences[idx][key] = val;
-  renderCV();
+  if (cvData.experiences[idx]) {
+    cvData.experiences[idx][key] = val;
+    renderCV();
+  }
 }
 
-// رندر تحصیلات
 function renderEducationInputs() {
   var container = document.getElementById('eduContainer');
+  if (!container) return;
   container.innerHTML = '';
+
   cvData.educations.forEach(function(edu, idx) {
     var item = document.createElement('div');
     item.className = 'cv-dynamic-item';
-    item.innerHTML = '<button type="button" class="cv-del-btn" onclick="removeEdu(' + idx + ')" title="حذف این مدرک">✕</button>' +
-      '<div class="cv-row-2">' +
-        '<div class="cv-field">' +
-          '<label>مقطع و رشته تحصیلی</label>' +
-          '<input type="text" value="' + (edu.degree || '') + '" oninput="updateEdu(' + idx + ', 'degree', this.value)">' +
-        '</div>' +
-        '<div class="cv-field">' +
-          '<label>نام دانشگاه یا مؤسسه</label>' +
-          '<input type="text" value="' + (edu.school || '') + '" oninput="updateEdu(' + idx + ', 'school', this.value)">' +
-        '</div>' +
-      '</div>' +
-      '<div class="cv-field">' +
-        '<label>سال فارغ‌التحصیلی</label>' +
-        '<input type="text" value="' + (edu.date || '') + '" oninput="updateEdu(' + idx + ', 'date', this.value)">' +
-      '</div>';
+
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'cv-del-btn';
+    delBtn.innerHTML = '✕';
+    delBtn.title = 'حذف این مدرک';
+    delBtn.onclick = function() { removeEdu(idx); };
+    item.appendChild(delBtn);
+
+    var r2 = document.createElement('div');
+    r2.className = 'cv-row-2';
+
+    var f1 = document.createElement('div');
+    f1.className = 'cv-field';
+    f1.innerHTML = '<label>مقطع و رشته تحصیلی</label>';
+    var inpDeg = document.createElement('input');
+    inpDeg.type = 'text';
+    inpDeg.value = edu.degree || '';
+    inpDeg.placeholder = 'مثال: کارشناسی ارشد حسابداری';
+    inpDeg.oninput = function() { updateEdu(idx, 'degree', this.value); };
+    f1.appendChild(inpDeg);
+    r2.appendChild(f1);
+
+    var f2 = document.createElement('div');
+    f2.className = 'cv-field';
+    f2.innerHTML = '<label>نام دانشگاه یا مؤسسه</label>';
+    var inpSchool = document.createElement('input');
+    inpSchool.type = 'text';
+    inpSchool.value = edu.school || '';
+    inpSchool.placeholder = 'مثال: دانشگاه تهران';
+    inpSchool.oninput = function() { updateEdu(idx, 'school', this.value); };
+    f2.appendChild(inpSchool);
+    r2.appendChild(f2);
+    item.appendChild(r2);
+
+    var f3 = document.createElement('div');
+    f3.className = 'cv-field';
+    f3.innerHTML = '<label>سال فارغ‌التحصیلی</label>';
+    var inpDate = document.createElement('input');
+    inpDate.type = 'text';
+    inpDate.value = edu.date || '';
+    inpDate.placeholder = '۱۳۹۸';
+    inpDate.oninput = function() { updateEdu(idx, 'date', this.value); };
+    f3.appendChild(inpDate);
+    item.appendChild(f3);
+
     container.appendChild(item);
   });
 }
@@ -1021,156 +1101,201 @@ function removeEdu(idx) {
 }
 
 function updateEdu(idx, key, val) {
-  cvData.educations[idx][key] = val;
-  renderCV();
+  if (cvData.educations[idx]) {
+    cvData.educations[idx][key] = val;
+    renderCV();
+  }
 }
 
-// خواندن فرم و رندر زنده روی برگه
 function renderCV() {
-  cvData.name = document.getElementById('inpName').value;
-  cvData.title = document.getElementById('inpTitle').value;
-  cvData.phone = document.getElementById('inpPhone').value;
-  cvData.email = document.getElementById('inpEmail').value;
-  cvData.city = document.getElementById('inpCity').value;
-  cvData.military = document.getElementById('inpMilitary').value;
-  cvData.salary = document.getElementById('inpSalary').value;
-  cvData.linkedin = document.getElementById('inpLinkedin').value;
-  cvData.summary = document.getElementById('inpSummary').value;
-  cvData.skills = document.getElementById('inpSkills').value;
-  cvData.certs = document.getElementById('inpCerts').value;
-  cvData.langs = document.getElementById('inpLangs').value;
+  var getVal = function(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : '';
+  };
 
-  // هدر برگه
-  document.getElementById('docName').textContent = cvData.name || 'نام و نام خانوادگی';
-  document.getElementById('docTitle').textContent = cvData.title || 'عنوان شغلی';
-  document.getElementById('docPhone').textContent = cvData.phone || '-';
-  document.getElementById('docEmail').textContent = cvData.email || '-';
-  document.getElementById('docCity').textContent = cvData.city || '-';
+  cvData.name = getVal('inpName');
+  cvData.title = getVal('inpTitle');
+  cvData.phone = getVal('inpPhone');
+  cvData.email = getVal('inpEmail');
+  cvData.city = getVal('inpCity');
+  cvData.military = getVal('inpMilitary');
+  cvData.salary = getVal('inpSalary');
+  cvData.linkedin = getVal('inpLinkedin');
+  cvData.summary = getVal('inpSummary');
+  cvData.skills = getVal('inpSkills');
+  cvData.certs = getVal('inpCerts');
+  cvData.langs = getVal('inpLangs');
+
+  var setTxt = function(id, txt, fallback) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = txt || fallback || '';
+  };
+
+  setTxt('docName', cvData.name, 'نام و نام خانوادگی');
+  setTxt('docTitle', cvData.title, 'عنوان شغلی');
+  setTxt('docPhone', cvData.phone, '-');
+  setTxt('docEmail', cvData.email, '-');
+  setTxt('docCity', cvData.city, '-');
 
   var milWrap = document.getElementById('metaMilitaryWrap');
-  if (cvData.military) {
-    milWrap.style.display = 'inline-flex';
-    document.getElementById('docMilitary').textContent = cvData.military;
-  } else {
-    milWrap.style.display = 'none';
+  if (milWrap) {
+    milWrap.style.display = cvData.military ? 'inline-flex' : 'none';
+    setTxt('docMilitary', cvData.military, '');
   }
 
   var salWrap = document.getElementById('metaSalaryWrap');
-  if (cvData.salary) {
-    salWrap.style.display = 'inline-flex';
-    document.getElementById('docSalary').textContent = cvData.salary;
-  } else {
-    salWrap.style.display = 'none';
+  if (salWrap) {
+    salWrap.style.display = cvData.salary ? 'inline-flex' : 'none';
+    setTxt('docSalary', cvData.salary, '');
   }
 
   var linkWrap = document.getElementById('metaLinkedinWrap');
-  if (cvData.linkedin) {
-    linkWrap.style.display = 'inline-flex';
-    document.getElementById('docLinkedin').textContent = cvData.linkedin;
-  } else {
-    linkWrap.style.display = 'none';
+  if (linkWrap) {
+    linkWrap.style.display = cvData.linkedin ? 'inline-flex' : 'none';
+    setTxt('docLinkedin', cvData.linkedin, '');
   }
 
-  // درباره من
   var secSummary = document.getElementById('secSummary');
-  if (cvData.summary) {
-    secSummary.style.display = 'block';
-    document.getElementById('docSummary').textContent = cvData.summary;
-  } else {
-    secSummary.style.display = 'none';
+  var docSummary = document.getElementById('docSummary');
+  if (secSummary && docSummary) {
+    secSummary.style.display = cvData.summary ? 'block' : 'none';
+    docSummary.textContent = cvData.summary;
   }
 
-  // سوابق کاری
   var docExpList = document.getElementById('docExpList');
-  docExpList.innerHTML = '';
-  var hasExp = false;
-  cvData.experiences.forEach(function(exp) {
-    if (exp.title || exp.company) {
-      hasExp = true;
-      var el = document.createElement('div');
-      el.className = 'cv-entry';
-      var compSpan = exp.company ? '<span class="cv-entry-company"> | ' + exp.company + '</span>' : '';
-      var descP = exp.desc ? '<p class="cv-entry-desc">' + exp.desc + '</p>' : '';
-      el.innerHTML = '<div class="cv-entry-top">' +
-        '<div><span class="cv-entry-title">' + (exp.title || '') + '</span>' + compSpan + '</div>' +
-        '<span class="cv-entry-date">' + (exp.date || '') + '</span>' +
-      '</div>' + descP;
-      docExpList.appendChild(el);
-    }
-  });
-  document.getElementById('secExp').style.display = hasExp ? 'block' : 'none';
+  var secExp = document.getElementById('secExp');
+  if (docExpList && secExp) {
+    docExpList.innerHTML = '';
+    var hasExp = false;
+    cvData.experiences.forEach(function(exp) {
+      if (exp.title || exp.company) {
+        hasExp = true;
+        var el = document.createElement('div');
+        el.className = 'cv-entry';
+        
+        var top = document.createElement('div');
+        top.className = 'cv-entry-top';
 
-  // سوابق تحصیلی
+        var tLeft = document.createElement('div');
+        var bTitle = document.createElement('span');
+        bTitle.className = 'cv-entry-title';
+        bTitle.textContent = exp.title || '';
+        tLeft.appendChild(bTitle);
+
+        if (exp.company) {
+          var sComp = document.createElement('span');
+          sComp.className = 'cv-entry-company';
+          sComp.textContent = ' | ' + exp.company;
+          tLeft.appendChild(sComp);
+        }
+        top.appendChild(tLeft);
+
+        var sDate = document.createElement('span');
+        sDate.className = 'cv-entry-date';
+        sDate.textContent = exp.date || '';
+        top.appendChild(sDate);
+        el.appendChild(top);
+
+        if (exp.desc) {
+          var pDesc = document.createElement('p');
+          pDesc.className = 'cv-entry-desc';
+          pDesc.textContent = exp.desc;
+          el.appendChild(pDesc);
+        }
+
+        docExpList.appendChild(el);
+      }
+    });
+    secExp.style.display = hasExp ? 'block' : 'none';
+  }
+
   var docEduList = document.getElementById('docEduList');
-  docEduList.innerHTML = '';
-  var hasEdu = false;
-  cvData.educations.forEach(function(edu) {
-    if (edu.degree || edu.school) {
-      hasEdu = true;
-      var el = document.createElement('div');
-      el.className = 'cv-entry';
-      var schoolSpan = edu.school ? '<span class="cv-entry-company"> | ' + edu.school + '</span>' : '';
-      el.innerHTML = '<div class="cv-entry-top">' +
-        '<div><span class="cv-entry-title">' + (edu.degree || '') + '</span>' + schoolSpan + '</div>' +
-        '<span class="cv-entry-date">' + (edu.date || '') + '</span>' +
-      '</div>';
-      docEduList.appendChild(el);
-    }
-  });
-  document.getElementById('secEdu').style.display = hasEdu ? 'block' : 'none';
+  var secEdu = document.getElementById('secEdu');
+  if (docEduList && secEdu) {
+    docEduList.innerHTML = '';
+    var hasEdu = false;
+    cvData.educations.forEach(function(edu) {
+      if (edu.degree || edu.school) {
+        hasEdu = true;
+        var el = document.createElement('div');
+        el.className = 'cv-entry';
 
-  // مهارت‌ها
+        var top = document.createElement('div');
+        top.className = 'cv-entry-top';
+
+        var tLeft = document.createElement('div');
+        var bDeg = document.createElement('span');
+        bDeg.className = 'cv-entry-title';
+        bDeg.textContent = edu.degree || '';
+        tLeft.appendChild(bDeg);
+
+        if (edu.school) {
+          var sSchool = document.createElement('span');
+          sSchool.className = 'cv-entry-company';
+          sSchool.textContent = ' | ' + edu.school;
+          tLeft.appendChild(sSchool);
+        }
+        top.appendChild(tLeft);
+
+        var sDate = document.createElement('span');
+        sDate.className = 'cv-entry-date';
+        sDate.textContent = edu.date || '';
+        top.appendChild(sDate);
+        el.appendChild(top);
+
+        docEduList.appendChild(el);
+      }
+    });
+    secEdu.style.display = hasEdu ? 'block' : 'none';
+  }
+
   var docSkillsList = document.getElementById('docSkillsList');
-  docSkillsList.innerHTML = '';
-  var skillArr = cvData.skills ? cvData.skills.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
-  if (skillArr.length > 0) {
-    document.getElementById('secSkills').style.display = 'block';
+  var secSkills = document.getElementById('secSkills');
+  if (docSkillsList && secSkills) {
+    docSkillsList.innerHTML = '';
+    var skillArr = cvData.skills ? cvData.skills.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
+    secSkills.style.display = skillArr.length > 0 ? 'block' : 'none';
     skillArr.forEach(function(sk) {
       var chip = document.createElement('span');
       chip.className = 'cv-chip';
       chip.textContent = sk;
       docSkillsList.appendChild(chip);
     });
-  } else {
-    document.getElementById('secSkills').style.display = 'none';
   }
 
-  // مدارک
   var docCertsList = document.getElementById('docCertsList');
-  docCertsList.innerHTML = '';
+  var subSecCerts = document.getElementById('subSecCerts');
   var certArr = cvData.certs ? cvData.certs.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
-  if (certArr.length > 0) {
-    document.getElementById('subSecCerts').style.display = 'block';
+  if (docCertsList && subSecCerts) {
+    docCertsList.innerHTML = '';
+    subSecCerts.style.display = certArr.length > 0 ? 'block' : 'none';
     certArr.forEach(function(ct) {
       var chip = document.createElement('span');
       chip.className = 'cv-chip';
       chip.textContent = ct;
       docCertsList.appendChild(chip);
     });
-  } else {
-    document.getElementById('subSecCerts').style.display = 'none';
   }
 
-  // زبان‌ها
   var docLangsList = document.getElementById('docLangsList');
-  docLangsList.innerHTML = '';
+  var subSecLangs = document.getElementById('subSecLangs');
   var langArr = cvData.langs ? cvData.langs.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean) : [];
-  if (langArr.length > 0) {
-    document.getElementById('subSecLangs').style.display = 'block';
+  if (docLangsList && subSecLangs) {
+    docLangsList.innerHTML = '';
+    subSecLangs.style.display = langArr.length > 0 ? 'block' : 'none';
     langArr.forEach(function(lg) {
       var chip = document.createElement('span');
       chip.className = 'cv-chip';
       chip.textContent = lg;
       docLangsList.appendChild(chip);
     });
-  } else {
-    document.getElementById('subSecLangs').style.display = 'none';
   }
 
-  // پنهان‌سازی بخش ترکیبی اگر هر دو خالی بود
-  document.getElementById('secOther').style.display = (certArr.length > 0 || langArr.length > 0) ? 'block' : 'none';
+  var secOther = document.getElementById('secOther');
+  if (secOther) {
+    secOther.style.display = (certArr.length > 0 || langArr.length > 0) ? 'block' : 'none';
+  }
 
-  // ذخیره در LocalStorage
   try {
     localStorage.setItem('hb_cv_data', JSON.stringify(cvData));
   } catch(e) {}
@@ -1178,7 +1303,8 @@ function renderCV() {
 
 function loadDefaultSample() {
   localStorage.removeItem('hb_cv_data');
-  location.reload();
+  cvData = JSON.parse(JSON.stringify(defaultSample));
+  populateFormFromData();
 }
 
 function clearForm() {
@@ -1194,13 +1320,14 @@ function clearForm() {
   }
 }
 
-// مقداردهی اولیه
 (function init() {
   try {
     var saved = localStorage.getItem('hb_cv_data');
     if (saved) {
       var parsed = JSON.parse(saved);
-      if (parsed) cvData = parsed;
+      if (parsed && typeof parsed === 'object') {
+        cvData = parsed;
+      }
     }
   } catch(e) {}
   populateFormFromData();
